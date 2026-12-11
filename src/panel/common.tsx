@@ -46,23 +46,21 @@ export interface Loaded<T> {
   reload: () => Promise<void>;
 }
 
-/** Carrega um recurso e guarda estado de carregando/erro; `reload` refaz sem piscar o esqueleto. */
-export function useLoad<T>(fetcher: () => Promise<T>, deps: unknown[]): Loaded<T> {
+/** Carrega um recurso e guarda estado de carregando/erro; `reload` refaz sem piscar o esqueleto. `fetcher` precisa ser estável (função de módulo). */
+export function useLoad<T>(fetcher: () => Promise<T>): Loaded<T> {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const run = useCallback(fetcher, deps);
   const reload = useCallback(async () => {
     try {
-      setData(await run());
+      setData(await fetcher());
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Falha ao carregar.');
     } finally {
       setLoading(false);
     }
-  }, [run]);
+  }, [fetcher]);
   useEffect(() => {
     void reload();
   }, [reload]);

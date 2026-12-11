@@ -61,7 +61,7 @@ export function createMailer(env: Env): Mailer | null {
       const transport = await openSocket(host, port, secure);
       try {
         await smtpSend(transport, config, mail);
-      } catch (error) {
+      } catch {
         throw new DomainError('mail_failed', 'Não consegui enviar o e-mail agora. Tente de novo em instantes.', 502);
       } finally {
         await transport.close().catch(() => undefined);

@@ -9,10 +9,12 @@ import { ApiError, api } from '../api';
 import { EmptyBox, ErrorBox, LoadingBox, useLoad } from '../common';
 import type { Category } from '../types';
 
+const fetchCategories = (): Promise<Category[]> => api.get<{ items: Category[] }>('/newsroom/categories').then((r) => r.items);
+
 export function CategoriesSection() {
   const notify = useToast();
   const confirm = useConfirm();
-  const list = useLoad(() => api.get<{ items: Category[] }>('/newsroom/categories').then((r) => r.items), []);
+  const list = useLoad(fetchCategories);
   const [term, setTerm] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState('');

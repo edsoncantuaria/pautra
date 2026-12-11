@@ -15,11 +15,13 @@ interface Team {
   invites: { email: string; role: 'editor' | 'reporter'; expiresAt: number }[];
 }
 
+const fetchTeam = (): Promise<Team> => api.get<Team>('/newsroom/team');
+
 export function TeamSection() {
   const { me } = useMe();
   const notify = useToast();
   const confirm = useConfirm();
-  const team = useLoad(() => api.get<Team>('/newsroom/team'), []);
+  const team = useLoad(fetchTeam);
   const [term, setTerm] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<'editor' | 'reporter'>('reporter');

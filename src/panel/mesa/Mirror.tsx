@@ -18,7 +18,9 @@ interface Props {
   onDropId: (id: string, slot: string) => void;
 }
 
-function FilledSlot({ item, p }: { item: MirrorSlot & { article: Article }; p: Props }) {
+type SlotProps = Omit<Props, 'sheet'>;
+
+function FilledSlot({ item, p }: { item: MirrorSlot & { article: Article }; p: SlotProps }) {
   const { article, slot } = item;
   const items: MenuItem[] = [{ label: 'Abrir no editor', href: `/painel/editor/${article.id}` }];
   if (p.canPublish) items.push({ label: 'Tirar da capa', onSelect: () => p.onUncover(slot) }, { sep: true }, { label: 'Retirar do ar…', danger: true, onSelect: () => p.onUnpublish(article) });
@@ -41,7 +43,7 @@ function FilledSlot({ item, p }: { item: MirrorSlot & { article: Article }; p: P
   );
 }
 
-function EmptySlot({ slot, p }: { slot: string; p: Props }) {
+function EmptySlot({ slot, p }: { slot: string; p: SlotProps }) {
   const items: MenuItem[] = [{ head: `Encaixar matéria em ${SLOT_LABELS[slot]}` }];
   if (p.candidates.length) p.candidates.slice(0, 8).forEach((a) => items.push({ label: a.title, onSelect: () => p.onPlace(a, slot) }));
   else items.push({ head: 'Nenhuma matéria disponível' });
@@ -54,14 +56,14 @@ function EmptySlot({ slot, p }: { slot: string; p: Props }) {
   );
 }
 
-export function Mirror(p: Props) {
+export function Mirror({ sheet, ...p }: Props) {
   const over = (e: DragEvent<HTMLDivElement>): void => {
     e.preventDefault();
     e.currentTarget.classList.add('over');
   };
   return (
     <section className="mirror" aria-labelledby="m-h">
-      <div className="mirror-sheet" ref={p.sheet}>
+      <div className="mirror-sheet" ref={sheet}>
         <div className="mirror-head">
           <b id="m-h">Espelho da home</b>
           <span className="meta">

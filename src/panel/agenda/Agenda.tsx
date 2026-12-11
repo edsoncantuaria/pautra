@@ -15,12 +15,15 @@ const dayParts = (ms: number) => ({
 });
 const hour = (ms: number): string => new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }).format(ms);
 
+const fetchScheduled = (): Promise<Article[]> =>
+  api.get<{ items: Article[] }>('/articles').then((r) => r.items.filter((a) => a.status === 'scheduled' && a.scheduledAt));
+
 export function Agenda() {
   const notify = useToast();
   const confirm = useConfirm();
   const [term, setTerm] = useState('');
-  const queue = useLoad(() => api.get<{ items: Article[] }>('/articles').then((r) => r.items.filter((a) => a.status === 'scheduled' && a.scheduledAt)), []);
-  const today = dayKey(Date.now());
+  const queue = useLoad(fetchScheduled);
+  const [today] = useState(() => dayKey(Date.now()));
 
   const days = useMemo(() => {
     const q = fold(term);

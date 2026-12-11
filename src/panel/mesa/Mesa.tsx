@@ -57,7 +57,7 @@ export function Mesa() {
     await Promise.all([load(), refresh()]);
   };
 
-  const place = useCallback(async (article: Article, slot: string): Promise<void> => {
+  const place = async (article: Article, slot: string): Promise<void> => {
     if (article.status !== 'published' && missingOf(article).length) {
       setBanner({ article, missing: missingOf(article) });
       notify(`Publicação bloqueada: falta ${missingOf(article).join(' e ')}.`, true);
@@ -78,15 +78,22 @@ export function Mesa() {
     } catch (e) {
       notify(e instanceof ApiError ? e.message : 'Não consegui publicar.', true);
     }
-  }, [slots, notify]); // eslint-disable-line react-hooks/exhaustive-deps
+  };
 
   useEffect(() => {
     const id = new URLSearchParams(location.search).get('publicar');
     const target = id ? articles.find((a) => a.id === id) : undefined;
     if (!target) return;
     history.replaceState(null, '', '/painel');
-    void api.post(`/articles/${target.id}/publish`, { slot: 'auto' }).then(afterChange).then(() => notify(<><b>No ar.</b> “{target.title}”.</>)).catch((e: unknown) => notify(e instanceof Error ? e.message : 'Falha ao publicar.', true));
-  }, [articles]); // eslint-disable-line react-hooks/exhaustive-deps
+    api
+      .post(`/articles/${target.id}/publish`, { slot: 'auto' })
+      .then(() => {
+        setCacheFresh(true);
+        return Promise.all([load(), refresh()]);
+      })
+      .then(() => notify(<><b>No ar.</b> “{target.title}”.</>))
+      .catch((e: unknown) => notify(e instanceof Error ? e.message : 'Falha ao publicar.', true));
+  }, [articles, load, refresh, notify]);
 
   const unpublish = async (article: Article): Promise<void> => {
     const ok = await confirm({ title: 'Retirar do ar?', danger: true, ok: 'Retirar do ar', body: <p><b>{article.title}</b> sai do site, do app e da busca, e o cache de borda é limpo agora. O texto volta para rascunho e nada é apagado.</p> });

@@ -1,4 +1,3 @@
-import type { ExecutionContext } from '@cloudflare/workers-types';
 import type { Context } from 'hono';
 import type { Env, Role, SessionUser } from '../../env';
 import type { EdgeCache } from '../cache';

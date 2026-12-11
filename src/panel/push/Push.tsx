@@ -13,12 +13,16 @@ import type { Article, PushOverview } from '../types';
 const number = (n: number): string => n.toLocaleString('pt-BR');
 const cut = (text: string): string => (text.length <= 70 ? text : `${text.slice(0, 69).replace(/\s+\S*$/, '')}…`);
 
+const fetchOverview = (): Promise<PushOverview> => api.get<PushOverview>('/newsroom/push');
+const fetchLive = (): Promise<Article[]> =>
+  api.get<{ items: Article[] }>('/articles').then((r) => r.items.filter((a) => a.status === 'published'));
+
 export function Push() {
   const { me } = useMe();
   const notify = useToast();
   const confirm = useConfirm();
-  const overview = useLoad(() => api.get<PushOverview>('/newsroom/push'), []);
-  const live = useLoad(() => api.get<{ items: Article[] }>('/articles').then((r) => r.items.filter((a) => a.status === 'published')), []);
+  const overview = useLoad(fetchOverview);
+  const live = useLoad(fetchLive);
   const [categoryId, setCategoryId] = useState('');
   const [articleId, setArticleId] = useState('');
   const [title, setTitle] = useState('');

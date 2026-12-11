@@ -20,7 +20,9 @@ const DELAY_MS = 1200;
 export function useAutosave({ draft, articleId, saved, paused, onSaved }: Options): SaveState {
   const [state, setState] = useState<SaveState>('saved');
   const latest = useRef({ draft, articleId, onSaved });
-  latest.current = { draft, articleId, onSaved };
+  useEffect(() => {
+    latest.current = { draft, articleId, onSaved };
+  });
 
   useEffect(() => {
     if (paused || sameDraft(draft, saved)) {
