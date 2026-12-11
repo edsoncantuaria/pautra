@@ -142,7 +142,6 @@ export function Mesa() {
           <p className="kicker">{me.newsroom.name} · edição de {new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date())}</p>
           <h1 className="h-1">Mesa de pauta</h1>
         </div>
-        <a className="btn hide-m" href="/painel/editor/novo"><span className="lbl">Nova matéria</span></a>
       </div>
       {banner && (
         <div id="banner" role="alert" aria-live="assertive">

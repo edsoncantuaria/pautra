@@ -82,7 +82,7 @@ export function Queue({ articles, occupied, loading, error, term, onTerm, onRetr
         <div className={`chips${edges.right ? ' more-r' : ''}${edges.left ? ' more-l' : ''}`} id="chips">
           <div className="tabs" id="q-tabs" role="group" aria-label="Filtrar por situação" ref={strip}>
             {TABS.map(([key, label]) => (
-              <button type="button" key={key} aria-pressed={tab === key} aria-selected={tab === key || undefined} onClick={() => setTab(key)}>
+              <button type="button" key={key} aria-pressed={tab === key} onClick={() => setTab(key)}>
                 {label} <span className="n">{count(key)}</span>
               </button>
             ))}

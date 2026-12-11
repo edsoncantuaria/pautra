@@ -26,7 +26,7 @@ interface Props {
 export function EditorBar({ title, status, save, primary, note, menu }: Props) {
   return (
     <div className={`ed-bar${save === 'saving' ? ' busy' : ''}`} id="ed-bar">
-      <a className="ed-back" href="/painel" aria-label="Voltar à Mesa de pauta">
+      <a className="ed-back" href="/painel">
         <span className="arr" aria-hidden="true">←</span>
         <span className="eb-t"><span className="eb-l">Mesa de pauta</span><span className="eb-n">{title.trim() || 'Nova matéria'}</span></span>
       </a>

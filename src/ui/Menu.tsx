@@ -57,7 +57,7 @@ export function Menu({ items, label, trigger, className = '' }: Props) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={id}
-        aria-label={label}
+        aria-label={trigger ? undefined : label}
         onClick={() => setOpen((v) => !v)}
       >
         {trigger ? (

@@ -836,3 +836,8 @@ html{scroll-padding-top:calc(var(--stick,0px) + 16px)}
 @media (min-width:821px){.ed-prev{max-height:calc(100vh - 96px);overflow-y:auto}}
 
 .shot-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+
+/* título e linha fina crescem com o texto (sem corte no celular) */
+.t-title,.t-dek{field-sizing:content;min-height:3.2em}
+.auth-art .brand svg path:nth-child(1){fill:#FBE5D3}
+.auth-art .brand svg path:nth-child(3){fill:#2A1D17}

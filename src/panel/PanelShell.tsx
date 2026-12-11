@@ -88,7 +88,7 @@ function Header({ me, page }: { me: Me; page: PanelPage }) {
       <div className="pstrip">
         <div className="wrap">
           <div className="ps-l">
-            <Menu items={papers} label={`${me.newsroom.name}, trocar de jornal`} className="ps-paper" trigger={{ text: me.newsroom.name, className: 'ps-btn', chevron: true, sub: `Edição de ${edition()}` }} />
+            <Menu items={papers} label={`${me.newsroom.name} Edição de ${edition()}, trocar de jornal`} className="ps-paper" trigger={{ text: me.newsroom.name, className: 'ps-btn', chevron: true, sub: `Edição de ${edition()}` }} />
             <span className="ps-ed">Edição de {edition()}</span>
           </div>
           <div className="ps-r">
