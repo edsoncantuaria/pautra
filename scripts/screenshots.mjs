@@ -76,4 +76,6 @@ try {
 } finally {
   await browser.close();
   stop();
+  await new Promise((r) => setTimeout(r, 1500));
+  spawnSync('node', ['scripts/tidy-generated.mjs']);
 }
