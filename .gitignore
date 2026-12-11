@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+capturas/
+playwright-report/
+test-results/
+*.log
+app/build/
+app/.dart_tool/
+app/.flutter-plugins*
+app/.packages

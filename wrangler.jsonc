@@ -1,0 +1,13 @@
+{
+  "name": "tiragem",
+  "main": "./dist/_worker.js/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "binding": "ASSETS", "directory": "./dist" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tiragem-db", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "tiragem-media" }],
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": { "APP_URL": "http://localhost:4321", "COOKIE_SECURE": "0" }
+}
