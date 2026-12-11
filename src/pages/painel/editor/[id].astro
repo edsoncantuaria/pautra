@@ -1,0 +1,11 @@
+---
+import PanelPage from '../../../layouts/PanelPage.astro';
+import EditorApp from '../../../panel/editor/EditorApp';
+
+export const prerender = false;
+const { id } = Astro.params;
+---
+
+<PanelPage title="Editor" page="editor">
+  <EditorApp client:only="react" id={id === 'novo' ? null : (id ?? null)} />
+</PanelPage>

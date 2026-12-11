@@ -1,0 +1,35 @@
+import { forwardRef, type CSSProperties } from 'react';
+import { readMinutes, wordsOf } from '../../lib/reading';
+import { renderBody } from '../../lib/markup';
+import { type Draft, coverUrl } from './draft';
+
+interface Props {
+  draft: Draft;
+  categoryName: string;
+  authorName: string;
+}
+
+/** Prévia lado a lado: usa o mesmo `renderBody` e o mesmo cálculo de leitura do portal. */
+export const Preview = forwardRef<HTMLElement, Props>(function Preview({ draft, categoryName, authorName }, ref) {
+  const url = coverUrl(draft);
+  const minutes = readMinutes(wordsOf(draft.body));
+  const caption = [draft.photoCaption, draft.photoCredit && `Foto: ${draft.photoCredit}`].filter(Boolean).join(' · ');
+  return (
+    <aside className="ed-prev" aria-label="Prévia da matéria" ref={ref}>
+      <div className="prev-label"><span className="kicker">Prévia no portal</span><span className="meta">{minutes} min de leitura</span></div>
+      <article className="prev-card">
+        <p className="kick-cat">{categoryName || 'Sem editoria'}</p>
+        <h2 className="h-1">{draft.title || 'Título da matéria'}</h2>
+        <p className="lede">{draft.dek || 'A linha fina aparece aqui.'}</p>
+        <p className="meta" style={{ margin: '10px 0 14px' }}><b>{authorName || 'Sem autoria'}</b> · agora</p>
+        {url && (
+          <figure className="prev-fig">
+            <div className="ph" style={{ '--fx': `${draft.focalX}%`, '--fy': `${draft.focalY}%` } as CSSProperties}><img src={url} alt={draft.photoAlt || draft.photoCaption} /></div>
+            {caption && <figcaption className="figcap">{caption}</figcaption>}
+          </figure>
+        )}
+        <div className="prose" dangerouslySetInnerHTML={{ __html: renderBody(draft.body) || '<p class="muted">O texto aparece aqui enquanto você escreve.</p>' }} />
+      </article>
+    </aside>
+  );
+});
