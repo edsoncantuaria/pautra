@@ -1,0 +1,10 @@
+---
+import PanelPage from '../../layouts/PanelPage.astro';
+import PushApp from '../../panel/push/PushApp';
+
+export const prerender = false;
+---
+
+<PanelPage title="Notificações push" page="push">
+  <PushApp client:only="react" />
+</PanelPage>

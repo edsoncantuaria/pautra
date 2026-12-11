@@ -1,0 +1,10 @@
+---
+import PanelPage from '../../layouts/PanelPage.astro';
+import AgendaApp from '../../panel/agenda/AgendaApp';
+
+export const prerender = false;
+---
+
+<PanelPage title="Agenda" page="agenda">
+  <AgendaApp client:only="react" />
+</PanelPage>

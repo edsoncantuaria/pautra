@@ -50,11 +50,11 @@ export function Editor({ id }: { id: string | null }) {
       try {
         const [cats, team, found] = await Promise.all([
           api.get<{ items: Category[] }>('/newsroom/categories'),
-          isReporter ? Promise.resolve({ items: [] as Member[] }) : api.get<{ items: Member[] }>('/newsroom/team'),
+          isReporter ? Promise.resolve({ members: [] as Member[] }) : api.get<{ members: Member[] }>('/newsroom/team'),
           id ? api.get<Article>(`/articles/${id}`) : Promise.resolve(null),
         ]);
         setCategories(cats.items);
-        setMembers(team.items);
+        setMembers(team.members);
         if (found) {
           setArticle(found);
           const d = fromArticle(found);

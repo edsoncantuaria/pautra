@@ -1,0 +1,10 @@
+---
+import PanelPage from '../../layouts/PanelPage.astro';
+import AjustesApp from '../../panel/ajustes/AjustesApp';
+
+export const prerender = false;
+---
+
+<PanelPage title="Ajustes" page="ajustes">
+  <AjustesApp client:only="react" />
+</PanelPage>
