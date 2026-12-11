@@ -1,0 +1,45 @@
+---
+import ArticleBlocks from '../../../../components/ArticleBlocks.astro';
+import PortalFrame from '../../../../components/PortalFrame.astro';
+import { portalText } from '../../../../lib/i18n';
+import { listPublished } from '../../../../server/content/public';
+import { loadPortal } from '../../../../server/pages';
+
+export const prerender = false;
+const portal = await loadPortal(Astro);
+if (!portal) return Astro.rewrite('/404');
+const { db, newsroom, categories, base } = portal;
+const category = categories.find((c) => c.slug === Astro.params.category);
+if (!category) return Astro.rewrite('/404');
+const t = portalText(newsroom.locale);
+const after = Astro.url.searchParams.get('depois');
+const page = await listPublished(db, newsroom.id, { categoryId: category.id, after });
+---
+
+<PortalFrame newsroom={newsroom} categories={categories} current={category.slug} title={`${category.name} · ${newsroom.name}`}>
+  <header style="padding:var(--s5) 0 var(--s4)">
+    <p class="kicker">{t.category}</p>
+    <h1 class="h-hero" style="font-size:clamp(48px,8vw,112px)">{category.name}</h1>
+  </header>
+  <form action={`${base}/busca`} role="search" class="field" style="max-width:520px">
+    <input type="hidden" name="e" value={category.slug} />
+    <label class="sr" for="ed-q">{t.searchIn(category.name)}</label>
+    <input class="input" id="ed-q" name="q" type="search" placeholder={t.searchIn(category.name)} autocomplete="off" />
+  </form>
+  <div style="max-width:880px">
+    {
+      page.items.length === 0 ? (
+        <div class="empty" style="margin-top:12px"><h3>{category.name}</h3><p>{t.categoryEmpty}</p></div>
+      ) : (
+        page.items.map((a) => <ArticleBlocks article={a} base={base} locale={newsroom.locale} kind="row" />)
+      )
+    }
+  </div>
+  {
+    page.next && (
+      <div style="padding:var(--s5) 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <a class="btn sec" href={`?depois=${page.next}`}><span class="lbl">{t.loadMore}</span></a>
+      </div>
+    )
+  }
+</PortalFrame>

@@ -2,7 +2,7 @@ import { type SlotKey, missingToPublish } from '../../lib/validation';
 import { type Db, first, rows } from '../db';
 import { DomainError, notFound } from '../errors';
 import { getArticleRow } from './articles';
-import { placeInSlot } from './slots';
+import { firstFreeSlot, placeInSlot } from './slots';
 import type { ArticleRow, ArticleStatus } from './types';
 
 /** Páginas que mudam com a matéria; o cache de borda é limpo para elas. */
@@ -30,7 +30,7 @@ async function touched(db: Db, newsroomId: string, row: ArticleRow): Promise<Tou
   return { newsroomSlug: newsroom?.slug ?? '', articleSlug: row.slug, categorySlug: row.category_slug };
 }
 
-export async function publishArticle(db: Db, newsroomId: string, id: string, slot: SlotKey | null, now: number): Promise<Touched> {
+export async function publishArticle(db: Db, newsroomId: string, id: string, slot: SlotKey | 'auto' | null, now: number): Promise<Touched> {
   const row = await loadForTransition(db, newsroomId, id);
   if (row.status !== 'published') {
     assertComplete(row);
@@ -39,7 +39,8 @@ export async function publishArticle(db: Db, newsroomId: string, id: string, slo
       .bind(newsroomId, id, now)
       .run();
   }
-  if (slot) await placeInSlot(db, newsroomId, slot, id);
+  const target = slot === 'auto' ? await firstFreeSlot(db, newsroomId) : slot;
+  if (target) await placeInSlot(db, newsroomId, target, id);
   return touched(db, newsroomId, row);
 }
 

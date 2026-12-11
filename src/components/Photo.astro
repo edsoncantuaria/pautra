@@ -1,0 +1,25 @@
+---
+import type { Photo } from '../server/content/types';
+
+interface Props {
+  photo: Photo | null;
+  wide?: boolean;
+  eager?: boolean;
+}
+const { photo, wide = false, eager = false } = Astro.props;
+---
+
+{
+  photo && (
+    <div class:list={['ph', { wide }]} style={`--fx:${photo.focalX}%;--fy:${photo.focalY}%`}>
+      <img
+        src={photo.url}
+        alt={photo.alt || photo.caption}
+        width="900"
+        height={wide ? 506 : 600}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </div>
+  )
+}

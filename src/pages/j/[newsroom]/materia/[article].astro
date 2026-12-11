@@ -1,0 +1,80 @@
+---
+import ArticleTools from '../../../../components/ArticleTools.astro';
+import Photo from '../../../../components/Photo.astro';
+import PortalFrame from '../../../../components/PortalFrame.astro';
+import { portalText } from '../../../../lib/i18n';
+import { renderBody } from '../../../../lib/markup';
+import { formatDate } from '../../../../lib/time';
+import { findPublished, listPublished } from '../../../../server/content/public';
+import { loadPortal } from '../../../../server/pages';
+
+export const prerender = false;
+const portal = await loadPortal(Astro);
+if (!portal) return Astro.rewrite('/404');
+const { db, newsroom, categories, base } = portal;
+const article = await findPublished(db, newsroom.id, Astro.params.article ?? '');
+if (!article) return Astro.rewrite('/404');
+const t = portalText(newsroom.locale);
+const category = categories.find((c) => c.id === article.categoryId);
+const more = (await listPublished(db, newsroom.id, { categoryId: article.categoryId ?? undefined, limit: 5 })).items
+  .filter((a) => a.id !== article.id)
+  .slice(0, 4);
+const published = article.publishedAt ? formatDate(article.publishedAt, newsroom.locale, true) : '';
+const caption = [article.photo?.caption, article.photo?.credit && `${t.photo}: ${article.photo.credit}`].filter(Boolean).join(' · ');
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: article.title,
+  description: article.dek,
+  datePublished: article.publishedAt ? new Date(article.publishedAt).toISOString() : undefined,
+  author: article.authorName ? { '@type': 'Person', name: article.authorName } : undefined,
+  image: article.photo ? new URL(article.photo.url, Astro.url.origin).href : undefined,
+  publisher: { '@type': 'Organization', name: newsroom.name },
+}).replaceAll('<', '\\u003c');
+---
+
+<PortalFrame
+  newsroom={newsroom}
+  categories={categories}
+  current={category?.slug}
+  title={`${article.title} · ${newsroom.name}`}
+  description={article.dek}
+  image={article.photo?.url}
+  type="article"
+>
+  <article class="art">
+    <header class="art-head">
+      <p class="kicker">{category && <a href={`${base}/editoria/${category.slug}`} style="text-decoration:none">{category.name}</a>}</p>
+      <h1 class="h-hero">{article.title}</h1>
+      <p class="lede">{article.dek}</p>
+      <div class="byline">
+        {article.authorName && <span class="meta"><b>{article.authorName}</b></span>}
+        <span class="meta">{published}</span>
+        <span class="meta">{t.readMin(article.readMin)}</span>
+      </div>
+    </header>
+    {
+      article.photo && (
+        <figure>
+          <Photo photo={article.photo} wide eager />
+          {caption && <figcaption class="figcap">{caption}</figcaption>}
+        </figure>
+      )
+    }
+    <div class="art-grid">
+      <div class="prose" set:html={renderBody(article.body ?? '')} />
+      <aside class="side-tools" aria-label={t.share}>
+        <ArticleTools id={article.id} locale={newsroom.locale} />
+        {
+          more.length > 0 && (
+            <>
+              <h2 class="kicker" style="margin:8px 0 4px">{t.readAlso}</h2>
+              <ol class="ranked">{more.map((m) => <li><a href={`${base}/materia/${m.slug}`}>{m.title}</a></li>)}</ol>
+            </>
+          )
+        }
+      </aside>
+    </div>
+  </article>
+  <script type="application/ld+json" set:html={jsonLd} slot="head" />
+</PortalFrame>

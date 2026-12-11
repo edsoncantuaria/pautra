@@ -1,0 +1,67 @@
+---
+import { portalText } from '../lib/i18n';
+import type { PortalLocale } from '../lib/time';
+
+interface Props {
+  id: string;
+  locale: PortalLocale;
+}
+const { id, locale } = Astro.props;
+const t = portalText(locale);
+const messages = JSON.stringify({ saved: t.saved, save: t.save, copied: t.linkCopied, savedHere: t.savedHere, unsaved: t.unsaved });
+---
+
+<div class="tool-row" data-article={id} data-messages={messages}>
+  <button class="btn sec sm" type="button" data-save aria-pressed="false">{t.save}</button>
+  <button class="btn sec sm" type="button" data-share>{t.share}</button>
+</div>
+<div class="toasts" aria-live="polite" data-toasts></div>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-article]');
+  if (box) {
+    const id = box.dataset.article ?? '';
+    const text = JSON.parse(box.dataset.messages ?? '{}') as Record<string, string>;
+    const key = 'tg-saved';
+    const read = (): string[] => {
+      try {
+        return JSON.parse(localStorage.getItem(key) ?? '[]') as string[];
+      } catch {
+        return [];
+      }
+    };
+    const toast = (message: string): void => {
+      const holder = document.querySelector('[data-toasts]');
+      const item = Object.assign(document.createElement('div'), { className: 'toast', textContent: message });
+      holder?.append(item);
+      setTimeout(() => item.remove(), 3200);
+    };
+    const save = box.querySelector<HTMLButtonElement>('[data-save]');
+    const paint = (): void => {
+      const on = read().includes(id);
+      if (!save) return;
+      save.setAttribute('aria-pressed', String(on));
+      save.textContent = on ? text.saved ?? '' : text.save ?? '';
+      save.classList.toggle('fav-on', on);
+    };
+    save?.addEventListener('click', () => {
+      const list = read();
+      const next = list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+      localStorage.setItem(key, JSON.stringify(next));
+      paint();
+      toast((next.includes(id) ? text.savedHere : text.unsaved) ?? '');
+    });
+    box.querySelector('[data-share]')?.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url: location.href });
+          return;
+        } catch {
+          // o leitor fechou a folha de compartilhamento: cai na cópia do link
+        }
+      }
+      await navigator.clipboard?.writeText(location.href).catch(() => undefined);
+      toast(text.copied ?? '');
+    });
+    paint();
+  }
+</script>

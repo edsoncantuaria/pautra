@@ -71,7 +71,8 @@ export const SLOT_KEYS = ['manchete', 'd1', 'd2', 'c1', 'c2', 'c3', 'c4'] as con
 export type SlotKey = (typeof SLOT_KEYS)[number];
 export const slotKey = z.enum(SLOT_KEYS);
 
-export const publishInput = z.object({ slot: slotKey.nullable().default(null) });
+/** `auto` encaixa no primeiro espaço livre da capa, na ordem manchete, destaques e colunas. */
+export const publishInput = z.object({ slot: z.union([slotKey, z.literal('auto')]).nullable().default(null) });
 export const scheduleInput = z.object({ at: z.number().int().positive() });
 export const statusInput = z.object({ status: z.enum(['draft', 'review']) });
 export const mirrorInput = z.object({ articleId: z.string().length(32).nullable() });

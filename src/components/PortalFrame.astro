@@ -1,0 +1,63 @@
+---
+import { portalText } from '../lib/i18n';
+import { formatLongDay } from '../lib/time';
+import Base from '../layouts/Base.astro';
+import type { PublicCategory, PublicNewsroom } from '../server/content/public';
+
+interface Props {
+  newsroom: PublicNewsroom;
+  categories: PublicCategory[];
+  title: string;
+  description?: string;
+  current?: string;
+  image?: string | null;
+  type?: 'website' | 'article';
+}
+const { newsroom, categories, title, description, current = 'home', image = null, type = 'website' } = Astro.props;
+const t = portalText(newsroom.locale);
+const base = `/j/${newsroom.slug}`;
+---
+
+<Base title={title} description={description} lang={newsroom.locale} image={image} type={type}>
+  <slot name="head" slot="head" />
+  <a class="skip" href="#main">{t.skip}</a>
+  <header class="mast">
+    <div class="wrap">
+      <div class="mast-top">
+        <span>{formatLongDay(Date.now(), newsroom.locale)}</span>
+        <span class="hide-m">{t.editionToday}</span>
+      </div>
+      <div class="mast-name">
+        <a href={base}>{newsroom.name}</a>
+        {newsroom.tagline && <small>{newsroom.tagline}</small>}
+      </div>
+      <button class="btn sec sm mnav-btn" type="button" aria-expanded="false" aria-controls="mnav" style="margin:0 0 12px;width:100%">{t.menu}</button>
+      <nav class="mast-nav" id="mnav" aria-label={t.category}>
+        <a href={base} aria-current={current === 'home' ? 'page' : undefined}>{t.home}</a>
+        {categories.map((c) => <a href={`${base}/editoria/${c.slug}`} aria-current={current === c.slug ? 'page' : undefined}>{c.name}</a>)}
+        <span class="spacer"></span>
+        <a href={`${base}/busca`} aria-current={current === 'search' ? 'page' : undefined}>{t.search}</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap"><slot /></main>
+  <footer class="foot">
+    <div class="wrap">
+      <div><b>{newsroom.name}</b><br /><span class="muted">{t.footer}</span></div>
+      <nav aria-label="Rodapé">
+        <a href={`${base}/busca`}>{t.search}</a>
+        <a href={`${base}/rss.xml`}>RSS</a>
+        <a href="/entrar">{t.footerStaff}</a>
+        <a href="/">{t.footerAbout}</a>
+      </nav>
+    </div>
+  </footer>
+  <script is:inline>
+    document.documentElement.classList.add('js');
+    var btn = document.querySelector('.mnav-btn');
+    if (btn) btn.addEventListener('click', function () {
+      var open = document.getElementById('mnav').classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</Base>

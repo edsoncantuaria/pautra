@@ -1,0 +1,9 @@
+{
+  "name": "Tiragem",
+  "short_name": "Tiragem",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FBE5D3",
+  "theme_color": "#FBE5D3",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

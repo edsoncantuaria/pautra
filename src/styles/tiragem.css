@@ -1,6 +1,6 @@
 /* Tiragem — tokens e componentes compartilhados (site público, painel, app, landing) */
-@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url("../fonts/Newsreader-latin.woff2") format("woff2")}
-@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url("../fonts/Newsreader-italic-latin.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/Newsreader-latin.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url("/fonts/Newsreader-italic-latin.woff2") format("woff2")}
 
 :root{
   --paper:#FBE5D3; --sheet:#FFF6EE; --ink:#2A1D17; --ink2:#4F3B30; --rule:#D8BFAE; --line:#7D6556;
@@ -831,3 +831,6 @@ html{scroll-padding-top:calc(var(--stick,0px) + 16px)}
   .chips #q-tabs,.chips.more-r #q-tabs,.chips.more-l #q-tabs{flex-wrap:wrap;overflow:visible;gap:6px 5px;-webkit-mask-image:none;mask-image:none}
   .chips .nudge{display:none!important}
 }
+
+/* prévia rolável, sincronizada com a rolagem do texto */
+@media (min-width:821px){.ed-prev{max-height:calc(100vh - 96px);overflow-y:auto}}

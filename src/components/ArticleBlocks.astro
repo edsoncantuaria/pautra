@@ -1,0 +1,44 @@
+---
+import { highlight } from '../lib/highlight';
+import { portalText } from '../lib/i18n';
+import { formatDate, type PortalLocale } from '../lib/time';
+import type { Article } from '../server/content/types';
+import Photo from './Photo.astro';
+
+interface Props {
+  article: Article;
+  base: string;
+  locale: PortalLocale;
+  kind: 'col' | 'row';
+  withPhoto?: boolean;
+  query?: string;
+}
+const { article, base, locale, kind, withPhoto = true, query = '' } = Astro.props;
+const t = portalText(locale);
+const href = `${base}/materia/${article.slug}`;
+const when = article.publishedAt ? formatDate(article.publishedAt, locale, true) : '';
+---
+
+{
+  kind === 'col' ? (
+    <article class="col-art">
+      {withPhoto && <Photo photo={article.photo} />}
+      <a href={href}>
+        <span class="kick-cat">{article.categoryName}</span>
+        <h3 class="h-3">{article.title}</h3>
+      </a>
+      <p class="muted" style="font-size:17px">{article.dek}</p>
+      <p class="meta" style="margin-top:6px">{article.authorName} · {when}</p>
+    </article>
+  ) : (
+    <article class:list={['row-art', { noimg: !article.photo }]}>
+      <Photo photo={article.photo} />
+      <a href={href}>
+        <span class="kick-cat">{article.categoryName}</span>
+        <h3 class="h-3" set:html={highlight(article.title, query)} />
+        <p class="muted" set:html={highlight(article.dek, query)} />
+        <p class="meta" style="margin-top:6px">{article.authorName} · {when} · {t.readMin(article.readMin)}</p>
+      </a>
+    </article>
+  )
+}

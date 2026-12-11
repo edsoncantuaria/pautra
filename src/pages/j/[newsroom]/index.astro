@@ -1,0 +1,77 @@
+---
+import ArticleBlocks from '../../../components/ArticleBlocks.astro';
+import Photo from '../../../components/Photo.astro';
+import PortalFrame from '../../../components/PortalFrame.astro';
+import { composeFront } from '../../../lib/front';
+import { portalText } from '../../../lib/i18n';
+import { formatDate } from '../../../lib/time';
+import { frontSlots, listPublished } from '../../../server/content/public';
+import { loadPortal } from '../../../server/pages';
+
+export const prerender = false;
+const portal = await loadPortal(Astro);
+if (!portal) return Astro.rewrite('/404');
+const { db, newsroom, categories, base } = portal;
+const t = portalText(newsroom.locale);
+const [slots, latest] = await Promise.all([frontSlots(db, newsroom.id), listPublished(db, newsroom.id, { limit: 20 })]);
+const front = composeFront(slots, latest.items, 8);
+const { lead } = front;
+const latestRail = latest.items.filter((a) => a.id !== lead?.id).slice(0, 5);
+const when = (ms: number | null) => (ms ? formatDate(ms, newsroom.locale, true) : '');
+---
+
+<PortalFrame newsroom={newsroom} categories={categories} title={`${newsroom.name} · ${newsroom.tagline || t.home}`} description={newsroom.tagline}>
+  <div class="front">
+    {
+      !lead ? (
+        <div class="empty">
+          <h3>{t.noFrontTitle}</h3>
+          <p>{t.noFrontText}</p>
+        </div>
+      ) : (
+        <>
+          <div class="cols" style="grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr)">
+            <div class="col">
+              <div class="lead-art">
+                <a href={`${base}/materia/${lead.slug}`}>
+                  <Photo photo={lead.photo} wide eager />
+                  <p class="kick-cat" style="margin-top:14px">{lead.categoryName}</p>
+                  <h1 class="h-1">{lead.title}</h1>
+                </a>
+                <p class="lede">{lead.dek}</p>
+                <p class="meta" style="margin-top:10px"><b>{lead.authorName}</b> · {when(lead.publishedAt)} · {t.readMin(lead.readMin)}</p>
+              </div>
+            </div>
+            <div class="col">{front.highlights.map((a) => <ArticleBlocks article={a} base={base} locale={newsroom.locale} kind="col" />)}</div>
+            <div class="col">
+              <h2 class="kicker" style="margin-bottom:8px">{t.latest}</h2>
+              <ol class="ranked">{latestRail.map((a) => <li><a href={`${base}/materia/${a.slug}`}>{a.title}</a></li>)}</ol>
+            </div>
+          </div>
+          {
+            front.columns.length > 0 && (
+              <>
+                <hr class="rule-h" style="margin:var(--s5) 0 0" />
+                <div class="cols" style={`grid-template-columns:repeat(${front.columns.length},minmax(0,1fr))`}>
+                  {front.columns.map((a) => <div class="col"><ArticleBlocks article={a} base={base} locale={newsroom.locale} kind="col" withPhoto={false} /></div>)}
+                </div>
+              </>
+            )
+          }
+          {
+            front.rest.length > 0 && (
+              <>
+                <div class="sec-head">
+                  <h2>{t.latestNews}</h2>
+                  <a href={`${base}/busca`} style="display:inline-flex;align-items:center;min-height:44px">{t.searchPortal}</a>
+                </div>
+                <div style="max-width:880px">{front.rest.map((a) => <ArticleBlocks article={a} base={base} locale={newsroom.locale} kind="row" />)}</div>
+              </>
+            )
+          }
+        </>
+      )
+    }
+  </div>
+  <link slot="head" rel="alternate" type="application/rss+xml" title={newsroom.name} href={`${base}/rss.xml`} />
+</PortalFrame>

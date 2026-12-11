@@ -1,0 +1,44 @@
+---
+import '../styles/tiragem.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: string;
+  image?: string | null;
+  canonical?: string;
+  bodyClass?: string;
+  bodyAttrs?: Record<string, string>;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+const { title, description = '', lang = 'pt-BR', image = null, canonical, bodyClass, bodyAttrs = {}, noindex = false, type = 'website' } = Astro.props;
+const url = canonical ?? new URL(Astro.url.pathname, Astro.url.origin).href;
+const picture = image ? new URL(image, Astro.url.origin).href : null;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#FBE5D3" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={picture ?? new URL('/og.png', Astro.url.origin).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/Newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass} {...bodyAttrs}>
+    <slot />
+  </body>
+</html>

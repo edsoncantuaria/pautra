@@ -38,3 +38,10 @@ export async function placeInSlot(db: Db, newsroomId: string, slot: SlotKey, art
 export async function clearSlot(db: Db, newsroomId: string, slot: SlotKey): Promise<void> {
   await db.prepare('DELETE FROM slots WHERE newsroom_id = ? AND slot = ?').bind(newsroomId, slot).run();
 }
+
+/** Primeiro espaço livre da capa, ou `null` quando todos estão ocupados. */
+export async function firstFreeSlot(db: Db, newsroomId: string): Promise<SlotKey | null> {
+  const used = await rows<{ slot: SlotKey }>(db.prepare('SELECT slot FROM slots WHERE newsroom_id = ?').bind(newsroomId));
+  const taken = new Set(used.map((r) => r.slot));
+  return SLOT_KEYS.find((slot) => !taken.has(slot)) ?? null;
+}

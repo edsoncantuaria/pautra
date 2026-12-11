@@ -1,0 +1,59 @@
+---
+import ArticleBlocks from '../../../components/ArticleBlocks.astro';
+import PortalFrame from '../../../components/PortalFrame.astro';
+import { portalText } from '../../../lib/i18n';
+import { searchPublished } from '../../../server/content/public';
+import { loadPortal } from '../../../server/pages';
+
+export const prerender = false;
+const portal = await loadPortal(Astro);
+if (!portal) return Astro.rewrite('/404');
+const { db, newsroom, categories, base } = portal;
+const t = portalText(newsroom.locale);
+const query = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 80);
+const chosen = Astro.url.searchParams.get('e') ?? '';
+const found = query ? await searchPublished(db, newsroom.id, query) : [];
+const results = chosen ? found.filter((a) => a.categorySlug === chosen) : found;
+const countBy = (slug: string) => found.filter((a) => a.categorySlug === slug).length;
+const tab = (slug: string) => `${base}/busca?q=${encodeURIComponent(query)}${slug ? `&e=${slug}` : ''}`;
+---
+
+<PortalFrame newsroom={newsroom} categories={categories} current="search" title={`${t.searchKicker} · ${newsroom.name}`}>
+  <header style="padding:var(--s5) 0 var(--s4)">
+    <p class="kicker">{t.searchKicker}</p>
+    <h1 class="h-1">{t.searchTitle}</h1>
+  </header>
+  <form role="search" method="get" style="display:flex;gap:12px;flex-wrap:wrap;max-width:760px;align-items:flex-start">
+    <div class="field" style="flex:1;min-width:240px;margin:0">
+      <label class="sr" for="bq">{t.searchLabel}</label>
+      <input class="input" id="bq" name="q" type="search" autocomplete="off" placeholder={t.searchHint} value={query} />
+    </div>
+    <button class="btn" type="submit"><span class="lbl">{t.searchButton}</span></button>
+  </form>
+  {
+    query && (
+      <>
+        <div class="tabs" style="margin-top:var(--s5);max-width:880px" role="group" aria-label={t.category}>
+          <a href={tab('')} aria-current={chosen === '' ? 'page' : undefined}>{t.all} <span class="n">{found.length}</span></a>
+          {categories.filter((c) => countBy(c.slug) > 0).map((c) => <a href={tab(c.slug)} aria-current={chosen === c.slug ? 'page' : undefined}>{c.name} <span class="n">{countBy(c.slug)}</span></a>)}
+        </div>
+        <p class="meta" style="margin:14px 0" role="status">{t.results(results.length, query)}</p>
+      </>
+    )
+  }
+  <div style="max-width:880px">
+    {
+      !query ? (
+        <p class="meta" style="margin:14px 0">{t.searchEmptyPrompt}</p>
+      ) : results.length === 0 ? (
+        <div class="empty">
+          <h3>{t.emptyTitle}</h3>
+          <p>{t.emptyText}</p>
+          <a class="btn sec sm" href={`${base}/busca`}><span class="lbl">{t.all}</span></a>
+        </div>
+      ) : (
+        results.map((a) => <ArticleBlocks article={a} base={base} locale={newsroom.locale} kind="row" query={query} />)
+      )
+    }
+  </div>
+</PortalFrame>
