@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { Login } from '../auth/Login';
+
+export const prerender = false;
+---
+
+<Base title="Entrar · Tiragem" noindex bodyAttrs={{ 'data-page': 'entrar' }}>
+  <Login client:only="react" />
+</Base>

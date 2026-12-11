@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { Register } from '../auth/Register';
+
+export const prerender = false;
+---
+
+<Base title="Criar conta · Tiragem" noindex bodyAttrs={{ 'data-page': 'registrar' }}>
+  <Register client:only="react" />
+</Base>
