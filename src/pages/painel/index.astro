@@ -1,0 +1,10 @@
+---
+import PanelPage from '../../layouts/PanelPage.astro';
+import MesaApp from '../../panel/mesa/MesaApp';
+
+export const prerender = false;
+---
+
+<PanelPage title="Mesa de pauta" page="mesa">
+  <MesaApp client:only="react" />
+</PanelPage>
