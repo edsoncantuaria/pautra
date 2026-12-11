@@ -1,0 +1,14 @@
+# Changelog
+
+Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões [SemVer](https://semver.org/lang/pt-BR/).
+
+## [1.0.0] - 2026-12-11
+
+### Adicionado
+- Portal público por jornal em `/j/<jornal>` (capa, editoria, matéria, busca com destaque, RSS, sitemap), com cache de borda limpo na publicação.
+- Painel editorial: Mesa de pauta (fila + espelho da capa), editor com título e linha fina no topo, capa com ponto focal 3:2, prévia sincronizada, agenda, push por editoria e ajustes (portal, editorias, equipe, jornais).
+- Contas com papéis, convites por e-mail, recuperação de senha por link de uso único enviado por SMTP.
+- Push por editoria via FCM HTTP v1, com limite de 3 por editoria por dia.
+- API pública para o app e aplicativo Flutter (Android e iOS) com capa, matéria, favoritas, leitura offline, compartilhar e alertas por editoria; EN, pt-BR e ES.
+- Otimização de leitura no D1: índices, paginação por cursor, colunas explícitas, FTS5 e cache de borda (medição em `docs/decisions.md`).
+- Testes: Vitest (unidade e integração), Playwright (fluxos, acessibilidade, 4 larguras), Flutter (unidade e widget). CI no GitHub Actions.

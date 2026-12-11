@@ -5,6 +5,8 @@ import type { D1Database } from '@cloudflare/workers-types';
 import { createWorld } from '../test/helpers/db';
 import { ARTICLE_COLUMNS } from '../src/server/content/types';
 
+const print = (line: string): void => void process.stdout.write(`${line}\n`);
+
 const TOTAL = 20_000;
 const CATEGORIES = 8;
 const NEWSROOM = 'n'.repeat(32);
@@ -78,7 +80,7 @@ const before = await naive();
 for (const statement of createIndexes) await db.prepare(statement).run();
 const after = await optimized();
 
-console.log(`D1 local (Miniflare), ${TOTAL} matérias no ar, ${CATEGORIES} editorias. Linhas lidas por consulta (meta.rows_read).\n`);
-console.log('| Consulta | Antes | Depois |\n|---|---:|---:|');
-for (const key of Object.keys(before)) console.log(`| ${key} | ${before[key]} | ${after[key]} |`);
+print(`D1 local (Miniflare), ${TOTAL} matérias no ar, ${CATEGORIES} editorias. Linhas lidas por consulta (meta.rows_read).\n`);
+print('| Consulta | Antes | Depois |\n|---|---:|---:|');
+for (const key of Object.keys(before)) print(`| ${key} | ${before[key]} | ${after[key]} |`);
 await world.close();

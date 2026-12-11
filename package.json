@@ -18,7 +18,8 @@
     "check": "npm run typecheck && npm run lint",
     "test": "vitest run",
     "test:e2e": "node scripts/prepare-e2e.mjs && playwright test",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "postbuild": "node scripts/tidy-generated.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.13",

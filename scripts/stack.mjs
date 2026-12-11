@@ -1,7 +1,7 @@
 // Sobe o portal compilado com dobles locais dos provedores: servidor SMTP de caixa de entrada e FCM de mentira.
 // Uso: node scripts/stack.mjs <porta>. Portas: <porta> app, +1 controle (/mail, /push), +2 SMTP, +3 FCM.
 import { generateKeyPairSync } from 'node:crypto';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createServer as createHttp } from 'node:http';
 import { createServer as createTcp } from 'node:net';
 
@@ -121,4 +121,7 @@ const child = spawn('npx', args, { stdio: 'inherit', env: { ...process.env, WRAN
 const stop = () => child.kill('SIGTERM');
 process.on('SIGTERM', stop);
 process.on('SIGINT', stop);
-child.on('exit', (code) => process.exit(code ?? 0));
+child.on('exit', (code) => {
+  spawnSync('node', ['scripts/tidy-generated.mjs']);
+  process.exit(code ?? 0);
+});

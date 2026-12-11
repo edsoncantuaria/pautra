@@ -9,6 +9,7 @@ const run = (cmd, args, env = {}) => {
 };
 
 run('npx', ['astro', 'build']);
+run('node', ['scripts/tidy-generated.mjs']);
 rmSync(PERSIST, { recursive: true, force: true });
 run('npx', ['wrangler', 'd1', 'migrations', 'apply', 'tiragem-db', '--local', '--persist-to', PERSIST]);
 run('npx', ['tsx', 'scripts/seed-demo.ts'], {
