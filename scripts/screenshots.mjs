@@ -68,6 +68,16 @@ try {
     for (const [name, resolve, , full] of SCREENS) {
       await page.goto(`${BASE}${await resolve(page)}`);
       await page.waitForLoadState('networkidle');
+      // Rola ate o fim e volta: imagens lazy abaixo da dobra carregam antes da captura.
+      await page.evaluate(async () => {
+        const step = window.innerHeight;
+        for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 120));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForLoadState('networkidle');
       await page.waitForTimeout(400);
       await page.screenshot({ path: `capturas/${name}-${width}.png`, fullPage: full || width < 800 });
     }
