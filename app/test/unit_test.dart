@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tiragem_app/data/local_store.dart';
-import 'package:tiragem_app/data/models.dart';
-import 'package:tiragem_app/data/reading.dart';
-import 'package:tiragem_app/push/push_service.dart';
-import 'package:tiragem_app/ui/body_view.dart';
+import 'package:kronel_app/data/local_store.dart';
+import 'package:kronel_app/data/models.dart';
+import 'package:kronel_app/data/reading.dart';
+import 'package:kronel_app/push/push_service.dart';
+import 'package:kronel_app/ui/body_view.dart';
 
 import 'fakes.dart';
 

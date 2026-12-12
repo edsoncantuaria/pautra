@@ -1,8 +1,8 @@
 {
-  "name": "tiragem",
+  "name": "kronel",
   "version": "1.0.0",
   "private": true,
-  "description": "Tiragem — portal de notícias, painel editorial e app para jornais locais. Astro + React + Hono + Cloudflare D1/R2.",
+  "description": "Kronel — portal de notícias, painel editorial e app para jornais locais. Astro + React + Hono + Cloudflare D1/R2.",
   "license": "MIT",
   "type": "module",
   "scripts": {

@@ -103,7 +103,7 @@ function Header({ me, page }: { me: Me; page: PanelPage }) {
       </div>
       <div className="prow">
         <div className="wrap">
-          <a className="brand" href="/painel"><Seal />Tiragem</a>
+          <a className="brand" href="/painel"><Seal />Kronel</a>
           <nav className="pnav" aria-label="Painel">
             {links.map(([key, href, label]) => <a key={key} href={href} aria-current={page === key ? 'page' : undefined}>{label}</a>)}
           </nav>
@@ -138,7 +138,7 @@ function BottomBar({ page, staff }: { page: PanelPage; staff: boolean }) {
   );
 }
 
-/** Casca do painel: carrega a conta, mostra jornal, usuário, tiragem e navegação, e repassa `me` às telas. */
+/** Casca do painel: carrega a conta, mostra jornal, usuário, tiragem do dia e navegação, e repassa `me` às telas. */
 export function PanelShell({ page, children }: { page: PanelPage; children: ReactNode }) {
   const { me, error, load } = useMeLoader();
   const value = useMemo(() => (me ? { me, refresh: load } : null), [me, load]);

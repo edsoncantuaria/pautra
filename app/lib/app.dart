@@ -5,8 +5,8 @@ import 'l10n/app_localizations.dart';
 import 'theme.dart';
 import 'ui/shell.dart';
 
-class TiragemApp extends StatelessWidget {
-  const TiragemApp({super.key, this.locale});
+class KronelApp extends StatelessWidget {
+  const KronelApp({super.key, this.locale});
 
   /// Fixa o idioma (testes); em produção segue o do aparelho.
   final Locale? locale;
@@ -16,7 +16,7 @@ class TiragemApp extends StatelessWidget {
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       debugShowCheckedModeBanner: false,
-      theme: tiragemTheme(),
+      theme: kronelTheme(),
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

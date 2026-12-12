@@ -123,7 +123,7 @@ class _FrontScreenState extends State<FrontScreen> {
                     if (home.tagline.isNotEmpty)
                       Text(
                         home.tagline,
-                        style: const TextStyle(color: TiragemColors.ink2),
+                        style: const TextStyle(color: KronelColors.ink2),
                       ),
                   ],
                 ),
@@ -207,7 +207,7 @@ class _FrontScreenState extends State<FrontScreen> {
       selected: selected,
       onSelected: (_) => onTap(),
       showCheckmark: false,
-      selectedColor: TiragemColors.sheet,
+      selectedColor: KronelColors.sheet,
     ),
   );
 }

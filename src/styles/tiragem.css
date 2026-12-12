@@ -1,10 +1,10 @@
-/* Tiragem — tokens e componentes compartilhados (site público, painel, app, landing) */
+/* Kronel — tokens e componentes compartilhados (site público, painel, app, landing) */
 @font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/Newsreader-latin.woff2") format("woff2")}
 @font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url("/fonts/Newsreader-italic-latin.woff2") format("woff2")}
 
 :root{
-  --paper:#FBE5D3; --sheet:#FFF6EE; --ink:#2A1D17; --ink2:#4F3B30; --rule:#D8BFAE; --line:#7D6556;
-  --ruby:#B01050; --ruby-d:#8E0D40; --live:#1F6B45; --sched:#7A4A00; --fail:#A32222;
+  --paper:#F3C6A5; --sheet:#FFF3E6; --ink:#2A1D17; --ink2:#4F3B30; --rule:#D8BFAE; --line:#7D6556;
+  --ruby:#B01050; --ruby-d:#8E0D40; --live:#B01050; --sched:#8A5A2B; --gone:#2A1D17; --fail:#A32222;
   --tint:#F4D6BF;
   --font:"Newsreader",Georgia,"Times New Roman",serif;
   --ease:cubic-bezier(.2,.7,.2,1); --t-fast:140ms; --t-mid:320ms; --t-slow:700ms;
@@ -93,7 +93,7 @@ a:hover{text-decoration-thickness:2px}
 /* status: marcador + texto, nunca parece botão */
 .st{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .st::before{content:"";width:9px;height:9px;background:currentColor;flex:none}
-.st-live{color:var(--live)}.st-sched{color:var(--sched)}.st-review{color:var(--ink)}.st-draft{color:var(--ink2)}.st-fail{color:var(--fail)}
+.st-live{color:var(--live)}.st-sched{color:var(--sched)}.st-review{color:var(--ink)}.st-draft{color:var(--ink2)}.st-fail{color:var(--gone);text-decoration:line-through;text-decoration-thickness:2px}
 .st-sched::before{border-radius:50%}.st-draft::before{background:none;border:2px solid currentColor}.st-review::before{transform:rotate(45deg) scale(.85)}
 
 /* abas: texto com filete grosso; ativa não é botão */
@@ -159,7 +159,7 @@ a:hover{text-decoration-thickness:2px}
 .ph.wide{aspect-ratio:16/9}
 .figcap{font-size:14.5px;color:var(--ink2);font-style:italic;padding-top:8px;border-top:1px solid var(--rule);margin-top:8px}
 
-/* odômetro de tiragem */
+/* odômetro de kronel */
 .odo{display:inline-flex;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;height:1em;overflow:hidden;vertical-align:baseline}
 .odo-d{display:block;height:1em;overflow:hidden;width:.62em}
 .odo-d>span{display:flex;flex-direction:column;transition:transform var(--t-slow) var(--ease);transform:translateY(calc(var(--n) * -1em))}
@@ -839,5 +839,5 @@ html{scroll-padding-top:calc(var(--stick,0px) + 16px)}
 
 /* título e linha fina crescem com o texto (sem corte no celular) */
 .t-title,.t-dek{field-sizing:content;min-height:3.2em}
-.auth-art .brand svg path:nth-child(1){fill:#FBE5D3}
+.auth-art .brand svg path:nth-child(1){fill:#F3C6A5}
 .auth-art .brand svg path:nth-child(3){fill:#2A1D17}
