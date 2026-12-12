@@ -5,6 +5,7 @@ import { Menu } from '../ui/Menu';
 import { InfoTip } from '../ui/InfoTip';
 import { Odometer } from '../ui/Odometer';
 import { Seal } from '../ui/Seal';
+import { Avatar } from '../ui/Avatar';
 import { ToastProvider } from '../ui/Toasts';
 import { ApiError, api } from './api';
 import { type Me, ROLE_LABEL } from './types';
@@ -23,9 +24,6 @@ export function useMe(): MeState {
   if (!state) throw new Error('useMe fora do PanelShell');
   return state;
 }
-
-const initials = (name: string): string =>
-  name.split(' ').filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
 const edition = (): string => new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date());
 
@@ -93,7 +91,7 @@ function Header({ me, page }: { me: Me; page: PanelPage }) {
           </div>
           <div className="ps-r">
             <span className="ps-user">
-              <i className="av" aria-hidden="true">{initials(me.user.name)}</i>
+              <Avatar name={me.user.name} photoUrl={me.user.photoUrl} size={30} />
               <span className="ps-name"><b>{me.user.name}</b><span className="ps-role"> · {ROLE_LABEL[me.user.role]}</span></span>
             </span>
             <a className="ps-link hide-m" href={`/j/${me.newsroom.slug}`}>Ver o portal</a>

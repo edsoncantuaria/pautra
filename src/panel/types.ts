@@ -17,7 +17,7 @@ export const SLOT_LABELS: Record<string, string> = {
 };
 
 export interface Me {
-  user: { id: string; name: string; email: string; role: 'owner' | 'editor' | 'reporter' };
+  user: { id: string; name: string; email: string; role: 'owner' | 'editor' | 'reporter'; photoUrl: string | null };
   newsroom: { id: string; slug: string; name: string; tagline: string; locale: 'pt-BR' | 'en' | 'es'; cacheTtl: number };
   newsrooms: { id: string; slug: string; name: string }[];
   tiragem: number;

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { InfoTip } from '../../ui/InfoTip';
+import { Select } from '../../ui/Select';
+import { DateTimeField } from '../../ui/DateTimeField';
 import { useConfirm } from '../../ui/Dialogs';
 import type { MenuItem } from '../../ui/Menu';
 import { useToast } from '../../ui/Toasts';
@@ -170,6 +172,7 @@ export function Editor({ id }: { id: string | null }) {
   const noChanges = live === true && !dirty;
   const categoryName = categories.find((c) => c.id === draft.categoryId)?.name ?? '';
   const authorName = members.find((m) => m.userId === draft.authorId)?.name ?? (draft.authorId === me.user.id ? me.user.name : article?.authorName ?? '');
+  const authorPhotoUrl = members.find((m) => m.userId === draft.authorId)?.photoUrl ?? (draft.authorId === me.user.id ? me.user.photoUrl : article?.authorPhotoUrl ?? null);
   const scrollPreview = (ratio: number): void => {
     const el = preview.current;
     if (el) el.scrollTop = ratio * (el.scrollHeight - el.clientHeight);
@@ -205,17 +208,12 @@ export function Editor({ id }: { id: string | null }) {
           <div className="ed-grid2">
             <div className="field">
               <label htmlFor="f-edit">Editoria</label>
-              <select className="select" id="f-edit" value={draft.categoryId} aria-describedby="e-categoryId" onChange={(e) => patch({ categoryId: e.target.value })}>
-                <option value="">Escolha uma editoria</option>
-                {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-              </select>
+              <Select id="f-edit" value={draft.categoryId} describedBy="e-categoryId" invalid={Boolean(errors.categoryId)} options={[{ value: '', label: 'Escolha uma editoria' }, ...categories.map((c) => ({ value: c.id, label: c.name }))]} onChange={(v) => patch({ categoryId: v })} />
               {err('categoryId')}
             </div>
             <div className="field">
               <label htmlFor="f-auth">Autoria</label>
-              <select className="select" id="f-auth" value={draft.authorId} disabled={isReporter} onChange={(e) => patch({ authorId: e.target.value })}>
-                {isReporter || members.length === 0 ? <option value={me.user.id}>{me.user.name}</option> : members.map((m) => <option key={m.userId} value={m.userId}>{m.name}</option>)}
-              </select>
+              <Select id="f-auth" value={draft.authorId} disabled={isReporter} options={isReporter || members.length === 0 ? [{ value: me.user.id, label: me.user.name }] : members.map((m) => ({ value: m.userId, label: m.name }))} onChange={(v) => patch({ authorId: v })} />
             </div>
           </div>
           <CoverField draft={draft} onChange={patch} />
@@ -228,13 +226,13 @@ export function Editor({ id }: { id: string | null }) {
               {when === 'later' && (
                 <div className="field" style={{ margin: '4px 0 0 34px' }}>
                   <label htmlFor="f-when">Data e hora</label>
-                  <input className="input" id="f-when" type="datetime-local" value={whenValue} onChange={(e) => setWhenValue(e.target.value)} />
+                  <DateTimeField id="f-when" value={whenValue} onChange={setWhenValue} />
                 </div>
               )}
             </fieldset>
           )}
         </form>
-        <Preview ref={preview} draft={draft} categoryName={categoryName} authorName={authorName} />
+        <Preview ref={preview} draft={draft} categoryName={categoryName} authorName={authorName} authorPhotoUrl={authorPhotoUrl} />
       </div>
     </main>
   );

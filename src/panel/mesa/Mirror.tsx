@@ -2,6 +2,7 @@ import type { DragEvent } from 'react';
 import { Menu, type MenuItem } from '../../ui/Menu';
 import { InfoTip } from '../../ui/InfoTip';
 import { StatusTag } from '../../ui/StatusTag';
+import { Avatar } from '../../ui/Avatar';
 import { type Article, type MirrorSlot, SLOT_LABELS } from '../types';
 
 interface Props {
@@ -29,16 +30,20 @@ function FilledSlot({ item, p }: { item: MirrorSlot & { article: Article }; p: S
     <>
       <div className="sl-lab"><span>{SLOT_LABELS[slot]}</span><Menu items={items} label={`Ações do espaço ${SLOT_LABELS[slot]}`} /></div>
       <div className="sl-st"><StatusTag status="published" /></div>
-      {withPhoto && article.photo && (
+      {withPhoto && (
         <div className="sl-photo">
-          <div className="ph" style={{ '--fx': `${article.photo.focalX}%`, '--fy': `${article.photo.focalY}%` } as React.CSSProperties}>
-            <img src={article.photo.url} alt={article.photo.alt || article.photo.caption} loading="lazy" decoding="async" />
-          </div>
+          {article.photo ? (
+            <div className="ph" style={{ '--fx': `${article.photo.focalX}%`, '--fy': `${article.photo.focalY}%` } as React.CSSProperties}>
+              <img src={article.photo.url} alt={article.photo.alt || article.photo.caption} loading="lazy" decoding="async" />
+            </div>
+          ) : (
+            <div className="ph ph-none" aria-hidden="true"><span>Sem foto</span></div>
+          )}
         </div>
       )}
       <h3 className="sl-t">{article.title}</h3>
       {slot === 'manchete' && <p className="lede" style={{ fontSize: 18 }}>{article.dek}</p>}
-      <div className="sl-meta">{article.categoryName} · {article.authorName}</div>
+      <div className="sl-meta byline-inline"><Avatar name={article.authorName} photoUrl={article.authorPhotoUrl} size={22} /><span>{article.categoryName} · {article.authorName}</span></div>
     </>
   );
 }

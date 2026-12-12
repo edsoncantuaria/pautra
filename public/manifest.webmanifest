@@ -3,7 +3,7 @@
   "short_name": "Kronel",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F3C6A5",
-  "theme_color": "#F3C6A5",
+  "background_color": "#E9E4DC",
+  "theme_color": "#211A16",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

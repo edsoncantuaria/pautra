@@ -1,6 +1,7 @@
 ---
 import ArticleBlocks from '../../../components/ArticleBlocks.astro';
 import Photo from '../../../components/Photo.astro';
+import AuthorAvatar from '../../../components/AuthorAvatar.astro';
 import PortalFrame from '../../../components/PortalFrame.astro';
 import { composeFront } from '../../../lib/front';
 import { portalText } from '../../../lib/i18n';
@@ -39,7 +40,7 @@ const when = (ms: number | null) => (ms ? formatDate(ms, newsroom.locale, true) 
                   <h1 class="h-1">{lead.title}</h1>
                 </a>
                 <p class="lede">{lead.dek}</p>
-                <p class="meta" style="margin-top:10px"><b>{lead.authorName}</b> · {when(lead.publishedAt)} · {t.readMin(lead.readMin)}</p>
+                <p class="meta byline-inline" style="margin-top:10px"><AuthorAvatar name={lead.authorName} photoUrl={lead.authorPhotoUrl} size={28} /><span><b>{lead.authorName}</b> · {when(lead.publishedAt)} · {t.readMin(lead.readMin)}</span></p>
               </div>
             </div>
             <div class="col">{front.highlights.map((a) => <ArticleBlocks article={a} base={base} locale={newsroom.locale} kind="col" />)}</div>

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-/// Mesma paleta do portal: papel, tinta e o rubi dos botões. A fonte do portal (Newsreader) entra pelo pacote de fontes do sistema quando disponível.
+/// App neutro denso e quieto, como o painel: neutros quentes e o rubi só como acento. A fonte do portal (Newsreader) entra pelo pacote de fontes do sistema quando disponível.
 class KronelColors {
-  static const paper = Color(0xFFF3C6A5);
-  static const sheet = Color(0xFFFFF3E6);
-  static const ink = Color(0xFF2A1D17);
-  static const ink2 = Color(0xFF5A4439);
-  static const ruby = Color(0xFFB01050);
-  static const rule = Color(0xFFD9BBA3);
+  static const paper = Color(0xFFE9E4DC);
+  static const sheet = Color(0xFFFCFAF7);
+  static const ink = Color(0xFF211A16);
+  static const ink2 = Color(0xFF57504A);
+  static const ruby = Color(0xFFA30E4A);
+  static const rule = Color(0xFFD8D0C6);
 }
 
 ThemeData kronelTheme() {
@@ -36,7 +36,7 @@ ThemeData kronelTheme() {
     ),
     navigationBarTheme: const NavigationBarThemeData(
       backgroundColor: KronelColors.sheet,
-      indicatorColor: KronelColors.paper,
+      indicatorColor: Color(0xFFF3E3D8),
     ),
     dividerTheme: const DividerThemeData(
       color: KronelColors.rule,
@@ -47,12 +47,12 @@ ThemeData kronelTheme() {
       filled: true,
       fillColor: KronelColors.sheet,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.zero,
+        borderRadius: BorderRadius.all(Radius.circular(6)),
         borderSide: BorderSide(color: KronelColors.ink),
       ),
     ),
     chipTheme: const ChipThemeData(
-      shape: RoundedRectangleBorder(),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(6))),
       side: BorderSide(color: KronelColors.ink),
     ),
   );

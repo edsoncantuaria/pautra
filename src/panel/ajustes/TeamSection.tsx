@@ -3,6 +3,8 @@ import { fold } from '../../lib/slug';
 import { Button } from '../../ui/Button';
 import { useConfirm } from '../../ui/Dialogs';
 import { Menu } from '../../ui/Menu';
+import { Select } from '../../ui/Select';
+import { Avatar } from '../../ui/Avatar';
 import { useToast } from '../../ui/Toasts';
 import { fieldErrors, inviteInput } from '../../lib/validation';
 import { ApiError, api } from '../api';
@@ -86,7 +88,7 @@ export function TeamSection() {
   else {
     body = shown.map((m) => (
       <div className="kv" key={m.userId}>
-        <span className="k">{m.name}<br /><span className="meta" style={{ fontWeight: 400 }}>{ROLE_LABEL[m.role]} · {m.email}</span></span>
+        <span className="k member"><Avatar name={m.name} photoUrl={m.photoUrl} size={40} /><span>{m.name}<br /><span className="meta" style={{ fontWeight: 400 }}>{ROLE_LABEL[m.role]} · {m.email}</span></span></span>
         {owner && m.role !== 'owner' && (
           <Menu label={`Ações de ${m.name}`} items={[{ label: m.role === 'editor' ? 'Tornar repórter' : 'Tornar editor(a)', onSelect: () => void changeRole(m) }, { sep: true }, { label: 'Remover da equipe…', danger: true, onSelect: () => void remove(m) }]} />
         )}
@@ -117,7 +119,7 @@ export function TeamSection() {
           </div>
           <div style={{ display: 'grid', gap: 6 }}>
             <label htmlFor="s-role">Papel</label>
-            <select className="select" id="s-role" value={role} onChange={(e) => setRole(e.target.value as typeof role)}><option value="reporter">Repórter</option><option value="editor">Editor(a)</option></select>
+            <Select id="s-role" value={role} options={[{ value: 'reporter', label: 'Repórter' }, { value: 'editor', label: 'Editor(a)' }]} onChange={(v) => setRole(v as typeof role)} />
           </div>
           <Button type="submit" variant="secondary" loading={sending}>Convidar</Button>
         </form>

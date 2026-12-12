@@ -4,6 +4,7 @@ import { portalText } from '../lib/i18n';
 import { formatDate, type PortalLocale } from '../lib/time';
 import type { Article } from '../server/content/types';
 import Photo from './Photo.astro';
+import AuthorAvatar from './AuthorAvatar.astro';
 
 interface Props {
   article: Article;
@@ -28,16 +29,16 @@ const when = article.publishedAt ? formatDate(article.publishedAt, locale, true)
         <h3 class="h-3">{article.title}</h3>
       </a>
       <p class="muted" style="font-size:17px">{article.dek}</p>
-      <p class="meta" style="margin-top:6px">{article.authorName} · {when}</p>
+      <p class="meta byline-inline" style="margin-top:6px"><AuthorAvatar name={article.authorName} photoUrl={article.authorPhotoUrl} size={24} /><span>{article.authorName} · {when}</span></p>
     </article>
   ) : (
-    <article class:list={['row-art', { noimg: !article.photo }]}>
+    <article class="row-art">
       <Photo photo={article.photo} />
       <a href={href}>
         <span class="kick-cat">{article.categoryName}</span>
         <h3 class="h-3" set:html={highlight(article.title, query)} />
         <p class="muted" set:html={highlight(article.dek, query)} />
-        <p class="meta" style="margin-top:6px">{article.authorName} · {when} · {t.readMin(article.readMin)}</p>
+        <p class="meta byline-inline" style="margin-top:6px"><AuthorAvatar name={article.authorName} photoUrl={article.authorPhotoUrl} size={24} /><span>{article.authorName} · {when} · {t.readMin(article.readMin)}</span></p>
       </a>
     </article>
   )

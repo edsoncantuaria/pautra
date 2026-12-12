@@ -4,8 +4,12 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões [S
 
 ## [Não lançado]
 
+### Adicionado
+- Foto do autor: envio em Ajustes → Sua foto (JPG, PNG ou WebP até 8 MB, formato conferido pelos bytes), com trocar e remover; aparece na assinatura da matéria, na capa do portal, na fila e no espelho da Mesa, na equipe e no cabeçalho. Sem foto, placeholder próprio com as iniciais; matéria sem capa também ganha placeholder próprio.
+- Componentes próprios no lugar de controles nativos visíveis: seletor (listbox com teclado), calendário com hora para o agendamento, caixa de seleção, rádio, controle deslizante do ponto focal e busca sem botão nativo.
+
 ### Alterado
-- Novo nome e identidade: Kronel. Campo salmão aprofundado, folha creme, tinta café e ação rubi; trio de estados no ar (selo rubi), agendada (sépia) e retirada (preto-café riscado), sempre com ícone e rótulo. Identificadores internos de banco e de pacote móvel mantidos para não quebrar instalações existentes.
+- Novo nome e identidade: Kronel. Painel, portal e app em neutro denso e quieto (neutros quentes, bordas finas, raio 6–8, sombra mínima, números tabulares), com salmão e rubi só como acento; a landing mantém o campo profundo de tijolo com o conteúdo em folha. Trio de estados no ar (selo rubi), agendada (sépia) e retirada (preto-café riscado), sempre com ícone e rótulo. Identificadores internos de banco e de pacote móvel mantidos para não quebrar instalações existentes.
 
 ## [1.0.0] - 2026-12-11
 

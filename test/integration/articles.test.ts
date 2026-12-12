@@ -195,4 +195,29 @@ describe('fotos', () => {
     const res = await upload([0xff, 0xd8, 0xff], 'grande.jpg', 8 * 1024 * 1024 + 1);
     expect(res.status).toBe(413);
   });
+
+  it('foto do autor: envia pelos bytes, aparece na matéria e na equipe, e sai ao remover', async () => {
+    const form = new FormData();
+    form.set('photo', new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3])], 'retrato.png'));
+    const sent = await h.call('/api/me/photo', { form, cookie: editor });
+    expect(sent.status).toBe(201);
+    const { url } = await sent.json();
+    expect(url).toMatch(/^\/media\/[0-9a-f]{32}\/[0-9a-f]{32}\.png$/);
+
+    const { article } = await create({ title: 'Matéria assinada com foto' });
+    const read = await (await h.call(`/api/articles/${article.id}`, { cookie: editor })).json();
+    expect(read.authorPhotoUrl).toBe(url);
+    const me = await (await h.call('/api/me', { cookie: editor })).json();
+    expect(me.user.photoUrl).toBe(url);
+    const team = await (await h.call('/api/newsroom/team', { cookie: editor })).json();
+    expect(team.members[0].photoUrl).toBe(url);
+
+    const fake = new FormData();
+    fake.set('photo', new File([new Uint8Array([0x3c, 0x73, 0x76, 0x67])], 'retrato.png'));
+    expect((await h.call('/api/me/photo', { form: fake, cookie: editor })).status).toBe(415);
+
+    expect((await h.call('/api/me/photo', { method: 'DELETE', cookie: editor })).status).toBe(200);
+    const after = await (await h.call(`/api/articles/${article.id}`, { cookie: editor })).json();
+    expect(after.authorPhotoUrl).toBeNull();
+  });
 });

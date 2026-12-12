@@ -10,7 +10,7 @@ const { photo, wide = false, eager = false } = Astro.props;
 ---
 
 {
-  photo && (
+  photo ? (
     <div class:list={['ph', { wide }]} style={`--fx:${photo.focalX}%;--fy:${photo.focalY}%`}>
       <img
         src={photo.url}
@@ -20,6 +20,10 @@ const { photo, wide = false, eager = false } = Astro.props;
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
       />
+    </div>
+  ) : (
+    <div class:list={['ph', 'ph-none', { wide }]} aria-hidden="true">
+      <span>Sem foto</span>
     </div>
   )
 }
