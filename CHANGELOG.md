@@ -2,6 +2,11 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+- Novo nome e identidade: Kronel. Campo salmão aprofundado, folha creme, tinta café e ação rubi; trio de estados no ar (selo rubi), agendada (sépia) e retirada (preto-café riscado), sempre com ícone e rótulo. Identificadores internos de banco e de pacote móvel mantidos para não quebrar instalações existentes.
+
 ## [1.0.0] - 2026-12-11
 
 ### Adicionado

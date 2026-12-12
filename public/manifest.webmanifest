@@ -1,9 +1,9 @@
 {
-  "name": "Tiragem",
-  "short_name": "Tiragem",
+  "name": "Kronel",
+  "short_name": "Kronel",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#FBE5D3",
-  "theme_color": "#FBE5D3",
+  "background_color": "#F3C6A5",
+  "theme_color": "#F3C6A5",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

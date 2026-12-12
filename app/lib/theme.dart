@@ -1,59 +1,59 @@
 import 'package:flutter/material.dart';
 
 /// Mesma paleta do portal: papel, tinta e o rubi dos botões. A fonte do portal (Newsreader) entra pelo pacote de fontes do sistema quando disponível.
-class TiragemColors {
-  static const paper = Color(0xFFFBE5D3);
-  static const sheet = Color(0xFFFFF6EC);
+class KronelColors {
+  static const paper = Color(0xFFF3C6A5);
+  static const sheet = Color(0xFFFFF3E6);
   static const ink = Color(0xFF2A1D17);
   static const ink2 = Color(0xFF5A4439);
   static const ruby = Color(0xFFB01050);
   static const rule = Color(0xFFD9BBA3);
 }
 
-ThemeData tiragemTheme() {
+ThemeData kronelTheme() {
   const fonts = ['Newsreader', 'Georgia', 'serif'];
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: TiragemColors.ruby,
+        seedColor: KronelColors.ruby,
         brightness: Brightness.light,
       ).copyWith(
-        primary: TiragemColors.ruby,
+        primary: KronelColors.ruby,
         onPrimary: Colors.white,
-        surface: TiragemColors.paper,
-        onSurface: TiragemColors.ink,
-        outline: TiragemColors.rule,
+        surface: KronelColors.paper,
+        onSurface: KronelColors.ink,
+        outline: KronelColors.rule,
       );
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: TiragemColors.paper,
+    scaffoldBackgroundColor: KronelColors.paper,
     fontFamilyFallback: fonts,
     appBarTheme: const AppBarTheme(
-      backgroundColor: TiragemColors.paper,
-      foregroundColor: TiragemColors.ink,
+      backgroundColor: KronelColors.paper,
+      foregroundColor: KronelColors.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
     ),
     navigationBarTheme: const NavigationBarThemeData(
-      backgroundColor: TiragemColors.sheet,
-      indicatorColor: TiragemColors.paper,
+      backgroundColor: KronelColors.sheet,
+      indicatorColor: KronelColors.paper,
     ),
     dividerTheme: const DividerThemeData(
-      color: TiragemColors.rule,
+      color: KronelColors.rule,
       space: 1,
       thickness: 1,
     ),
     inputDecorationTheme: const InputDecorationTheme(
       filled: true,
-      fillColor: TiragemColors.sheet,
+      fillColor: KronelColors.sheet,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.zero,
-        borderSide: BorderSide(color: TiragemColors.ink),
+        borderSide: BorderSide(color: KronelColors.ink),
       ),
     ),
     chipTheme: const ChipThemeData(
       shape: RoundedRectangleBorder(),
-      side: BorderSide(color: TiragemColors.ink),
+      side: BorderSide(color: KronelColors.ink),
     ),
   );
 }

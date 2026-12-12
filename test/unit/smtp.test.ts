@@ -19,7 +19,7 @@ function script(replies: string[]): { transport: SmtpTransport; written: string[
 }
 
 const mail = { to: 'ana@jornal.test', subject: 'Redefinir senha', text: 'Olá, Ana.\nLink: https://x.test/r?token=abc' };
-const config = { from: 'Tiragem <no-reply@tiragem.test>', secure: 'none' as const, hostname: 'app.test' };
+const config = { from: 'Kronel <no-reply@kronel.test>', secure: 'none' as const, hostname: 'app.test' };
 
 describe('SMTP', () => {
   it('monta a mensagem com assunto em UTF-8 e corpo em base64', () => {
@@ -34,7 +34,7 @@ describe('SMTP', () => {
     const { transport, written } = script(['220 oi', '250 ok', '250 ok', '250 ok', '354 vai', '250 enfileirada']);
     await smtpSend(transport, config, mail);
     expect(written[0]).toBe('EHLO app.test\r\n');
-    expect(written).toContain('MAIL FROM:<no-reply@tiragem.test>\r\n');
+    expect(written).toContain('MAIL FROM:<no-reply@kronel.test>\r\n');
     expect(written).toContain('RCPT TO:<ana@jornal.test>\r\n');
     expect(written.at(-1)).toBe('QUIT\r\n');
   });

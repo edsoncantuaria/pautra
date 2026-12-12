@@ -122,7 +122,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
       children: [
         if (_offline)
           Container(
-            color: TiragemColors.sheet,
+            color: KronelColors.sheet,
             padding: const EdgeInsets.all(12),
             child: Text(t.offlineBanner),
           ),
@@ -137,7 +137,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                 article.photo!.caption,
                 article.photo!.credit,
               ].where((s) => s.isNotEmpty).join(' · '),
-              style: text.labelMedium?.copyWith(color: TiragemColors.ink2),
+              style: text.labelMedium?.copyWith(color: KronelColors.ink2),
             ),
           ),
         Padding(
@@ -149,7 +149,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                 Text(
                   article.categoryName!.toUpperCase(),
                   style: text.labelMedium?.copyWith(
-                    color: TiragemColors.ruby,
+                    color: KronelColors.ruby,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.2,
                   ),
@@ -168,7 +168,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                   article.dek,
                   style: text.titleMedium?.copyWith(
                     fontStyle: FontStyle.italic,
-                    color: TiragemColors.ink2,
+                    color: KronelColors.ink2,
                   ),
                 ),
               const SizedBox(height: 10),
@@ -177,7 +177,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                   if (article.authorName.isNotEmpty) t.by(article.authorName),
                   t.readMinutes(minutes),
                 ].join(' · '),
-                style: text.labelLarge?.copyWith(color: TiragemColors.ink2),
+                style: text.labelLarge?.copyWith(color: KronelColors.ink2),
               ),
               const Divider(height: 28),
               if (article.body != null) BodyView(body: article.body!),

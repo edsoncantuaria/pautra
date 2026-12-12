@@ -17,7 +17,7 @@ const NEXT: Piece[] = [
 ];
 const FIRST_COUNT = 14;
 
-/** Capa de exemplo do hero: a tira sobe, encaixa no espaço livre e o odômetro da tiragem avança. */
+/** Capa de exemplo do hero: a tira sobe, encaixa no espaço livre e o odômetro da kronel avança. */
 export function FrontPage() {
   const sheet = useRef<HTMLDivElement>(null);
   const [placed, setPlaced] = useState<Piece[]>([START]);

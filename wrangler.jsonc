@@ -1,5 +1,5 @@
 {
-  "name": "tiragem",
+  "name": "kronel",
   "main": "./dist/_worker.js/index.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],

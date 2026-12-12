@@ -21,7 +21,7 @@ Future<void> main() async {
         store: PrefsStore(prefs),
         push: push,
       ),
-      child: const TiragemApp(),
+      child: const KronelApp(),
     ),
   );
 }
