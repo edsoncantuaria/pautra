@@ -1,5 +1,6 @@
 import { Menu, type MenuItem } from '../../ui/Menu';
 import { StatusTag } from '../../ui/StatusTag';
+import { Avatar } from '../../ui/Avatar';
 import { type Article, SLOT_LABELS } from '../types';
 
 export interface QueueActions {
@@ -51,13 +52,13 @@ export function QueueItem({ article, occupied, actions }: { article: Article; oc
         e.currentTarget.closest('.mesa')?.classList.remove('dragging');
       }}
     >
-      {draggable && <span className="grip" aria-hidden="true" title="Arraste para um espaço da capa" />}
+      {draggable && <span className="grip" aria-hidden="true" />}
       <h3 className="q-title"><a href={editorHref}>{article.title}</a></h3>
       <Menu items={menu} label={`Ações de “${article.title}”`} />
       <div className="q-meta">
         <StatusTag status={article.status} />
         <span>{article.categoryName ?? 'Sem editoria'}</span>
-        <span className="q-au">{article.authorName || 'Sem autoria'}</span>
+        <span className="q-au byline-inline">{article.authorName && <Avatar name={article.authorName} photoUrl={article.authorPhotoUrl} size={22} />}<span>{article.authorName || 'Sem autoria'}</span></span>
         {blocked && <span className="miss">Falta {missing.join(' e ')}</span>}
         {article.scheduledAt && <span>{fmtWhen(article.scheduledAt)}</span>}
         {article.slot && <span><b>Capa: {SLOT_LABELS[article.slot]}</b></span>}

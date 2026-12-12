@@ -4,6 +4,7 @@ import { formatDate } from '../../lib/time';
 import { Button } from '../../ui/Button';
 import { useConfirm } from '../../ui/Dialogs';
 import { InfoTip } from '../../ui/InfoTip';
+import { Select } from '../../ui/Select';
 import { useToast } from '../../ui/Toasts';
 import { ApiError, api } from '../api';
 import { EmptyBox, ErrorBox, LoadingBox, SearchBox, useLoad } from '../common';
@@ -78,17 +79,12 @@ export function Push() {
       <form id="pform" noValidate onSubmit={(e) => { e.preventDefault(); void send(); }}>
         <div className="field">
           <label htmlFor="p-edit">Editoria</label>
-          <select className="select" id="p-edit" value={category?.id} aria-describedby="p-optin" onChange={(e) => pick(e.target.value, '')}>
-            {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-          </select>
+          <Select id="p-edit" value={category?.id ?? ''} describedBy="p-optin" options={categories.map((c) => ({ value: c.id, label: c.name }))} onChange={(v) => pick(v, '')} />
           <p className="hint" id="p-optin">{category ? `${number(category.audience)} leitores com ${category.name} ligada. Restam ${Math.max(0, left)} de ${overview.data?.dailyLimit} envios hoje.` : ''}</p>
         </div>
         <div className="field">
           <label htmlFor="p-art">Matéria que abre ao tocar</label>
-          <select className="select" id="p-art" value={articleId} onChange={(e) => pick(category?.id ?? '', e.target.value)}>
-            <option value="">{articles.length ? 'Abrir a capa do portal' : 'Nenhuma matéria no ar nesta editoria'}</option>
-            {articles.map((a) => <option key={a.id} value={a.id}>{a.title}</option>)}
-          </select>
+          <Select id="p-art" value={articleId} options={[{ value: '', label: articles.length ? 'Abrir a capa do portal' : 'Nenhuma matéria no ar nesta editoria' }, ...articles.map((a) => ({ value: a.id, label: a.title }))]} onChange={(v) => pick(category?.id ?? '', v)} />
         </div>
         <div className="field">
           <label htmlFor="p-title">Texto da notificação</label>

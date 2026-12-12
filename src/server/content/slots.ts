@@ -1,7 +1,7 @@
 import { SLOT_KEYS, type SlotKey } from '../../lib/validation';
 import { type Db, first, rows } from '../db';
 import { DomainError, notFound } from '../errors';
-import { ARTICLE_COLUMNS, type Article, type ArticleRow, toArticle } from './types';
+import { ARTICLE_COLUMNS, AUTHOR_JOIN, type Article, type ArticleRow, toArticle } from './types';
 
 export interface MirrorSlot {
   slot: SlotKey;
@@ -13,7 +13,7 @@ export async function getMirror(db: Db, newsroomId: string): Promise<MirrorSlot[
     db
       .prepare(
         `SELECT ${ARTICLE_COLUMNS}, s.slot AS slot
-         FROM slots s JOIN articles a ON a.id = s.article_id LEFT JOIN categories c ON c.id = a.category_id
+         FROM slots s JOIN articles a ON a.id = s.article_id LEFT JOIN categories c ON c.id = a.category_id ${AUTHOR_JOIN}
          WHERE s.newsroom_id = ?`,
       )
       .bind(newsroomId),

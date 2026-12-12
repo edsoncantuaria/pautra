@@ -1,6 +1,7 @@
 ---
 import ArticleTools from '../../../../components/ArticleTools.astro';
 import Photo from '../../../../components/Photo.astro';
+import AuthorAvatar from '../../../../components/AuthorAvatar.astro';
 import PortalFrame from '../../../../components/PortalFrame.astro';
 import { portalText } from '../../../../lib/i18n';
 import { renderBody } from '../../../../lib/markup';
@@ -48,19 +49,15 @@ const jsonLd = JSON.stringify({
       <h1 class="h-hero">{article.title}</h1>
       <p class="lede">{article.dek}</p>
       <div class="byline">
-        {article.authorName && <span class="meta"><b>{article.authorName}</b></span>}
+        {article.authorName && <span class="meta byline-inline"><AuthorAvatar name={article.authorName} photoUrl={article.authorPhotoUrl} size={32} /><b>{article.authorName}</b></span>}
         <span class="meta">{published}</span>
         <span class="meta">{t.readMin(article.readMin)}</span>
       </div>
     </header>
-    {
-      article.photo && (
-        <figure>
-          <Photo photo={article.photo} wide eager />
-          {caption && <figcaption class="figcap">{caption}</figcaption>}
-        </figure>
-      )
-    }
+    <figure>
+      <Photo photo={article.photo} wide eager />
+      {caption && <figcaption class="figcap">{caption}</figcaption>}
+    </figure>
     <div class="art-grid">
       <div class="prose" set:html={renderBody(article.body ?? '')} />
       <aside class="side-tools" aria-label={t.share}>

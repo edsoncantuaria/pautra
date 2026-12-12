@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from 'react';
 import { InfoTip } from '../../ui/InfoTip';
+import { Select } from '../../ui/Select';
 import { Button } from '../../ui/Button';
 import { useToast } from '../../ui/Toasts';
 import { fieldErrors, newsroomInput } from '../../lib/validation';
@@ -55,9 +56,7 @@ export function PortalSection() {
         <div className="ed-grid2">
           <div className="field">
             <label htmlFor="s-lang">Idioma do portal</label>
-            <select className="select" id="s-lang" value={form.locale} onChange={(e) => setForm({ ...form, locale: e.target.value as typeof form.locale })}>
-              {LOCALES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </select>
+            <Select id="s-lang" value={form.locale} options={LOCALES.map(([v, l]) => ({ value: v, label: l }))} onChange={(v) => setForm({ ...form, locale: v as typeof form.locale })} />
           </div>
           <div className="field">
             <label htmlFor="s-dom">Endereço</label>
@@ -67,9 +66,7 @@ export function PortalSection() {
         </div>
         <div className="kv">
           <span className="k"><label htmlFor="s-ttl">Tempo de cache da home</label> <InfoTip label="Como funciona o cache e os índices" text="Ao publicar, o cache das páginas afetadas é limpo. O tempo abaixo vale só para a leitura comum, quando ninguém publicou nada. A listagem usa índices por (status, publicada em) e por (editoria, status, publicada em)." /></span>
-          <select className="select" id="s-ttl" style={{ width: 'auto' }} value={form.cacheTtl} onChange={(e) => setForm({ ...form, cacheTtl: Number(e.target.value) as typeof form.cacheTtl })}>
-            {TTLS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-          </select>
+          <Select id="s-ttl" style={{ width: 'auto' }} value={String(form.cacheTtl)} options={TTLS.map(([v, l]) => ({ value: String(v), label: l }))} onChange={(v) => setForm({ ...form, cacheTtl: Number(v) as typeof form.cacheTtl })} />
         </div>
         <div className="kv"><span className="k">Limpar cache ao publicar</span><span className="v">Ligado, sempre</span></div>
         <div className="kv"><span className="k">Paginação das editorias</span><span className="v">Por cursor</span></div>

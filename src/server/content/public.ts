@@ -1,6 +1,6 @@
 import type { PortalLocale } from '../../lib/time';
 import { type Db, first, rows } from '../db';
-import { ARTICLE_COLUMNS, type Article, type ArticleRow, toArticle } from './types';
+import { ARTICLE_COLUMNS, AUTHOR_JOIN, type Article, type ArticleRow, toArticle } from './types';
 
 /**
  * Leituras do portal e do app. Cada consulta usa um índice de `articles` (ver migrations/0001_init.sql),
@@ -67,7 +67,7 @@ export async function listPublished(
   const found = await rows<ArticleRow>(
     db
       .prepare(
-        `SELECT ${ARTICLE_COLUMNS} FROM articles a LEFT JOIN categories c ON c.id = a.category_id
+        `SELECT ${ARTICLE_COLUMNS} FROM articles a LEFT JOIN categories c ON c.id = a.category_id ${AUTHOR_JOIN}
          WHERE ${filters.join(' AND ')} ORDER BY a.published_at DESC, a.id DESC LIMIT ${limit + 1}`,
       )
       .bind(...params),
@@ -81,7 +81,7 @@ export async function findPublished(db: Db, newsroomId: string, slug: string): P
   const row = await first<ArticleRow>(
     db
       .prepare(
-        `SELECT ${ARTICLE_COLUMNS}, a.body FROM articles a LEFT JOIN categories c ON c.id = a.category_id
+        `SELECT ${ARTICLE_COLUMNS}, a.body FROM articles a LEFT JOIN categories c ON c.id = a.category_id ${AUTHOR_JOIN}
          WHERE a.newsroom_id = ? AND a.slug = ? AND a.status = 'published'`,
       )
       .bind(newsroomId, slug),
@@ -95,7 +95,7 @@ export async function frontSlots(db: Db, newsroomId: string): Promise<Record<str
     db
       .prepare(
         `SELECT ${ARTICLE_COLUMNS}, s.slot AS slot
-         FROM slots s JOIN articles a ON a.id = s.article_id LEFT JOIN categories c ON c.id = a.category_id
+         FROM slots s JOIN articles a ON a.id = s.article_id LEFT JOIN categories c ON c.id = a.category_id ${AUTHOR_JOIN}
          WHERE s.newsroom_id = ? AND a.status = 'published'`,
       )
       .bind(newsroomId),
@@ -117,7 +117,7 @@ export async function searchPublished(db: Db, newsroomId: string, text: string, 
     db
       .prepare(
         `SELECT ${ARTICLE_COLUMNS} FROM articles_fts f
-         JOIN articles a ON a.rowid = f.rowid LEFT JOIN categories c ON c.id = a.category_id
+         JOIN articles a ON a.rowid = f.rowid LEFT JOIN categories c ON c.id = a.category_id ${AUTHOR_JOIN}
          WHERE articles_fts MATCH ? AND a.status = 'published' ORDER BY a.published_at DESC, a.id DESC LIMIT ${limit}`,
       )
       .bind(expression),

@@ -16,6 +16,7 @@ export interface ArticleRow {
   category_slug: string | null;
   author_id: string | null;
   author_name: string;
+  author_photo_key?: string | null;
   status: ArticleStatus;
   photo_key: string | null;
   photo_alt: string;
@@ -51,6 +52,7 @@ export interface Article {
   categorySlug: string | null;
   authorId: string | null;
   authorName: string;
+  authorPhotoUrl: string | null;
   status: ArticleStatus;
   photo: Photo | null;
   scheduledAt: number | null;
@@ -61,7 +63,10 @@ export interface Article {
 
 export const ARTICLE_COLUMNS = `a.id, a.slug, a.title, a.dek, a.words, a.category_id, a.author_id, a.author_name, a.status,
   a.photo_key, a.photo_alt, a.photo_caption, a.photo_credit, a.focal_x, a.focal_y, a.scheduled_at, a.published_at, a.updated_at,
-  c.name AS category_name, c.slug AS category_slug`;
+  c.name AS category_name, c.slug AS category_slug, u.photo_key AS author_photo_key`;
+
+/** Toda consulta de matéria junta a foto do autor (`u`) para a assinatura. */
+export const AUTHOR_JOIN = 'LEFT JOIN users u ON u.id = a.author_id';
 
 export function toArticle(row: ArticleRow, withBody = false): Article {
   const url = photoUrl(row.photo_key);
@@ -77,6 +82,7 @@ export function toArticle(row: ArticleRow, withBody = false): Article {
     categorySlug: row.category_slug,
     authorId: row.author_id,
     authorName: row.author_name,
+    authorPhotoUrl: photoUrl(row.author_photo_key ?? null),
     status: row.status,
     photo:
       row.photo_key && url

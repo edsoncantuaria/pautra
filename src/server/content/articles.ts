@@ -3,7 +3,7 @@ import { wordsOf } from '../../lib/reading';
 import { slugify } from '../../lib/slug';
 import { type Db, first, newId, rows } from '../db';
 import { notFound } from '../errors';
-import { ARTICLE_COLUMNS, type Article, type ArticleRow, toArticle } from './types';
+import { ARTICLE_COLUMNS, AUTHOR_JOIN, type Article, type ArticleRow, toArticle } from './types';
 
 /** Matérias no ar há mais que isso saem da fila da mesa; continuam acháveis pela busca. */
 export const LIVE_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
@@ -11,6 +11,7 @@ const QUEUE_LIMIT = 200;
 
 const FROM_JOINS = `FROM articles a
   LEFT JOIN categories c ON c.id = a.category_id
+  ${AUTHOR_JOIN}
   LEFT JOIN slots s ON s.article_id = a.id`;
 
 const likePattern = (q: string): string => `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;

@@ -3,9 +3,10 @@ import { useMe } from '../PanelShell';
 import { CategoriesSection } from './CategoriesSection';
 import { PapersSection } from './PapersSection';
 import { PortalSection } from './PortalSection';
+import { ProfileSection } from './ProfileSection';
 import { TeamSection } from './TeamSection';
 
-const SECTIONS = [['portal', 'Portal'], ['editorias', 'Editorias'], ['equipe', 'Equipe'], ['jornais', 'Seus jornais']] as const;
+const SECTIONS = [['foto', 'Sua foto'], ['portal', 'Portal'], ['editorias', 'Editorias'], ['equipe', 'Equipe'], ['jornais', 'Seus jornais']] as const;
 
 export function Ajustes() {
   const { me } = useMe();
@@ -22,13 +23,17 @@ export function Ajustes() {
     <main id="main" className="wrap">
       <div className="page-title"><div><p className="kicker">{me.newsroom.name}</p><h1 className="h-1">Ajustes</h1></div></div>
       {!canEdit ? (
-        <div className="empty"><h3>Ajustes são da edição</h3><p>Repórteres escrevem na Mesa de pauta. Fale com a editoria para mudar o portal.</p></div>
+        <div>
+          <ProfileSection />
+          <div className="empty"><h3>Os demais ajustes são da edição</h3><p>Repórteres escrevem na Mesa de pauta. Fale com a editoria para mudar o portal.</p></div>
+        </div>
       ) : (
         <div className="set-grid">
           <nav className="set-nav" aria-label="Seções dos ajustes">
             {SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={current === id}>{label}</a>)}
           </nav>
           <div>
+            <ProfileSection />
             <PortalSection />
             <CategoriesSection />
             <TeamSection />
