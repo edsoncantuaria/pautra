@@ -151,7 +151,7 @@ export function Mesa() {
           </div>
         </div>
       )}
-      <div className="tabs pane-tabs" role="tablist" aria-label="Painéis da mesa">
+      <div className="tabs pane-tabs pane-tabs-all" role="tablist" aria-label="Painéis da mesa">
         {(['fila', 'espelho'] as const).map((key) => (
           <button key={key} type="button" role="tab" aria-selected={pane === key} onClick={() => setPane(key)}>{key === 'fila' ? 'Fila' : 'Espelho da home'}</button>
         ))}
