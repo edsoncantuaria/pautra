@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import type { D1Database } from '@cloudflare/workers-types';
 import { createWorld } from '../test/helpers/db';
-import { ARTICLE_COLUMNS } from '../src/server/content/types';
+import { ARTICLE_COLUMNS, AUTHOR_JOIN } from '../src/server/content/types';
 
 const print = (line: string): void => void process.stdout.write(`${line}\n`);
 
@@ -58,13 +58,13 @@ async function naive(): Promise<Record<string, number>> {
 }
 
 async function optimized(): Promise<Record<string, number>> {
-  const select = `SELECT ${ARTICLE_COLUMNS} ${FROM}`;
-  const search = `SELECT ${ARTICLE_COLUMNS} FROM articles_fts f JOIN articles a ON a.rowid = f.rowid LEFT JOIN categories c ON c.id = a.category_id WHERE articles_fts MATCH ? AND a.status = 'published' ORDER BY a.published_at DESC, a.id DESC LIMIT 30`;
+  const select = `SELECT ${ARTICLE_COLUMNS} ${FROM} ${AUTHOR_JOIN}`;
+  const search = `SELECT ${ARTICLE_COLUMNS} FROM articles_fts f JOIN articles a ON a.rowid = f.rowid LEFT JOIN categories c ON c.id = a.category_id ${AUTHOR_JOIN} WHERE articles_fts MATCH ? AND a.status = 'published' ORDER BY a.published_at DESC, a.id DESC LIMIT 30`;
   const cursorRow = await db.prepare(`SELECT published_at, id FROM articles WHERE newsroom_id = ? AND category_id = ? AND status = 'published' ORDER BY published_at DESC, id DESC LIMIT 1 OFFSET ${(DEEP_PAGE - 1) * PAGE - 1}`).bind(NEWSROOM, category).first<{ published_at: number; id: string }>();
   return {
     'Capa (12 mais recentes)': await reads(`${select} WHERE a.newsroom_id = ?1 AND a.status = 'published' ORDER BY a.published_at DESC, a.id DESC LIMIT 13`, NEWSROOM),
     [`Editoria, página ${DEEP_PAGE}`]: await reads(`${select} WHERE a.newsroom_id = ?1 AND a.category_id = ?2 AND a.status = 'published' AND (a.published_at < ?3 OR (a.published_at = ?3 AND a.id < ?4)) ORDER BY a.published_at DESC, a.id DESC LIMIT ${PAGE + 1}`, NEWSROOM, category, cursorRow?.published_at, cursorRow?.id),
-    'Matéria por endereço': await reads(`SELECT ${ARTICLE_COLUMNS}, a.body ${FROM} WHERE a.newsroom_id = ? AND a.slug = ? AND a.status = 'published'`, NEWSROOM, slug),
+    'Matéria por endereço': await reads(`SELECT ${ARTICLE_COLUMNS}, a.body ${FROM} ${AUTHOR_JOIN} WHERE a.newsroom_id = ? AND a.slug = ? AND a.status = 'published'`, NEWSROOM, slug),
     'Busca "ponte" (1 em 8 combina)': await reads(search, `nid:"${NEWSROOM}" AND "ponte"*`),
     'Busca "4242" (1 combina)': await reads(search, `nid:"${NEWSROOM}" AND "4242"*`),
   };
