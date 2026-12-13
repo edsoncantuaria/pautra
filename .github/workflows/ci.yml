@@ -23,6 +23,11 @@ jobs:
 
   android:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # gradle.properties e enxuto para a maquina local; no runner isso
+      # estoura a Metaspace no lint do build release e trava.
+      GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -XX:+UseG1GC"
     defaults:
       run:
         working-directory: app
@@ -34,6 +39,7 @@ jobs:
           java-version: 17
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: 3.47.5
           channel: stable
           cache: true
       - run: flutter pub get
@@ -52,6 +58,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: 3.47.5
           channel: stable
           cache: true
       - run: flutter pub get
