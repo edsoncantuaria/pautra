@@ -2,10 +2,7 @@ import { type ReactNode, createContext, useCallback, useContext, useEffect, useM
 import { ConfirmProvider } from '../ui/Dialogs';
 import { LinkButton } from '../ui/Button';
 import { Menu } from '../ui/Menu';
-import { InfoTip } from '../ui/InfoTip';
-import { Odometer } from '../ui/Odometer';
 import { Seal } from '../ui/Seal';
-import { Avatar } from '../ui/Avatar';
 import { ToastProvider } from '../ui/Toasts';
 import { ApiError, api } from './api';
 import { type Me, ROLE_LABEL } from './types';
@@ -25,7 +22,10 @@ export function useMe(): MeState {
   return state;
 }
 
-const edition = (): string => new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date());
+const edition = (): string =>
+  new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(
+    new Date(),
+  );
 
 const ICONS: Record<string, ReactNode> = {
   mesa: <path d="M3 4h18v16H3zM3 9h18M12 9v11" />,
@@ -36,7 +36,9 @@ const ICONS: Record<string, ReactNode> = {
 };
 
 const Icon = ({ name }: { name: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">{ICONS[name]}</svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    {ICONS[name]}
+  </svg>
 );
 
 function useMeLoader() {
@@ -65,7 +67,12 @@ function Header({ me, page }: { me: Me; page: PanelPage }) {
   const links = [
     ['mesa', '/painel', 'Mesa de pauta'],
     ['agenda', '/painel/agenda', 'Agenda'],
-    ...(staff ? [['push', '/painel/push', 'Push'], ['ajustes', '/painel/ajustes', 'Ajustes']] : []),
+    ...(staff
+      ? [
+          ['push', '/painel/push', 'Push'],
+          ['ajustes', '/painel/ajustes', 'Ajustes'],
+        ]
+      : []),
   ] as const;
   const papers = [
     { head: 'Jornais da conta' },
@@ -73,7 +80,8 @@ function Header({ me, page }: { me: Me; page: PanelPage }) {
       label: n.name,
       hint: n.id === me.newsroom.id ? 'atual' : 'trocar',
       onSelect: () => {
-        if (n.id !== me.newsroom.id) void api.post('/me/newsroom', { newsroomId: n.id }).then(() => location.assign('/painel'));
+        if (n.id !== me.newsroom.id)
+          void api.post('/me/newsroom', { newsroomId: n.id }).then(() => location.assign('/painel'));
       },
     })),
   ];
@@ -81,36 +89,55 @@ function Header({ me, page }: { me: Me; page: PanelPage }) {
     await api.post('/auth/logout').catch(() => undefined);
     location.assign('/entrar');
   };
+  const userMenu = [
+    { label: 'Ver o portal', href: `/j/${me.newsroom.slug}` },
+    { label: 'Sair', onSelect: () => void logout() },
+  ];
   return (
     <header className="pbar">
-      <div className="pstrip">
-        <div className="wrap">
-          <div className="ps-l">
-            <Menu items={papers} label={`${me.newsroom.name} Edição de ${edition()}, trocar de jornal`} className="ps-paper" trigger={{ text: me.newsroom.name, className: 'ps-btn', chevron: true, sub: `Edição de ${edition()}` }} />
-            <span className="ps-ed">Edição de {edition()}</span>
-          </div>
-          <div className="ps-r">
-            <span className="ps-user">
-              <Avatar name={me.user.name} photoUrl={me.user.photoUrl} size={30} />
-              <span className="ps-name"><b>{me.user.name}</b><span className="ps-role"> · {ROLE_LABEL[me.user.role]}</span></span>
-            </span>
-            <a className="ps-link hide-m" href={`/j/${me.newsroom.slug}`}>Ver o portal</a>
-            <button type="button" className="ps-link link-btn" onClick={() => void logout()}>Sair</button>
-          </div>
-        </div>
-      </div>
       <div className="prow">
         <div className="wrap">
-          <a className="brand" href="/painel"><Seal />Kronel</a>
+          <a className="brand" href="/painel">
+            <Seal />
+            Kronel
+          </a>
           <nav className="pnav" aria-label="Painel">
-            {links.map(([key, href, label]) => <a key={key} href={href} aria-current={page === key ? 'page' : undefined}>{label}</a>)}
+            {links.map(([key, href, label]) => (
+              <a key={key} href={href} aria-current={page === key ? 'page' : undefined}>
+                {label}
+              </a>
+            ))}
           </nav>
           <div className="pright">
-            <div className="tir-box">
-              <span className="lbl">Tiragem do dia<span className="x"><InfoTip text="Matérias publicadas hoje. Sobe um número a cada publicação." label="O que é a tiragem do dia" /></span></span>
-              <Odometer value={me.tiragem} />
-            </div>
-            {page !== 'editor' && <LinkButton variant="secondary" small className="hide-m" href="/painel/editor/novo">Nova matéria</LinkButton>}
+            <Menu
+              items={papers}
+              label={`${me.newsroom.name} Edição de ${edition()}, trocar de jornal`}
+              className="ps-paper"
+              trigger={{
+                text: me.newsroom.name,
+                className: 'ps-btn',
+                chevron: true,
+                sub: `Edição de ${edition()}`,
+              }}
+            />
+            <span className="tir-inline" title="Matérias publicadas hoje">
+              Tiragem <b className="num">{me.tiragem}</b>
+            </span>
+            {page !== 'editor' && (
+              <LinkButton small className="hide-m" href="/painel/editor/novo">
+                Nova matéria
+              </LinkButton>
+            )}
+            <Menu
+              items={userMenu}
+              label={`Conta de ${me.user.name}`}
+              trigger={{
+                text: me.user.name,
+                className: 'ps-btn',
+                chevron: true,
+                sub: ROLE_LABEL[me.user.role],
+              }}
+            />
           </div>
         </div>
       </div>
@@ -123,13 +150,28 @@ function BottomBar({ page, staff }: { page: PanelPage; staff: boolean }) {
     ['mesa', '/painel', 'Mesa'],
     ['agenda', '/painel/agenda', 'Agenda'],
     ['novo', '/painel/editor/novo', 'Nova'],
-    ...(staff ? [['push', '/painel/push', 'Push'], ['ajustes', '/painel/ajustes', 'Ajustes']] : []),
+    ...(staff
+      ? [
+          ['push', '/painel/push', 'Push'],
+          ['ajustes', '/painel/ajustes', 'Ajustes'],
+        ]
+      : []),
   ] as const;
   return (
-    <nav className="bbar" aria-label="Painel (celular)" style={{ gridTemplateColumns: `repeat(${items.length},1fr)` }}>
+    <nav
+      className="bbar"
+      aria-label="Painel (celular)"
+      style={{ gridTemplateColumns: `repeat(${items.length},1fr)` }}
+    >
       {items.map(([key, href, label]) => (
-        <a key={key} href={href} className={key === 'novo' ? 'new' : ''} aria-current={page === key || (key === 'novo' && page === 'editor') ? 'page' : undefined}>
-          <Icon name={key} />{label}
+        <a
+          key={key}
+          href={href}
+          className={key === 'novo' ? 'new' : ''}
+          aria-current={page === key || (key === 'novo' && page === 'editor') ? 'page' : undefined}
+        >
+          <Icon name={key} />
+          {label}
         </a>
       ))}
     </nav>
@@ -149,19 +191,29 @@ export function PanelShell({ page, children }: { page: PanelPage; children: Reac
         <div className="errbox" role="alert">
           <h3>Não consegui abrir o painel</h3>
           <p>{error}</p>
-          <button type="button" className="btn sec sm" onClick={() => void load()}><span className="lbl">Tentar de novo</span></button>
+          <button type="button" className="btn sec sm" onClick={() => void load()}>
+            <span className="lbl">Tentar de novo</span>
+          </button>
         </div>
       </main>
     );
   }
   if (!me || !value) {
-    return <main id="main" className="wrap" style={{ paddingTop: 48 }} aria-busy="true"><p className="meta" role="status">Carregando a redação…</p></main>;
+    return (
+      <main id="main" className="wrap" style={{ paddingTop: 48 }} aria-busy="true">
+        <p className="meta" role="status">
+          Carregando a redação…
+        </p>
+      </main>
+    );
   }
   return (
     <MeContext.Provider value={value}>
       <ToastProvider>
         <ConfirmProvider>
-          <a className="skip" href="#main">Ir para o conteúdo</a>
+          <a className="skip" href="#main">
+            Ir para o conteúdo
+          </a>
           <Header me={me} page={page} />
           {children}
           <BottomBar page={page} staff={me.user.role !== 'reporter'} />
