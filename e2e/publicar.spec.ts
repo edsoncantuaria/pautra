@@ -7,6 +7,7 @@ test('cria o jornal, escreve, publica e a matéria aparece no portal', async ({ 
   await expect(page.getByRole('heading', { name: 'A fila está vazia' })).toBeVisible();
 
   await page.goto('/painel/ajustes');
+  await page.getByRole('tab', { name: 'Editorias' }).click();
   await page.getByLabel('Nova editoria').fill('Cidade');
   await page.getByRole('button', { name: 'Adicionar' }).click();
   await expect(page.getByText('/editoria/cidade')).toBeVisible();
@@ -41,6 +42,7 @@ test('cria o jornal, escreve, publica e a matéria aparece no portal', async ({ 
 test('tempo de leitura é o mesmo no editor e no portal', async ({ page, context }) => {
   await registerNewsroom(page, 'Folha do Planalto');
   await page.goto('/painel/ajustes');
+  await page.getByRole('tab', { name: 'Editorias' }).click();
   await page.getByLabel('Nova editoria').fill('Política');
   await page.getByRole('button', { name: 'Adicionar' }).click();
   await expect(page.getByText('/editoria/politica')).toBeVisible();
