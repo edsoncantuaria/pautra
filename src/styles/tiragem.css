@@ -316,9 +316,9 @@ a:hover{text-decoration-thickness:2px}
 /* ajustes */
 .set-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s7);padding-top:var(--s4)}
 .set-nav{position:sticky;top:84px;align-self:start}
-.set-nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;color:var(--ink2);border-left:4px solid transparent;padding-left:12px}
-.set-nav a:hover{color:var(--ink)}
-.set-nav a[aria-current=true]{border-left-color:var(--ink);color:var(--ink)}
+.set-nav button{display:flex;align-items:center;min-height:44px;font:inherit;font-weight:600;color:var(--ink2);border:0;border-left:4px solid transparent;padding-left:12px;background:none;text-align:left;width:100%}
+.set-nav button:hover{color:var(--ink)}
+.set-nav button[aria-selected=true]{border-left-color:var(--ink);color:var(--ink)}
 .set-sec{padding:0 0 var(--s7)}
 .set-sec h2{font-size:28px;letter-spacing:-.015em;padding-bottom:8px;border-bottom:1px solid var(--ink);margin-bottom:var(--s4)}
 .kv{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:center}
@@ -443,8 +443,8 @@ a:hover{text-decoration-thickness:2px}
   .cols>.col:first-child{border-top:0}
   .set-grid{grid-template-columns:1fr;gap:var(--s4)}
   .set-nav{position:static;display:flex;overflow-x:auto;gap:8px;border-bottom:1px solid var(--rule)}
-  .set-nav a{border-left:0;border-bottom:4px solid transparent;white-space:nowrap;padding:0 8px}
-  .set-nav a[aria-current=true]{border-bottom-color:var(--ink)}
+  .set-nav button{border-left:0;border-bottom:4px solid transparent;white-space:nowrap;padding:0 8px;width:auto}
+  .set-nav button[aria-selected=true]{border-bottom-color:var(--ink)}
   .auth-art{padding:var(--s5)}
   .auth-art .cols-mini{display:none}
   .auth-form{padding:var(--s6) var(--s5)}

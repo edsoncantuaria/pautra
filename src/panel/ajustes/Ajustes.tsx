@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useMe } from '../PanelShell';
 import { CategoriesSection } from './CategoriesSection';
 import { PapersSection } from './PapersSection';
@@ -13,12 +13,6 @@ export function Ajustes() {
   const [current, setCurrent] = useState<string>('portal');
   const canEdit = me.user.role !== 'reporter';
 
-  useEffect(() => {
-    const io = new IntersectionObserver((entries) => entries.forEach((en) => en.isIntersecting && setCurrent(en.target.id)), { rootMargin: '-20% 0px -70% 0px' });
-    document.querySelectorAll('.set-sec').forEach((s) => io.observe(s));
-    return () => io.disconnect();
-  }, [canEdit]);
-
   return (
     <main id="main" className="wrap">
       <div className="page-title"><div><p className="kicker">{me.newsroom.name}</p><h1 className="h-1">Ajustes</h1></div></div>
@@ -29,15 +23,15 @@ export function Ajustes() {
         </div>
       ) : (
         <div className="set-grid">
-          <nav className="set-nav" aria-label="Seções dos ajustes">
-            {SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={current === id}>{label}</a>)}
+          <nav className="set-nav" aria-label="Seções dos ajustes" role="tablist">
+            {SECTIONS.map(([id, label]) => <button key={id} type="button" role="tab" id={`tab-${id}`} aria-selected={current === id} onClick={() => setCurrent(id)}>{label}</button>)}
           </nav>
-          <div>
-            <ProfileSection />
-            <PortalSection />
-            <CategoriesSection />
-            <TeamSection />
-            <PapersSection />
+          <div role="tabpanel" aria-labelledby={`tab-${current}`}>
+            {current === 'foto' && <ProfileSection />}
+            {current === 'portal' && <PortalSection />}
+            {current === 'editorias' && <CategoriesSection />}
+            {current === 'equipe' && <TeamSection />}
+            {current === 'jornais' && <PapersSection />}
           </div>
         </div>
       )}

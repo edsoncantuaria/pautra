@@ -55,7 +55,7 @@ function EmptySlot({ slot, p }: { slot: string; p: SlotProps }) {
   return (
     <>
       <div className="sl-lab"><span>{SLOT_LABELS[slot]}</span></div>
-      <p>Espaço livre.<span className="dnd"> Arraste uma matéria da fila para cá.</span></p>
+      <p>Espaço livre. Use “Encaixar…” ou arraste uma matéria da fila.</p>
       {p.canPublish && <Menu items={items} label={`Encaixar uma matéria em ${SLOT_LABELS[slot]}`} trigger={{ text: 'Encaixar…', className: 'btn sec sm' }} />}
     </>
   );
