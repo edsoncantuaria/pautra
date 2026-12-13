@@ -47,5 +47,5 @@ export function errorBody(error: unknown): { status: number; json: unknown } {
   if (error instanceof DomainError) {
     return { status: error.status, json: { error: { code: error.code, message: error.message, field: error.field } } };
   }
-  return { status: 500, json: { error: { code: 'internal', message: 'Algo deu errado do nosso lado. Tente de novo.' } } };
+  return { status: 500, json: { error: { code: 'internal', message: 'Algo deu errado. Tente de novo.' } } };
 }
