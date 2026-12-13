@@ -27,8 +27,8 @@ export function PapersSection() {
       await api.post('/me/newsrooms', parsed.data);
       location.assign('/painel');
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Não consegui criar o jornal.');
-      notify('Não consegui criar o jornal.', true);
+      setError(err instanceof ApiError ? err.message : 'Não foi possível criar o jornal.');
+      notify('Não foi possível criar o jornal.', true);
       setBusy(false);
     }
   };

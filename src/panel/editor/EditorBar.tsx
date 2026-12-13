@@ -8,7 +8,7 @@ const SAVE_TEXT: Record<SaveState, string> = {
   saved: 'Tudo salvo',
   saving: 'Salvando…',
   pending: 'Alterações ainda não salvas',
-  error: 'Não consegui salvar. Tentando de novo ao digitar.',
+  error: 'Não foi possível salvar. Tentando de novo ao digitar.',
   invalid: 'Falta um título válido para salvar o rascunho',
 };
 

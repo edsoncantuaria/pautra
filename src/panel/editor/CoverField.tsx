@@ -34,7 +34,7 @@ export function CoverField({ draft, onChange }: Props) {
       const { key } = await api.upload<{ key: string }>('/media', form);
       onChange({ photoKey: key, focalX: 50, focalY: 50 });
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : 'Não consegui enviar a foto.');
+      setError(e instanceof ApiError ? e.message : 'Não foi possível enviar a foto.');
     } finally {
       setBusy(false);
       if (input.current) input.current.value = '';

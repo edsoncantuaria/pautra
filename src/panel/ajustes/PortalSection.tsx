@@ -37,7 +37,7 @@ export function PortalSection() {
       notify(<><b>Ajustes salvos.</b> O cache do portal foi limpo.</>);
     } catch (err) {
       if (err instanceof ApiError && Object.keys(err.fields).length) setErrors(err.fields);
-      notify(err instanceof ApiError ? err.message : 'Não consegui salvar.', true);
+      notify(err instanceof ApiError ? err.message : 'Não foi possível salvar.', true);
     } finally {
       setBusy(false);
     }

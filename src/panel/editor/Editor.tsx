@@ -117,12 +117,12 @@ export function Editor({ id }: { id: string | null }) {
         const base = await persist();
         adopt(await api.post<Article>(`/articles/${base.id}/status`, { status: 'review' }));
         notify('Enviada para revisão. A editoria decide quando vai ao ar.');
-      }, 'Não consegui enviar para revisão.');
+      }, 'Não foi possível enviar para revisão.');
       return;
     }
     if (!guard()) return;
     if (live) {
-      void run(async () => { await persist(); notify('Matéria atualizada no ar. Cache limpo.'); }, 'Não consegui atualizar.');
+      void run(async () => { await persist(); notify('Matéria atualizada no ar. Cache limpo.'); }, 'Não foi possível atualizar.');
     } else if (when === 'later') {
       const at = parseLocalInput(whenValue);
       if (!at || at <= Date.now()) {
@@ -134,31 +134,31 @@ export function Editor({ id }: { id: string | null }) {
         const base = await persist();
         adopt(await api.post<Article>(`/articles/${base.id}/schedule`, { at }));
         notify('Agendada. Vai ao ar sozinha no horário marcado.');
-      }, 'Não consegui agendar.');
+      }, 'Não foi possível agendar.');
     } else {
       void run(async () => {
         const base = await persist();
         adopt(await api.post<Article>(`/articles/${base.id}/publish`, { slot: 'auto' }));
         notify(<><b>No ar.</b> Cache da home limpo.</>);
-      }, 'Não consegui publicar.');
+      }, 'Não foi possível publicar.');
     }
   };
 
   const setStatus = (status: 'draft' | 'review', text: string): void => {
-    if (articleId) void run(async () => { adopt(await api.post<Article>(`/articles/${articleId}/status`, { status })); notify(text); }, 'Não consegui mudar o estado.');
+    if (articleId) void run(async () => { adopt(await api.post<Article>(`/articles/${articleId}/status`, { status })); notify(text); }, 'Não foi possível mudar o estado.');
   };
 
   const unpublish = async (): Promise<void> => {
     if (!articleId) return;
     const ok = await confirm({ title: 'Retirar do ar?', danger: true, ok: 'Retirar do ar', body: <p>A matéria sai do site, do app e da busca e o cache é limpo agora. O texto volta para rascunho.</p> });
-    if (ok) await run(async () => { adopt(await api.post<Article>(`/articles/${articleId}/unpublish`)); notify('Matéria retirada do ar.'); }, 'Não consegui retirar do ar.');
+    if (ok) await run(async () => { adopt(await api.post<Article>(`/articles/${articleId}/unpublish`)); notify('Matéria retirada do ar.'); }, 'Não foi possível retirar do ar.');
   };
 
   const remove = async (): Promise<void> => {
     if (!articleId) return;
     const ok = await confirm({ title: 'Apagar esta matéria?', danger: true, ok: 'Apagar matéria', body: <p><b>{draft.title}</b> será apagada com todo o texto. Esta ação não tem desfazer.</p> });
     if (!ok) return;
-    await run(async () => { await api.del(`/articles/${articleId}`); location.assign('/painel'); }, 'Não consegui apagar.');
+    await run(async () => { await api.del(`/articles/${articleId}`); location.assign('/painel'); }, 'Não foi possível apagar.');
   };
 
   const menu: MenuItem[] = [];

@@ -50,7 +50,7 @@ export function TeamSection() {
       notify(<>Convite enviado para <b>{parsed.data.email}</b>.</>);
     } catch (err) {
       if (err instanceof ApiError && err.fields.email) setError(err.fields.email);
-      fail(err, 'Não consegui enviar o convite.');
+      fail(err, 'Não foi possível enviar o convite.');
     } finally {
       setSending(false);
     }
@@ -63,7 +63,7 @@ export function TeamSection() {
       await team.reload();
       notify(<><b>{m.name}</b> agora é {ROLE_LABEL[next]}.</>);
     } catch (err) {
-      fail(err, 'Não consegui mudar o papel.');
+      fail(err, 'Não foi possível mudar o papel.');
     }
   };
 
@@ -75,7 +75,7 @@ export function TeamSection() {
       await team.reload();
       notify('Pessoa removida da equipe.');
     } catch (err) {
-      fail(err, 'Não consegui remover.');
+      fail(err, 'Não foi possível remover.');
     }
   };
 
@@ -83,7 +83,7 @@ export function TeamSection() {
   const shown = (team.data?.members ?? []).filter((m) => !q || fold(`${m.name} ${ROLE_LABEL[m.role]}`).includes(q));
   let body;
   if (team.loading) body = <LoadingBox label="Carregando a equipe" />;
-  else if (team.error) body = <ErrorBox title="Não consegui carregar a equipe" message={team.error} onRetry={() => void team.reload()} />;
+  else if (team.error) body = <ErrorBox title="Não foi possível carregar a equipe" message={team.error} onRetry={() => void team.reload()} />;
   else if (!shown.length) body = <EmptyBox title="Ninguém encontrado">Nada combina com “{term}”.</EmptyBox>;
   else {
     body = shown.map((m) => (

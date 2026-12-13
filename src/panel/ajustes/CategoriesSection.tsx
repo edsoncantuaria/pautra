@@ -37,7 +37,7 @@ export function CategoriesSection() {
       await list.reload();
       notify(<>Editoria <b>{parsed.data.name}</b> criada.</>);
     } catch (err) {
-      fail(err, 'Não consegui criar a editoria.');
+      fail(err, 'Não foi possível criar a editoria.');
     }
   };
 
@@ -50,7 +50,7 @@ export function CategoriesSection() {
       await list.reload();
       notify('Editoria renomeada.');
     } catch (err) {
-      fail(err, 'Não consegui renomear.');
+      fail(err, 'Não foi possível renomear.');
     }
   };
 
@@ -62,14 +62,14 @@ export function CategoriesSection() {
       await list.reload();
       notify('Editoria removida.');
     } catch (err) {
-      fail(err, 'Não consegui remover.');
+      fail(err, 'Não foi possível remover.');
     }
   };
 
   const shown = (list.data ?? []).filter((c) => fold(c.name).includes(fold(term)));
   let body;
   if (list.loading) body = <LoadingBox label="Carregando editorias" />;
-  else if (list.error) body = <ErrorBox title="Não consegui carregar as editorias" message={list.error} onRetry={() => void list.reload()} />;
+  else if (list.error) body = <ErrorBox title="Não foi possível carregar as editorias" message={list.error} onRetry={() => void list.reload()} />;
   else if (!shown.length) body = <EmptyBox title={term ? 'Nenhuma editoria encontrada' : 'Nenhuma editoria ainda'}>{term ? `Nada combina com “${term}”.` : 'Crie a primeira abaixo.'}</EmptyBox>;
   else {
     body = shown.map((c) => (

@@ -56,7 +56,7 @@ export function Queue({ articles, occupied, loading, error, term, onTerm, onRetr
   else if (error) {
     body = (
       <div className="errbox" role="alert">
-        <h3>Não consegui carregar a fila</h3>
+        <h3>Não foi possível carregar a fila</h3>
         <p>{error} Nada foi perdido: as matérias continuam salvas.</p>
         <Button variant="secondary" small onClick={onRetry}>Tentar de novo</Button>
       </div>

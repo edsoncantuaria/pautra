@@ -39,7 +39,7 @@ function AskStep() {
       setSentTo(parsed.data.email);
       setWait(RESEND_SECONDS);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Não consegui enviar o e-mail. Tente de novo.');
+      setError(err instanceof ApiError ? err.message : 'Não foi possível enviar o e-mail. Tente de novo.');
     } finally {
       setBusy(false);
     }
@@ -59,7 +59,7 @@ function AskStep() {
   return (
     <>
       <h1>Recuperar senha</h1>
-      <p className="lede sub">Enviamos um link de uso único para o e-mail da conta. Ele vale por 1 hora.</p>
+      <p className="lede sub">Um link de uso único foi enviado para o e-mail da conta. Ele vale por 1 hora.</p>
       <div role="alert">{error && !/válido/.test(error) && <div className="banner"><p><b>{error}</b></p></div>}</div>
       <form onSubmit={(e) => void send(e)} noValidate>
         <Field id="email" label="E-mail da conta" error={/válido/.test(error) ? error : undefined}>
@@ -93,7 +93,7 @@ function ResetStep({ token }: { token: string }) {
       await api.post('/auth/reset', parsed.data);
       setDone(true);
     } catch (err) {
-      setAlert(err instanceof ApiError ? err.message : 'Não consegui trocar a senha. Tente de novo.');
+      setAlert(err instanceof ApiError ? err.message : 'Não foi possível trocar a senha. Tente de novo.');
       setBusy(false);
     }
   };

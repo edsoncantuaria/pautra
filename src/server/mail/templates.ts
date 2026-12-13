@@ -7,7 +7,7 @@ export function passwordResetMail(to: string, name: string, link: string): Mail 
     text: [
       `Olá, ${name}.`,
       '',
-      'Recebemos um pedido para redefinir a senha da sua conta no Kronel. O link abaixo vale por 1 hora e só funciona uma vez:',
+      'Foi feito um pedido para redefinir a senha da sua conta no Kronel. O link abaixo vale por 1 hora e só funciona uma vez:',
       '',
       link,
       '',

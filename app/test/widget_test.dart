@@ -50,7 +50,7 @@ void main() {
       final api = FakeApi()..offline = true;
       await tester.pumpWidget(appWith(api: api, locale: const Locale('pt')));
       await settle(tester);
-      expect(find.text('Não consegui carregar as notícias.'), findsOneWidget);
+      expect(find.text('Não foi possível carregar as notícias.'), findsOneWidget);
       api.offline = false;
       await tester.tap(find.text('Tentar de novo'));
       await settle(tester);
