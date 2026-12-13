@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
-/// App neutro denso e quieto, como o painel: neutros quentes e o rubi só como acento. A fonte do portal (Newsreader) entra pelo pacote de fontes do sistema quando disponível.
+/// App neutro denso e quieto, como o painel: neutros frios e o rubi só como acento. Inter entra pelo pacote de fontes do sistema quando disponível.
 class KronelColors {
-  static const paper = Color(0xFFE9E4DC);
-  static const sheet = Color(0xFFFCFAF7);
-  static const ink = Color(0xFF211A16);
-  static const ink2 = Color(0xFF57504A);
+  static const paper = Color(0xFFF7F8FA);
+  static const sheet = Color(0xFFFFFFFF);
+  static const ink = Color(0xFF1A1D21);
+  static const ink2 = Color(0xFF5F6B7A);
   static const ruby = Color(0xFFA30E4A);
-  static const rule = Color(0xFFD8D0C6);
+  static const rule = Color(0xFFE3E6EA);
 }
 
 ThemeData kronelTheme() {
-  const fonts = ['Newsreader', 'Georgia', 'serif'];
+  const fonts = ['Inter', 'Roboto', 'sans-serif'];
   final scheme =
       ColorScheme.fromSeed(
         seedColor: KronelColors.ruby,
@@ -36,7 +36,7 @@ ThemeData kronelTheme() {
     ),
     navigationBarTheme: const NavigationBarThemeData(
       backgroundColor: KronelColors.sheet,
-      indicatorColor: Color(0xFFF3E3D8),
+      indicatorColor: Color(0xFFEEF0F3),
     ),
     dividerTheme: const DividerThemeData(
       color: KronelColors.rule,

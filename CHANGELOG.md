@@ -9,6 +9,7 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões [S
 - Componentes próprios no lugar de controles nativos visíveis: seletor (listbox com teclado), calendário com hora para o agendamento, caixa de seleção, rádio, controle deslizante do ponto focal e busca sem botão nativo.
 
 ### Alterado
+- Visual enterprise estrito em painel, portal, landing e app: fundo branco/cinza neutro, Inter 13px, bordas finas, raio máximo de 6px e rubi só como acento fino (filete, link, foco e ponto de status). Capturas regeneradas.
 - Novo nome e identidade: Kronel. Painel, portal e app em neutro denso e quieto (neutros quentes, bordas finas, raio 6–8, sombra mínima, números tabulares), com salmão e rubi só como acento; a landing mantém o campo profundo de tijolo com o conteúdo em folha. Trio de estados no ar (selo rubi), agendada (sépia) e retirada (preto-café riscado), sempre com ícone e rótulo. Identificadores internos de banco e de pacote móvel mantidos para não quebrar instalações existentes.
 
 ## [1.0.0] - 2026-12-11
