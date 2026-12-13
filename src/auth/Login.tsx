@@ -48,7 +48,7 @@ export function Login() {
         <PasswordField id="pw" label="Senha" value={password} onChange={setPassword} autoComplete="current-password" error={errors.password} />
         <Button type="submit" block loading={busy}>Entrar</Button>
       </form>
-      <div className="auth-links"><a href="/recuperar">Esqueci minha senha</a><a href={`/registrar${location.search}`}>Criar conta do portal</a></div>
+      <div className="auth-links"><a href="/recuperar">Recuperar senha</a><a href={`/registrar${location.search}`}>Criar conta do portal</a></div>
     </AuthFrame>
   );
 }
