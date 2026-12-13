@@ -3,6 +3,8 @@ import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 export interface SelectOption {
   value: string;
   label: string;
+  flag?: string;
+  code?: string;
 }
 
 interface Props {
@@ -85,10 +87,15 @@ export function Select({ id, value, options, onChange, disabled, describedBy, in
         aria-controls={listId}
         aria-describedby={describedBy}
         aria-invalid={invalid || undefined}
+        aria-label={current?.flag ? `${current.code ?? ''}, ${current.label}` : undefined}
         aria-activedescendant={open ? `${listId}-${active}` : undefined}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="sel-val">{current?.label ?? ''}</span>
+        {current?.flag ? (
+          <span className="sel-val sel-flag"><img className="flag" src={current.flag} alt="" width="20" height="15" />{current.code}</span>
+        ) : (
+          <span className="sel-val">{current?.label ?? ''}</span>
+        )}
         <i className="sel-chev" aria-hidden="true" />
       </button>
       {open && (
@@ -106,7 +113,7 @@ export function Select({ id, value, options, onChange, disabled, describedBy, in
                 pick(i);
               }}
             >
-              <span>{option.label}</span>
+              <span className="sel-opt-label">{option.flag && <img className="flag" src={option.flag} alt="" width="20" height="15" />}{option.label}</span>
               {i === selected && <span className="sel-mark" aria-hidden="true">✓</span>}
             </li>
           ))}

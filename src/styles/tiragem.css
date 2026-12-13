@@ -1157,3 +1157,7 @@ body[data-page=landing] .lp-sec{background:transparent;border-radius:0;padding:4
   .auth-form{padding:24px 20px}
   .set-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+.flag{width:20px;height:15px;border-radius:3px;border:1px solid #D0D5DD;object-fit:cover;flex:none}
+.sel-flag{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.sel-opt-label{display:inline-flex;align-items:center;gap:10px}

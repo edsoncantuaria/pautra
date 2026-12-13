@@ -7,7 +7,11 @@ import { fieldErrors, newsroomInput } from '../../lib/validation';
 import { ApiError, api } from '../api';
 import { useMe } from '../PanelShell';
 
-const LOCALES = [['pt-BR', 'Português (Brasil)'], ['en', 'English'], ['es', 'Español']] as const;
+const LOCALES = [
+  { value: 'pt-BR', label: 'Português (Brasil)', flag: '/flags/br.svg', code: 'PT' },
+  { value: 'en', label: 'English', flag: '/flags/us.svg', code: 'EN' },
+  { value: 'es', label: 'Español', flag: '/flags/es.svg', code: 'ES' },
+] as const;
 const TTLS = [[30, '30 segundos'], [60, '60 segundos'], [300, '5 minutos']] as const;
 
 /** Nome, frase, idioma e tempo de cache do portal: um formulário só, salvo de uma vez. */
@@ -56,7 +60,7 @@ export function PortalSection() {
         <div className="ed-grid2">
           <div className="field">
             <label htmlFor="s-lang">Idioma do portal</label>
-            <Select id="s-lang" value={form.locale} options={LOCALES.map(([v, l]) => ({ value: v, label: l }))} onChange={(v) => setForm({ ...form, locale: v as typeof form.locale })} />
+            <Select id="s-lang" value={form.locale} options={LOCALES.map((o) => ({ ...o }))} onChange={(v) => setForm({ ...form, locale: v as typeof form.locale })} />
           </div>
           <div className="field">
             <label htmlFor="s-dom">Endereço</label>
