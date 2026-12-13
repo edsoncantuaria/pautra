@@ -31,7 +31,7 @@ export function Login() {
       await api.post('/auth/login', parsed.data);
       location.assign(safeNext(params.get('de')));
     } catch (err) {
-      setAlert(err instanceof ApiError ? err.message : 'Não consegui entrar. Tente de novo.');
+      setAlert(err instanceof ApiError ? err.message : 'Não foi possível entrar. Tente de novo.');
       setBusy(false);
     }
   };

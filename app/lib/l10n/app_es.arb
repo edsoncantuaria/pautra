@@ -10,7 +10,7 @@
   "searchEmpty": "Ninguna nota coincide con “{query}”.",
   "feedEmpty": "Aún no hay nada publicado.",
   "feedEmptyHint": "Las notas aparecen aquí apenas la redacción las publique.",
-  "loadError": "No pude cargar las noticias.",
+  "loadError": "No se pudieron cargar las noticias.",
   "loadErrorHint": "Revisa la conexión. Las notas que ya abriste siguen disponibles.",
   "retry": "Reintentar",
   "loadMore": "Cargar más",
@@ -29,6 +29,6 @@
   "alertsDenied": "Las notificaciones están bloqueadas. Actívalas en los ajustes del sistema para recibir alertas.",
   "alertsUnavailable": "Los alertas no están disponibles en esta versión.",
   "alertsSaved": "Alertas actualizados.",
-  "alertsError": "No pude actualizar los alertas. Inténtalo de nuevo.",
-  "newsroomUnreachable": "No puedo comunicarme con la redacción ahora."
+  "alertsError": "No se pudieron actualizar las alertas. Inténtalo de nuevo.",
+  "newsroomUnreachable": "No es posible comunicarse con la redacción ahora."
 }

@@ -11,7 +11,7 @@
   "@searchEmpty": { "placeholders": { "query": { "type": "String" } } },
   "feedEmpty": "Nothing published yet.",
   "feedEmptyHint": "New articles show up here as soon as the newsroom publishes them.",
-  "loadError": "Couldn't load the news.",
+  "loadError": "The news could not be loaded.",
   "loadErrorHint": "Check your connection. Articles you opened before are still available.",
   "retry": "Try again",
   "loadMore": "Load more",
@@ -32,6 +32,6 @@
   "alertsDenied": "Notifications are blocked. Turn them on in the system settings to receive alerts.",
   "alertsUnavailable": "Alerts aren't available in this build.",
   "alertsSaved": "Alerts updated.",
-  "alertsError": "Couldn't update alerts. Try again.",
-  "newsroomUnreachable": "Can't reach the newsroom right now."
+  "alertsError": "Alerts could not be updated. Try again.",
+  "newsroomUnreachable": "The newsroom cannot be reached right now."
 }

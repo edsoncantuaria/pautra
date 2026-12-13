@@ -76,7 +76,7 @@ export function Mesa() {
       if (displaced && displaced.id !== article.id) notify(<><b>{displaced.title}</b> saiu da capa e continua no ar.</>);
       notify(wasLive ? <><b>{article.title}</b> agora está em {SLOT_LABELS[slot]}.</> : <><b>No ar.</b> “{article.title}” em {SLOT_LABELS[slot]}. Cache da home limpo.</>);
     } catch (e) {
-      notify(e instanceof ApiError ? e.message : 'Não consegui publicar.', true);
+      notify(e instanceof ApiError ? e.message : 'Não foi possível publicar.', true);
     }
   };
 

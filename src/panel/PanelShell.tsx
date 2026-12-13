@@ -53,7 +53,7 @@ function useMeLoader() {
         location.href = `/entrar?de=${encodeURIComponent(location.pathname)}`;
         return;
       }
-      setError(e instanceof Error ? e.message : 'Não consegui carregar o painel.');
+      setError(e instanceof Error ? e.message : 'Não foi possível carregar o painel.');
     }
   }, []);
   useEffect(() => {
@@ -189,7 +189,7 @@ export function PanelShell({ page, children }: { page: PanelPage; children: Reac
     return (
       <main id="main" className="wrap" style={{ paddingTop: 48 }}>
         <div className="errbox" role="alert">
-          <h3>Não consegui abrir o painel</h3>
+          <h3>Não foi possível abrir o painel</h3>
           <p>{error}</p>
           <button type="button" className="btn sec sm" onClick={() => void load()}>
             <span className="lbl">Tentar de novo</span>

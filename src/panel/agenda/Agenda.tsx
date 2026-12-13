@@ -41,13 +41,13 @@ export function Agenda() {
       await queue.reload();
       notify('Agendamento cancelado. A matéria voltou para rascunho.');
     } catch (e) {
-      notify(e instanceof Error ? e.message : 'Não consegui cancelar.', true);
+      notify(e instanceof Error ? e.message : 'Não foi possível cancelar.', true);
     }
   };
 
   let body;
   if (queue.loading) body = <LoadingBox label="Carregando a agenda" />;
-  else if (queue.error) body = <ErrorBox title="Não consegui carregar a agenda" message={queue.error} onRetry={() => void queue.reload()} />;
+  else if (queue.error) body = <ErrorBox title="Não foi possível carregar a agenda" message={queue.error} onRetry={() => void queue.reload()} />;
   else if (!queue.data?.length) body = <EmptyBox title="Nada agendado" action={<a className="btn sm" href="/painel/editor/novo"><span className="lbl">Escrever matéria</span></a>}>Agende uma matéria no editor, em “Quando vai ao ar”, e ela aparece aqui.</EmptyBox>;
   else if (!days.items.length) body = <EmptyBox title={`Nada agendado para “${term}”`} action={<button className="btn sec sm" type="button" onClick={() => setTerm('')}><span className="lbl">Limpar busca</span></button>}>Tente outra palavra ou limpe a busca para ver todos os dias.</EmptyBox>;
   else {

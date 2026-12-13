@@ -33,7 +33,7 @@ export function Register() {
       location.assign('/painel');
     } catch (err) {
       if (err instanceof ApiError && Object.keys(err.fields).length) setErrors(err.fields);
-      setAlert(err instanceof ApiError ? err.message : 'Não consegui criar a conta. Tente de novo.');
+      setAlert(err instanceof ApiError ? err.message : 'Não foi possível criar a conta. Tente de novo.');
       setBusy(false);
     }
   };

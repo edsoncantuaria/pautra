@@ -59,7 +59,7 @@ export function Push() {
       await overview.reload();
       notify(<><b>Enviada</b> para {number(category.audience)} leitores de {category.name}.</>);
     } catch (e) {
-      notify(e instanceof ApiError ? e.message : 'Não consegui enviar a notificação.', true);
+      notify(e instanceof ApiError ? e.message : 'Não foi possível enviar a notificação.', true);
     } finally {
       setSending(false);
     }
@@ -72,7 +72,7 @@ export function Push() {
 
   let compose;
   if (overview.loading) compose = <LoadingBox label="Carregando editorias" />;
-  else if (overview.error) compose = <ErrorBox title="Não consegui carregar o push" message={overview.error} onRetry={() => void overview.reload()} />;
+  else if (overview.error) compose = <ErrorBox title="Não foi possível carregar o push" message={overview.error} onRetry={() => void overview.reload()} />;
   else if (!categories.length) compose = <EmptyBox title="Crie uma editoria primeiro" action={<a className="btn sm" href="/painel/ajustes#editorias"><span className="lbl">Abrir ajustes</span></a>}>O push é enviado por editoria.</EmptyBox>;
   else {
     compose = (

@@ -62,7 +62,7 @@ export function createMailer(env: Env): Mailer | null {
       try {
         await smtpSend(transport, config, mail);
       } catch {
-        throw new DomainError('mail_failed', 'Não consegui enviar o e-mail agora. Tente de novo em instantes.', 502);
+        throw new DomainError('mail_failed', 'Não foi possível enviar o e-mail agora. Tente de novo em instantes.', 502);
       } finally {
         await transport.close().catch(() => undefined);
       }

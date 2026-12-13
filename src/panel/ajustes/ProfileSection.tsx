@@ -32,7 +32,7 @@ export function ProfileSection() {
       await refresh();
       notify('Foto atualizada. Ela já aparece nas suas assinaturas.');
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : 'Não consegui enviar a foto.');
+      setError(e instanceof ApiError ? e.message : 'Não foi possível enviar a foto.');
     } finally {
       setBusy(false);
       if (input.current) input.current.value = '';
@@ -46,7 +46,7 @@ export function ProfileSection() {
       await refresh();
       notify('Foto removida. Suas iniciais voltam para a assinatura.');
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : 'Não consegui remover a foto.');
+      setError(e instanceof ApiError ? e.message : 'Não foi possível remover a foto.');
     } finally {
       setBusy(false);
     }
