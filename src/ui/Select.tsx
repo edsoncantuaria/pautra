@@ -1,4 +1,5 @@
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
+import { StateChevron } from './StateChevron';
 
 export interface SelectOption {
   value: string;
@@ -96,7 +97,7 @@ export function Select({ id, value, options, onChange, disabled, describedBy, in
         ) : (
           <span className="sel-val">{current?.label ?? ''}</span>
         )}
-        <i className="sel-chev" aria-hidden="true" />
+        <StateChevron open={open} className="sel-chev" />
       </button>
       {open && (
         <ul className="sel-list" id={listId} role="listbox" aria-labelledby={id}>

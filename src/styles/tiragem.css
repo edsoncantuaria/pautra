@@ -635,8 +635,7 @@ html{scroll-padding-top:calc(var(--stick,0px) + 16px)}
 .q-meta .miss{color:var(--fail);font-weight:600}
 .btn.q-pub{min-height:44px;padding:0 14px;font-size:15px;gap:6px}
 .menu>.mbtn.btn.sec.q-pub{padding:0 12px 0 14px;font-size:15px}
-.mbtn .chev{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);margin:0 0 0 2px;flex:none}
-.mbtn[aria-expanded=true] .chev{transform:rotate(225deg) translate(-2px,0)}
+.mbtn .chev{margin:0 0 0 2px;flex:none;display:block}
 .q-act .mlist{left:auto;right:0}
 .q-item .q-act .menu{grid-column:auto;grid-row:auto;margin:0}
 
@@ -861,7 +860,7 @@ html{scroll-padding-top:calc(var(--stick,0px) + 16px)}
 .select{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer;background:var(--sheet)}
 .select[disabled]{opacity:.55;cursor:not-allowed}
 .sel-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sel-chev{flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.sel-chev{flex:none;display:block}
 .sel-list{position:absolute;z-index:80;left:0;right:0;top:calc(100% + 4px);max-height:280px;overflow:auto;background:var(--sheet);border:1px solid var(--ink);box-shadow:0 8px 24px rgba(33,26,22,.16);padding:4px}
 .sel-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:16px}
 .sel-opt.active{background:var(--tint)}

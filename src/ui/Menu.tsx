@@ -1,4 +1,5 @@
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { StateChevron } from './StateChevron';
 
 export type MenuItem =
   | { head: string }
@@ -63,7 +64,7 @@ export function Menu({ items, label, trigger, className = '' }: Props) {
         {trigger ? (
           <>
             <span className="bt">{trigger.text}</span>
-            {trigger.chevron && <i className="chev" aria-hidden="true" />}
+            {trigger.chevron && <StateChevron open={open} className="chev" />}
             {trigger.sub && <span className="sub">{trigger.sub}</span>}
           </>
         ) : (

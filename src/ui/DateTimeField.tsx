@@ -1,4 +1,5 @@
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { StateChevron } from './StateChevron';
 
 interface Props {
   id: string;
@@ -82,7 +83,7 @@ export function DateTimeField({ id, value, onChange }: Props) {
     <span className="dtf" ref={root} onKeyDown={(e) => e.key === 'Escape' && open && (setOpen(false), trigger.current?.focus())}>
       <button ref={trigger} type="button" className="select dtf-btn" id={id} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
         <span className="sel-val tab-num">{label}</span>
-        <i className="sel-chev" aria-hidden="true" />
+        <StateChevron open={open} className="sel-chev" />
       </button>
       {open && (
         <div className="cal" role="dialog" aria-label="Escolher data e hora">
