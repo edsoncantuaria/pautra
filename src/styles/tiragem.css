@@ -3,9 +3,9 @@
 
 :root{
   /* app neutro denso e quieto; salmão/rubi só como acento (landing tem campo próprio, abaixo) */
-  --paper:#F7F8FA; --sheet:#FFFFFF; --ink:#1A1D21; --ink2:#5F6B7A; --rule:#E3E6EA; --line:#C9D1D9;
+  --paper:#E9E4DC; --sheet:#FCFAF7; --ink:#211A16; --ink2:#5C5148; --rule:#D8CFC2; --line:#B9A894;
   --ruby:#A30E4A; --ruby-d:#820B3B; --live:#A30E4A; --sched:#7A4A12; --gone:#211A16; --fail:#9C1F1F;
-  --tint:#EEF0F3; --field:#F7F8FA; --cream:#1A1D21; --cream2:#5F6B7A;
+  --tint:#F0E9DE; --field:#6E2417; --cream:#FCFAF7; --cream2:#E8CFC0; --serif:"Newsreader Variable",Newsreader,Georgia,serif;
   --font:"Inter Variable",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1); --t-fast:140ms; --t-mid:320ms; --t-slow:700ms;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
@@ -1178,3 +1178,36 @@ body[data-page=landing] .lp-sec{background:transparent;border-radius:0;padding:4
 @media (max-width:820px){.tir-inline{display:none}.pane-tabs-all button{flex:1}}
 .mesa[data-pane=fila] .queue{border-right:0}
 @media (max-width:820px){.pright .ps-paper{display:none}.pright{gap:6px}}
+
+/* Diferenciação: primeira página sobre rubi profundo; painel neutro com selo rubi. */
+body[data-page=landing]{background:#6E2417;color:#FCFAF7;font-size:17px}
+body[data-page=landing] .lp-top{color:#FCFAF7;border-bottom:3px double rgba(252,250,247,.6)}
+body[data-page=landing] .lp-top .brand{font-family:var(--serif);font-size:30px;font-weight:800;letter-spacing:-.02em}
+body[data-page=landing] .hero{border-top:0;border-bottom:3px double rgba(252,250,247,.6)}
+body[data-page=landing] .h-hero{font-family:var(--serif);font-size:clamp(48px,6.8vw,96px);line-height:.94;font-weight:750;letter-spacing:-.025em}
+body[data-page=landing] .hero-l .kicker,body[data-page=landing] .hero-r>.kicker{color:#F0B9C9;font-size:13px;letter-spacing:.16em}
+body[data-page=landing] .hero-l .lede{color:#F3E2D8;font-family:var(--serif);font-style:italic;font-size:22px}
+body[data-page=landing] .hero-l .btn{background:#B01050;border-color:#B01050;min-height:52px;padding:0 28px;font-size:16px;font-weight:700;border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+body[data-page=landing] .hero-l .btn:hover{background:#8F0D42}
+body[data-page=landing] .lp-top .btn.sec{background:transparent;color:#FCFAF7;border:1.5px solid #FCFAF7;border-radius:0;min-height:44px}
+body[data-page=landing] .hero-r{background:#FCFAF7;color:#211A16;padding:24px;border-left:0;box-shadow:12px 12px 0 rgba(33,26,22,.45)}
+body[data-page=landing] .hero-r>.kicker{color:#B01050}
+body[data-page=landing] .hero-r .meta[role=status]{color:#5C5148}
+body[data-page=landing] .lp-sec{background:#FCFAF7;color:#211A16;border-radius:0;padding:40px;margin-top:28px;box-shadow:12px 12px 0 rgba(33,26,22,.35)}
+body[data-page=landing] .lp-sec h2,body[data-page=landing] .lp-sec .h-1,body[data-page=landing] .lp-sec .h-2{font-family:var(--serif);letter-spacing:-.02em}
+body[data-page=landing] .lp-sec .h-1{font-size:clamp(30px,3.6vw,46px);line-height:1.02}
+body[data-page=landing] .lp-sec .h-2{font-size:26px}
+body[data-page=landing] .final{background:#4A170E;color:#FCFAF7;margin-top:28px}
+body[data-page=landing] .final .h-1{font-family:var(--serif);font-size:clamp(34px,4.4vw,58px);line-height:1}
+body[data-page=landing] .final .btn{background:#B01050;border-color:#B01050;min-height:52px;padding:0 28px;font-size:16px;font-weight:700;border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+/* selo no painel: cabeçalho de edição rubi */
+.pbar{background:#6E2417 !important;color:#FCFAF7;border-bottom:3px double rgba(252,250,247,.55)}
+.pbar .brand,.pbar a{color:#FCFAF7}
+.pnav a{color:#E8CFC0}
+.pnav a:hover,.pnav a[aria-current=page]{color:#fff;border-bottom-color:#FF7AA8}
+@media (max-width:900px){body[data-page=landing] .lp-sec{padding:24px 18px}body[data-page=landing] .hero-r{box-shadow:7px 7px 0 rgba(33,26,22,.45)}}
+body[data-page=landing] .lp-top .brand{color:#FCFAF7}
+.pbar .mbtn,.pbar .menu>.mbtn{color:#FCFAF7}
+.pbar .meta,.pbar .muted{color:#E8CFC0}
+.pbar .btn.sec{background:transparent;color:#FCFAF7;border-color:#FCFAF7}
+.pbar .menu>.mbtn.ps-btn .sub,.pbar .tir-inline{color:#E8CFC0}

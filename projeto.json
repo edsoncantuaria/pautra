@@ -1,0 +1,12 @@
+{
+  "nome": "Kronel",
+  "slug": "kronel",
+  "descricao": "Portal de notícias, painel editorial e aplicativo para jornais e portais locais, com a capa montada como espelho de primeira página.",
+  "paleta": ["#E9E4DC app-neutro-fundo", "#FCFAF7 superficie", "#211A16 tinta", "#6E2417 landing-rubi-profundo", "#B01050 rubi-acao"],
+  "fontes": ["Newsreader", "Inter"],
+  "forma": "primeira página de jornal sóbria, raio 0, filetes de coluna e cantoneira dobrada discreta",
+  "navegacao": "cabeçalho de edição sem sidebar, mesa de pauta com fila e espelho, barra inferior no celular",
+  "anti_padrao": ["pastel clarinho genérico", "grade de cards iguais", "trio clonado"],
+  "campo": "landing rubi profundo e app neutro denso com superfície clara e rubi contido em ação e foco",
+  "layout": "Forma: primeira página sóbria raio 0, filetes e cantoneira; Navegação: cabeçalho de edição, mesa fila+espelho, barra inferior no celular; Anti-padrão: pastel clarinho, cards iguais, trio clonado; Campo: landing rubi profundo, app neutro com rubi contido; animação-assinatura: matéria sobe e encaixa no espelho ao publicar, reduced-motion troca direto"
+}
