@@ -129,3 +129,12 @@ Tabela de referências, decisões e métricas de código antes/depois em [docs/d
 ## Licença
 
 [MIT](LICENSE). Contribuições: [CONTRIBUTING.md](CONTRIBUTING.md). Segurança: [SECURITY.md](SECURITY.md).
+
+## Ecossistema
+
+Funciona completo sozinho. Não-integração justificada: pauta editorial não
+tem fluxo de lead/cliente, então não há integração com o hub de conversa
+(Ostiva) nem conector decorativo. O único fluxo real entre produtos é
+distribuição: matéria publicada pode virar post agendado no produto de
+posts (Crenvo). Hoje o produto é conectável pela API HTTP; esse conector
+ainda não está implementado e nenhuma tela depende dele.
