@@ -24,7 +24,9 @@ A issue não nomeia um repositório de referência de código limpo; a referênc
 - **Push:** o servidor só envia a tópicos (`<jornal>__<editoria>`); o aparelho assina o tópico e informa as editorias escolhidas ao portal, que guarda apenas a contagem de leitores. Provedor real por variável de ambiente; sem credenciais a rota responde 503.
 - **Senha:** PBKDF2-SHA256 com 100 mil iterações, o teto do WebCrypto nos Workers. Argon2/scrypt exigiriam WASM e CPU acima do limite do plano gratuito.
 - **`astro check` não é usado:** o language server instalado falha ao converter `.astro` (incompatibilidade do compilador). O typecheck é `tsc --noEmit` nos `.ts/.tsx`, e as páginas `.astro` são exercidas pelo build e pelo e2e.
-- **Fonte no app:** o app pede `Newsreader` com fallback para serifa do sistema; empacotar a fonte exigiria TTF (o portal usa WOFF2).
+- **Fonte no app:** o app pede `Literata` com fallback para serifa do sistema; empacotar a fonte exigiria TTF (o portal usa WOFF2).
+- **Navegação do painel (21/12/2026):** sidebar de ícones lucide recolhível em vez de barra no topo: a redação alterna entre mesa, agenda, push e ajustes o dia inteiro e a sidebar mantém o contexto; abre recolhida no editor (largura para texto e prévia) e abaixo de 1180 px; sem contadores nem numeração; no celular vira barra inferior. O estado recolhido fica no aparelho.
+- **Busca no portal é cacheada pelo TTL do jornal** e não é limpa por termo ao publicar; a regra de visibilidade é garantida na consulta (testada em `test/integration/jornada.test.ts`).
 - **GIF de prévia:** não gerado; o repositório traz capturas por tela e largura (`npm run screenshots`).
 
 ## Métricas de código (`python3 _padrao/medir_codigo.py .`, 2026-12-11)

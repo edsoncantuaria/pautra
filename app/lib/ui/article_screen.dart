@@ -122,7 +122,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
       children: [
         if (_offline)
           Container(
-            color: KronelColors.sheet,
+            color: PautraColors.sheet,
             padding: const EdgeInsets.all(12),
             child: Text(t.offlineBanner),
           ),
@@ -137,7 +137,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                 article.photo!.caption,
                 article.photo!.credit,
               ].where((s) => s.isNotEmpty).join(' · '),
-              style: text.labelMedium?.copyWith(color: KronelColors.ink2),
+              style: text.labelMedium?.copyWith(color: PautraColors.ink2),
             ),
           ),
         Padding(
@@ -149,7 +149,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                 Text(
                   article.categoryName!.toUpperCase(),
                   style: text.labelMedium?.copyWith(
-                    color: KronelColors.ruby,
+                    color: PautraColors.ruby,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.2,
                   ),
@@ -168,7 +168,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                   article.dek,
                   style: text.titleMedium?.copyWith(
                     fontStyle: FontStyle.italic,
-                    color: KronelColors.ink2,
+                    color: PautraColors.ink2,
                   ),
                 ),
               const SizedBox(height: 10),
@@ -177,7 +177,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                   if (article.authorName.isNotEmpty) t.by(article.authorName),
                   t.readMinutes(minutes),
                 ].join(' · '),
-                style: text.labelLarge?.copyWith(color: KronelColors.ink2),
+                style: text.labelLarge?.copyWith(color: PautraColors.ink2),
               ),
               const Divider(height: 28),
               if (article.body != null) BodyView(body: article.body!),

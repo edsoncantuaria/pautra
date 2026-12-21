@@ -11,7 +11,7 @@ const run = (cmd, args, env = {}) => {
 run('npx', ['astro', 'build']);
 run('node', ['scripts/tidy-generated.mjs']);
 rmSync(PERSIST, { recursive: true, force: true });
-run('npx', ['wrangler', 'd1', 'migrations', 'apply', 'tiragem-db', '--local', '--persist-to', PERSIST]);
+run('npx', ['wrangler', 'd1', 'migrations', 'apply', 'pautra-db', '--local', '--persist-to', PERSIST]);
 run('npx', ['tsx', 'scripts/seed-demo.ts'], {
   SEED_PERSIST_TO: `${process.cwd()}/${PERSIST}/v3`,
   SEED_EMAIL: process.env.E2E_EMAIL ?? 'redacao@gazeta.example',

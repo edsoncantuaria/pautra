@@ -1,6 +1,6 @@
+import { BellRing, CalendarClock, LayoutPanelLeft, type LucideIcon, PanelLeftClose, PanelLeftOpen, SlidersHorizontal, SquarePen } from 'lucide-react';
 import { type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { ConfirmProvider } from '../ui/Dialogs';
-import { LinkButton } from '../ui/Button';
 import { Menu } from '../ui/Menu';
 import { Seal } from '../ui/Seal';
 import { ToastProvider } from '../ui/Toasts';
@@ -27,19 +27,18 @@ const edition = (): string =>
     new Date(),
   );
 
-const ICONS: Record<string, ReactNode> = {
-  mesa: <path d="M3 4h18v16H3zM3 9h18M12 9v11" />,
-  novo: <path d="M12 4v16M4 12h16" />,
-  agenda: <path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4" />,
-  push: <path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4" />,
-  ajustes: <path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0" />,
+const ICONS: Record<string, LucideIcon> = {
+  mesa: LayoutPanelLeft,
+  novo: SquarePen,
+  agenda: CalendarClock,
+  push: BellRing,
+  ajustes: SlidersHorizontal,
 };
 
-const Icon = ({ name }: { name: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-    {ICONS[name]}
-  </svg>
-);
+const Icon = ({ name }: { name: string }) => {
+  const Glyph = ICONS[name] ?? LayoutPanelLeft;
+  return <Glyph size={18} strokeWidth={1.9} aria-hidden="true" />;
+};
 
 function useMeLoader() {
   const [me, setMe] = useState<Me | null>(null);
@@ -62,7 +61,29 @@ function useMeLoader() {
   return { me, error, load };
 }
 
-function Header({ me, page }: { me: Me; page: PanelPage }) {
+const SIDE_KEY = 'pautra.side';
+
+/** Barra lateral recolhível: o estado fica no aparelho e o painel abre recolhido no editor, que precisa de largura. */
+function useSideCollapsed(page: PanelPage): [boolean, () => void] {
+  const [collapsed, setCollapsed] = useState(page === 'editor' || window.innerWidth < 1180);
+  useEffect(() => {
+    const saved = localStorage.getItem(SIDE_KEY);
+    if (saved !== null && page !== 'editor' && window.innerWidth >= 1180) setCollapsed(saved === '1');
+  }, [page]);
+  useEffect(() => {
+    document.body.classList.toggle('side-c', collapsed);
+  }, [collapsed]);
+  const toggle = useCallback(() => {
+    setCollapsed((v) => {
+      localStorage.setItem(SIDE_KEY, v ? '0' : '1');
+      return !v;
+    });
+  }, []);
+  return [collapsed, toggle];
+}
+
+function Sidebar({ me, page }: { me: Me; page: PanelPage }) {
+  const [collapsed, toggle] = useSideCollapsed(page);
   const staff = me.user.role !== 'reporter';
   const links = [
     ['mesa', '/painel', 'Mesa de pauta'],
@@ -94,54 +115,62 @@ function Header({ me, page }: { me: Me; page: PanelPage }) {
     { label: 'Sair', onSelect: () => void logout() },
   ];
   return (
-    <header className="pbar">
-      <div className="prow">
-        <div className="wrap">
-          <a className="brand" href="/painel">
+    <>
+      <aside className="side" aria-label="Painel" data-collapsed={collapsed}>
+        <div className="side-top">
+          <a className="brand" href="/painel" aria-label="Pautra, mesa de pauta">
             <Seal />
-            Kronel
+            <span className="side-lbl">Pautra</span>
           </a>
-          <nav className="pnav" aria-label="Painel">
-            {links.map(([key, href, label]) => (
-              <a key={key} href={href} aria-current={page === key ? 'page' : undefined}>
-                {label}
-              </a>
-            ))}
-          </nav>
-          <div className="pright">
-            <Menu
-              items={papers}
-              label={`${me.newsroom.name} Edição de ${edition()}, trocar de jornal`}
-              className="ps-paper"
-              trigger={{
-                text: me.newsroom.name,
-                className: 'ps-btn',
-                chevron: true,
-                sub: `Edição de ${edition()}`,
-              }}
-            />
-            <span className="tir-inline" title="Matérias publicadas hoje">
-              Tiragem <b className="num">{me.tiragem}</b>
-            </span>
-            {page !== 'editor' && (
-              <LinkButton small className="hide-m" href="/painel/editor/novo">
-                Nova matéria
-              </LinkButton>
-            )}
-            <Menu
-              items={userMenu}
-              label={`Conta de ${me.user.name}`}
-              trigger={{
-                text: me.user.name,
-                className: 'ps-btn',
-                chevron: true,
-                sub: ROLE_LABEL[me.user.role],
-              }}
-            />
-          </div>
+          <button
+            type="button"
+            className="side-toggle"
+            aria-label={collapsed ? 'Expandir a barra lateral' : 'Recolher a barra lateral'}
+            aria-expanded={!collapsed}
+            onClick={toggle}
+          >
+            {collapsed ? <PanelLeftOpen size={18} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
+          </button>
         </div>
-      </div>
-    </header>
+        {page !== 'editor' && (
+          <a className="side-new" href="/painel/editor/novo" data-tip="Nova matéria" aria-label="Nova matéria">
+            <SquarePen size={18} strokeWidth={1.9} aria-hidden="true" />
+            <span className="side-lbl">Nova matéria</span>
+          </a>
+        )}
+        <nav className="side-nav" aria-label="Seções do painel">
+          {links.map(([key, href, label]) => (
+            <a key={key} href={href} data-tip={label} aria-label={label} aria-current={page === key ? 'page' : undefined}>
+              <Icon name={key} />
+              <span className="side-lbl">{label}</span>
+            </a>
+          ))}
+        </nav>
+        <div className="side-foot">
+          <Menu
+            items={papers}
+            label={`${me.newsroom.name}, edição de ${edition()}, trocar de jornal`}
+            className="ps-paper"
+            trigger={{ text: me.newsroom.name, className: 'ps-btn', chevron: true, sub: `Edição de ${edition()}` }}
+          />
+          <Menu
+            items={userMenu}
+            label={`Conta de ${me.user.name}`}
+            trigger={{ text: me.user.name, className: 'ps-btn', chevron: true, sub: ROLE_LABEL[me.user.role] }}
+          />
+        </div>
+      </aside>
+      <header className="mtop">
+        <a className="brand" href="/painel" aria-label="Pautra, mesa de pauta">
+          <Seal />
+          Pautra
+        </a>
+        <div className="mtop-r">
+          <Menu items={papers} label={`${me.newsroom.name}, trocar de jornal`} trigger={{ text: me.newsroom.name, className: 'ps-btn', chevron: true }} />
+          <Menu items={userMenu} label={`Conta de ${me.user.name}`} />
+        </div>
+      </header>
+    </>
   );
 }
 
@@ -178,12 +207,12 @@ function BottomBar({ page, staff }: { page: PanelPage; staff: boolean }) {
   );
 }
 
-/** Casca do painel: carrega a conta, mostra jornal, usuário, tiragem do dia e navegação, e repassa `me` às telas. */
+/** Casca do painel: carrega a conta, mostra jornal, usuário, navegação, e repassa `me` às telas. */
 export function PanelShell({ page, children }: { page: PanelPage; children: ReactNode }) {
   const { me, error, load } = useMeLoader();
   const value = useMemo(() => (me ? { me, refresh: load } : null), [me, load]);
   useEffect(() => {
-    document.body.classList.add('has-bar');
+    document.body.classList.add('has-bar', 'has-side');
   }, []);
   if (error) {
     return (
@@ -214,7 +243,7 @@ export function PanelShell({ page, children }: { page: PanelPage; children: Reac
           <a className="skip" href="#main">
             Ir para o conteúdo
           </a>
-          <Header me={me} page={page} />
+          <Sidebar me={me} page={page} />
           {children}
           <BottomBar page={page} staff={me.user.role !== 'reporter'} />
         </ConfirmProvider>

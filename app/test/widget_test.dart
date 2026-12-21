@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kronel_app/push/push_service.dart';
+import 'package:pautra_app/push/push_service.dart';
 
 import 'fakes.dart';
 

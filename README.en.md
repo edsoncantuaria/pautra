@@ -1,4 +1,4 @@
-# Kronel
+# Pautra
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
@@ -68,8 +68,8 @@ Without SMTP, recovery and invites return an error; without FCM, sending push re
 
 ## Deploying to Cloudflare
 
-1. `wrangler d1 create tiragem-db` and `wrangler r2 bucket create tiragem-media`; put the `database_id` in `wrangler.jsonc`.
-2. `wrangler d1 migrations apply tiragem-db --remote`.
+1. `wrangler d1 create pautra-db` and `wrangler r2 bucket create pautra-media`; put the `database_id` in `wrangler.jsonc`.
+2. `wrangler d1 migrations apply pautra-db --remote`.
 3. `wrangler secret put SMTP_PASS` (and the others above); set `APP_URL` and `COOKIE_SECURE=1` in `vars`.
 4. `npm run build && wrangler deploy`. The 1-minute cron publishes scheduled articles.
 
@@ -99,7 +99,7 @@ Without the four Firebase values the app runs normally and the Alerts tab says a
 ```bash
 npm ci
 npm run check         # tsc --noEmit + eslint
-npm test              # 70 tests: unit (SMTP, FCM, reading, markup, front page) + integration (API, in-memory D1/R2)
+npm test              # 83 tests: unit (SMTP, FCM, reading, markup, front page) + integration (API, in-memory D1/R2)
 npm run test:e2e      # 10 Playwright tests with a local server, SMTP and FCM (scripts/stack.mjs)
 npm run screenshots   # capturas/<screen>-<width>.png at 4 widths
 npm run bench:d1      # rows read before and after the optimization

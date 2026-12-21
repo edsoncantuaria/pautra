@@ -1,86 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
-import { FrontPage } from '../landing/FrontPage';
+import { Bench } from '../landing/Bench';
 import Seal from '../components/Seal.astro';
 
 export const prerender = true;
+
+const where = [
+  ['Capa', 'A matéria ocupa a manchete ou uma coluna e o cache da home é limpo na hora.'],
+  ['Editoria', 'Entra na página da editoria, com “carregar mais” por cursor.'],
+  ['Busca', 'Fica pesquisável por título e texto, com trechos destacados.'],
+  ['RSS e sitemap', 'Cada jornal tem o seu feed e o seu sitemap, atualizados junto.'],
+  ['Aplicativo', 'A mesma API alimenta o app Flutter e o push por editoria.'],
+] as const;
 ---
 
 <Base
-  title="Kronel · portal, painel e app para jornais locais"
-  description="Kronel é o portal de notícias, o painel editorial e o aplicativo do seu jornal local, com a capa montada como um espelho de diagramação."
+  title="Pautra · portal, painel e app para jornais locais"
+  description="Pautra é o portal de notícias, o painel de redação e o aplicativo de jornais locais: publicar atualiza a capa, a busca, o feed RSS e o app ao mesmo tempo."
   bodyAttrs={{ 'data-page': 'landing' }}
 >
   <a class="skip" href="#main">Ir para o conteúdo</a>
   <header class="wrap lp-top">
-    <a class="brand" href="/" aria-label="Kronel, início"><Seal />Kronel</a>
+    <a class="brand" href="/" aria-label="Pautra, início"><Seal />Pautra</a>
     <nav aria-label="Principal">
-      <a href="#como" class="hide-s">Como funciona</a><a href="#dentro" class="hide-s">Por dentro</a><a href="#tecnica" class="hide-s">Leitura barata</a><a href="#app" class="hide-s">Aplicativo</a>
-      <a href="/entrar">Entrar</a><a class="btn sec sm" href="/registrar"><span class="lbl">Criar conta</span></a>
+      <a href="#bancada" class="hide-s">Bancada</a><a href="#onde" class="hide-s">Onde aparece</a><a href="#painel" class="hide-s">Painel</a>
+      <a href="/entrar">Entrar</a>
     </nav>
   </header>
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="h">
-      <div class="hero-l">
-        <p class="kicker">Para jornais e portais locais</p>
-        <h1 class="h-hero" id="h">Do rascunho à primeira página, sem sair da mesa.</h1>
-        <p class="lede">Kronel é o portal, o painel e o aplicativo do seu jornal. A capa é montada como um espelho de diagramação: a matéria sobe, encaixa e o leitor já vê.</p>
-        <div class="cta">
-          <a class="btn" href="/registrar"><span class="lbl">Começar a publicar</span></a>
-          <a href="/j/gazeta-do-vale" style="display:inline-flex;align-items:center;min-height:44px">Ver o portal de exemplo →</a>
-        </div>
-      </div>
-      <div class="hero-r">
-        <p class="kicker">Experimente a rotativa</p>
-        <FrontPage client:load />
+  <main id="main">
+    <section class="lp-hero wrap" aria-labelledby="h">
+      <p class="kicker">Para jornais e portais locais</p>
+      <h1 class="lp-h1" id="h">A pauta vira capa no mesmo clique.</h1>
+      <p class="lp-lede">Portal, painel de redação e aplicativo em um só sistema. Publicar ou agendar atualiza a capa, a editoria, a busca, o feed RSS e o app ao mesmo tempo.</p>
+      <div class="cta">
+        <a class="btn" href="/registrar"><span class="lbl">Criar o primeiro jornal</span></a>
+        <a class="lp-link" href="/j/gazeta-do-vale">Ver o portal de exemplo</a>
       </div>
     </section>
 
-    <section class="lp-sec" id="como" aria-labelledby="h-como">
-      <div class="sec-head rv"><h2 id="h-como">Seção A · Como funciona</h2><span class="meta">três passos, uma página</span></div>
-      <div class="steps">
-        <article class="step rv"><p class="no" aria-hidden="true">1</p><h3 class="h-2">Escreva</h3><p class="muted">Editor de página inteira com a prévia do portal ao lado. Rascunho salvo sozinho, linha fina, editoria e autoria no mesmo lugar.</p></article>
-        <article class="step rv"><p class="no" aria-hidden="true">2</p><h3 class="h-2">Encaixe</h3><p class="muted">A fila fica à esquerda, o espelho da capa à direita. Arraste a matéria até a manchete, um destaque ou uma coluna, ou escolha o espaço pelo teclado.</p></article>
-        <article class="step rv"><p class="no" aria-hidden="true">3</p><h3 class="h-2">Publique</h3><p class="muted">Ao publicar, a tiragem do dia sobe um número, o cache da capa é limpo e o aplicativo avisa quem pediu aquela editoria.</p></article>
-      </div>
+    <section class="bench-sec wrap" id="bancada" aria-labelledby="h-bancada">
+      <h2 class="sr" id="h-bancada">Bancada de exemplo</h2>
+      <Bench client:load />
     </section>
 
-    <section class="lp-sec" id="dentro" aria-labelledby="h-dentro">
-      <div class="sec-head rv"><h2 id="h-dentro">Seção B · Por dentro</h2><span class="meta">capturas do painel com a edição de exemplo</span></div>
+    <section class="lp-sec wrap" id="onde" aria-labelledby="h-onde">
+      <div class="sec-head rv"><h2 id="h-onde">Onde a matéria aparece</h2><span class="meta">tudo depois de um único publicar</span></div>
+      <ul class="where">
+        {where.map(([name, text]) => <li class="rv"><h3>{name}</h3><p>{text}</p></li>)}
+      </ul>
+    </section>
+
+    <section class="lp-sec wrap" id="painel" aria-labelledby="h-painel">
+      <div class="sec-head rv"><h2 id="h-painel">Dentro do painel</h2><span class="meta">capturas da edição de exemplo</span></div>
       <div class="shots rv">
-        <figure class="shot"><div class="shot-box"><img src="/shots/mesa.png" width="1440" height="900" alt="Mesa de pauta: fila de matérias à esquerda e espelho da capa à direita" loading="lazy" /></div><figcaption class="shot-cap"><span><b>Mesa de pauta:</b> fila e espelho da capa</span></figcaption></figure>
-        <figure class="shot"><div class="shot-box"><img src="/shots/editor.png" width="1440" height="900" alt="Editor de matéria com a prévia do portal ao lado" loading="lazy" /></div><figcaption class="shot-cap"><span><b>Editor</b> com prévia lado a lado</span></figcaption></figure>
-      </div>
-    </section>
-
-    <section class="lp-sec" id="tecnica" aria-labelledby="h-tec">
-      <div class="sec-head rv"><h2 id="h-tec">Seção C · Leitura barata</h2><span class="meta">o que roda por trás da capa</span></div>
-      <div class="tech rv">
-        <div><h3>Consultas enxutas</h3><p class="muted">Índices pensados para as telas do portal: capa, editoria e matéria por endereço leem só as linhas de que precisam, nunca com SELECT *.</p></div>
-        <div><h3>Paginação por cursor</h3><p class="muted">“Carregar mais” continua de onde a lista parou, sem contar nem pular linhas do banco a cada página.</p></div>
-        <div><h3>Cache de borda</h3><p class="muted">A capa é servida da borda da rede e é limpa no instante da publicação. As medições antes e depois ficam no README, com a data de cada coleta.</p></div>
-      </div>
-    </section>
-
-    <section class="lp-sec" id="app" aria-labelledby="h-app">
-      <div class="sec-head rv"><h2 id="h-app">Seção D · Aplicativo</h2><span class="meta">Flutter, Android e iOS</span></div>
-      <div class="app-sec rv">
-        <div>
-          <h3 class="h-1" style="margin-bottom:14px">O leitor escolhe as editorias. O aviso só chega dessas.</h3>
-          <p class="lede" style="margin-bottom:20px">Matérias abertas ficam salvas para ler sem internet, e salvar ou compartilhar leva um toque.</p>
-        </div>
-        <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap">
-          <div class="phone mini" aria-hidden="true"><div class="p-top"><div class="nm">Gazeta do Vale</div><div class="dt">sexta-feira</div></div><div class="p-body"><span class="kick-cat">Cidade</span><h3 style="font-size:21px">Ponte do Rio Pardo reabre após 14 meses de obra</h3><div class="row"><span class="kick-cat">Política</span><h4>Câmara aprova orçamento de 2027</h4></div></div></div>
-          <div class="phone mini" aria-hidden="true"><div class="p-top"><div class="nm">Alertas</div></div><div class="p-body"><div class="lock" style="padding:16px 12px"><div class="clock" style="font-size:44px">9:41</div><div class="notif"><div class="app"><span>Gazeta do Vale</span><span>agora</span></div><b>Sub-17 está na final: veja como foi</b><span>Esporte · toque para ler</span></div></div></div></div>
-        </div>
+        <figure class="shot"><div class="shot-box"><img src="/shots/mesa.png" width="1440" height="900" alt="Mesa de pauta: fila de matérias e espelho da capa" loading="lazy" /></div><figcaption class="shot-cap"><b>Mesa de pauta:</b> fila e espelho da capa</figcaption></figure>
+        <figure class="shot"><div class="shot-box"><img src="/shots/editor.png" width="1440" height="900" alt="Editor de matéria com a prévia do portal ao lado" loading="lazy" /></div><figcaption class="shot-cap"><b>Editor</b> com prévia lado a lado</figcaption></figure>
       </div>
     </section>
   </main>
   <section class="final" aria-labelledby="h-fim">
     <div class="wrap">
-      <div><p class="kicker" style="margin-bottom:10px">Próxima edição</p><h2 class="h-1" id="h-fim">Coloque a primeira edição no ar.</h2></div>
-      <a class="btn" href="/registrar"><span class="lbl">Criar conta do portal</span></a>
-      <nav class="foot-links" aria-label="Rodapé"><a href="/j/gazeta-do-vale">Portal de exemplo</a><a href="/painel">Mesa de pauta</a><a href="/entrar">Entrar</a><a href="/recuperar">Recuperar senha</a></nav>
+      <h2 class="lp-h2" id="h-fim">A próxima edição começa na pauta.</h2>
+      <a class="btn" href="/registrar"><span class="lbl">Criar o primeiro jornal</span></a>
+      <nav class="foot-links" aria-label="Rodapé"><a href="/j/gazeta-do-vale">Portal de exemplo</a><a href="/entrar">Entrar</a><a href="/recuperar">Recuperar senha</a></nav>
     </div>
   </section>
   <script>

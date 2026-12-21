@@ -5,8 +5,8 @@ import 'l10n/app_localizations.dart';
 import 'theme.dart';
 import 'ui/shell.dart';
 
-class KronelApp extends StatelessWidget {
-  const KronelApp({super.key, this.locale});
+class PautraApp extends StatelessWidget {
+  const PautraApp({super.key, this.locale});
 
   /// Fixa o idioma (testes); em produção segue o do aparelho.
   final Locale? locale;
@@ -16,7 +16,7 @@ class KronelApp extends StatelessWidget {
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       debugShowCheckedModeBanner: false,
-      theme: kronelTheme(),
+      theme: pautraTheme(),
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

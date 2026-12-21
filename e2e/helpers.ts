@@ -25,6 +25,7 @@ export async function registerNewsroom(page: Page, newsroom: string): Promise<st
   await page.getByLabel(/Li e aceito/).check();
   await page.getByRole('button', { name: 'Criar conta' }).click();
   await expect(page).toHaveURL(/\/painel/);
+  await page.waitForLoadState('load'); // a navegação ao painel precisa terminar antes de qualquer goto do teste
   return email;
 }
 

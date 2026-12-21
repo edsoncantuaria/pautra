@@ -1,12 +1,37 @@
 {
-  "nome": "Kronel",
-  "slug": "kronel",
+  "nome": "Pautra",
+  "slug": "pautra",
   "descricao": "Portal de notícias, painel editorial e aplicativo para jornais e portais locais, com a capa montada como espelho de primeira página.",
-  "paleta": ["#E9E4DC app-neutro-fundo", "#FCFAF7 superficie", "#211A16 tinta", "#6E2417 landing-rubi-profundo", "#B01050 rubi-acao"],
-  "fontes": ["Newsreader", "Inter"],
-  "forma": "primeira página de jornal sóbria, raio 0, filetes de coluna e cantoneira dobrada discreta",
-  "navegacao": "cabeçalho de edição sem sidebar, mesa de pauta com fila e espelho, barra inferior no celular",
-  "anti_padrao": ["pastel clarinho genérico", "grade de cards iguais", "trio clonado"],
-  "campo": "landing rubi profundo e app neutro denso com superfície clara e rubi contido em ação e foco",
-  "layout": "Forma: primeira página sóbria raio 0, filetes e cantoneira; Navegação: cabeçalho de edição, mesa fila+espelho, barra inferior no celular; Anti-padrão: pastel clarinho, cards iguais, trio clonado; Campo: landing rubi profundo, app neutro com rubi contido; animação-assinatura: matéria sobe e encaixa no espelho ao publicar, reduced-motion troca direto"
+  "paleta": [
+    "#E6E2DB app-neutro-fundo",
+    "#FFFFFF superficie",
+    "#16130E tinta-ambar-noite",
+    "#D99A0A ambar-acao",
+    "#F4F1E8 papel"
+  ],
+  "fontes": [
+    "Literata (leitura e portal)",
+    "Sofia Sans (interface)"
+  ],
+  "forma": "grade de redação de raio 6, selos de estado com ponto, controles próprios; sem filete de cantoneira",
+  "navegacao": "sidebar de ícones lucide recolhível (abre recolhida no editor), sem numeração; barra inferior no celular",
+  "anti_padrao": [
+    "sálvia/grafite/azul/terracota/vinho/petróleo/ameixa/verde-garrafa/framboesa/chartreuse/coral dos 13 vizinhos",
+    "rubi+Newsreader+Inter da identidade anterior",
+    "rail com indicador deslizante",
+    "moldura de foco",
+    "cards SaaS iguais",
+    "glow/aurora"
+  ],
+  "campo": "landing em âmbar sobre noite quente; app neutro quente denso com âmbar contido em ação e foco",
+  "layout": "Forma: raio 6 e selos de estado; Navegação: sidebar de ícones recolhível, barra inferior no celular; Anti-padrão: paletas e trios dos 13 vizinhos e da identidade anterior; Campo: landing âmbar sobre noite, app neutro quente; animação-assinatura: bancada que monta a capa e o RSS ao publicar ou agendar, reduced-motion estático",
+  "movimento": "landing: banco de provas que monta o espelho da capa (publicar agora ou agendar +1 h move a matéria para a capa e para o feed RSS, com relógio avançável); só transform/opacity; reduced-motion estático",
+  "fingerprint": {
+    "layout": "landing com bancada interativa pauta/capa/RSS; app em sidebar recolhível",
+    "tipografia": "Literata + Sofia Sans",
+    "cor": "âmbar sobre noite quente / neutro quente",
+    "forma": "raio 6, selo de estado, ícone lucide",
+    "navegacao": "sidebar colapsável de ícones, bottom bar no celular",
+    "movimento": "matéria sobe da pauta para a capa e entra no feed"
+  }
 }

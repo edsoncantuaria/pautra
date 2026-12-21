@@ -8,8 +8,8 @@ export function AuthFrame({ kicker, headline, children }: { kicker: string; head
   return (
     <div className="auth">
       <aside className="auth-art">
-        <a className="brand" href="/" aria-label="Kronel, página inicial"><Seal />Kronel</a>
-        <div><p className="kicker" style={{ color: '#5F6B7A', marginBottom: 12 }}>{kicker}</p><p className="big">{headline}</p></div>
+        <a className="brand" href="/" aria-label="Pautra, página inicial"><Seal />Pautra</a>
+        <div><p className="kicker">{kicker}</p><p className="big">{headline}</p></div>
         <div className="cols-mini">
           <p>Rascunho, revisão, agenda e ar no mesmo lugar.</p>
           <p>A capa é montada como um espelho de jornal.</p>

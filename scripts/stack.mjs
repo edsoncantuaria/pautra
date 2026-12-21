@@ -109,7 +109,7 @@ const vars = {
   SMTP_HOST: '127.0.0.1',
   SMTP_PORT: String(port + 2),
   SMTP_SECURE: 'none',
-  SMTP_FROM: 'Kronel <no-reply@kronel.test>',
+  SMTP_FROM: 'Pautra <no-reply@pautra.test>',
   FCM_PROJECT_ID: 'stub',
   FCM_CLIENT_EMAIL: 'stub@stub.iam.test',
   FCM_PRIVATE_KEY: privateKey.replaceAll('\n', '\\n'),

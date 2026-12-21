@@ -1,9 +1,9 @@
 {
-  "name": "Kronel",
-  "short_name": "Kronel",
+  "name": "Pautra",
+  "short_name": "Pautra",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F7F8FA",
-  "theme_color": "#FFFFFF",
+  "background_color": "#E6E4DD",
+  "theme_color": "#16130E",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

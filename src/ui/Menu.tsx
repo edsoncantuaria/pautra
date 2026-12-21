@@ -1,3 +1,4 @@
+import { Ellipsis } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { StateChevron } from './StateChevron';
 
@@ -68,7 +69,7 @@ export function Menu({ items, label, trigger, className = '' }: Props) {
             {trigger.sub && <span className="sub">{trigger.sub}</span>}
           </>
         ) : (
-          '⋯'
+          <Ellipsis size={18} aria-hidden="true" />
         )}
       </button>
       <div className={`mlist${open ? ' on' : ''}`} id={id} role="menu" aria-label={label}>

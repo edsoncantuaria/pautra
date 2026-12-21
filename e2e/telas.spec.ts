@@ -31,7 +31,7 @@ test('animações respeitam prefers-reduced-motion', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('.rv').first()).toHaveClass(/in/);
-  const duration = await page.evaluate(() => getComputedStyle(document.querySelector('.odo-d > span') as Element).transitionDuration);
+  const duration = await page.evaluate(() => getComputedStyle(document.querySelector('.bn-row') as Element).transitionDuration);
   expect(parseFloat(duration)).toBeLessThan(0.01);
   await context.close();
 });

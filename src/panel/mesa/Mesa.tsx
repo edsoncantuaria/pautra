@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useConfirm } from '../../ui/Dialogs';
-import { flyStrip } from '../../ui/motion';
 import { useToast } from '../../ui/Toasts';
 import { ApiError, api } from '../api';
 import { useDebounced } from '../hooks';
@@ -22,6 +21,7 @@ export function Mesa() {
   const [error, setError] = useState<string | null>(null);
   const [term, setTerm] = useState('');
   const [pane, setPane] = useState<Pane>('fila');
+  const [hidden, setHidden] = useState<string[]>([]);
   const [banner, setBanner] = useState<{ article: Article; missing: string[] } | null>(null);
   const [fresh, setFresh] = useState<string | null>(null);
   const [cacheFresh, setCacheFresh] = useState(false);
@@ -70,7 +70,6 @@ export function Mesa() {
       const displaced = slots.find((s) => s.slot === slot)?.article;
       if (wasLive) await api.put(`/newsroom/mirror/${slot}`, { articleId: article.id });
       else await api.post(`/articles/${article.id}/publish`, { slot });
-      await flyStrip(sheet.current, sheet.current?.querySelector<HTMLElement>(`[data-slot="${slot}"]`) ?? null, article.title);
       await afterChange();
       setFresh(slot);
       if (displaced && displaced.id !== article.id) notify(<><b>{displaced.title}</b> saiu da capa e continua no ar.</>);
@@ -107,16 +106,21 @@ export function Mesa() {
     }
   };
 
+  /** Apaga com 8 s para desfazer: a matéria some da fila na hora e a exclusão só vai ao servidor depois da janela. */
   const remove = async (article: Article): Promise<void> => {
-    const ok = await confirm({ title: 'Apagar esta matéria?', danger: true, ok: 'Apagar matéria', body: <p><b>{article.title}</b> será apagada com todo o texto. Esta ação não tem desfazer.</p> });
+    const ok = await confirm({ title: 'Apagar esta matéria?', danger: true, ok: 'Apagar matéria', body: <p><b>{article.title}</b> será apagada com todo o texto. Há 8 segundos para desfazer logo depois.</p> });
     if (!ok) return;
-    try {
-      await api.del(`/articles/${article.id}`);
-      await load();
-      notify('Matéria apagada.');
-    } catch (e) {
-      notify(e instanceof Error ? e.message : 'Falha ao apagar.', true);
-    }
+    let undone = false;
+    setHidden((ids) => [...ids, article.id]);
+    const restore = (): void => setHidden((ids) => ids.filter((id) => id !== article.id));
+    setTimeout(() => {
+      if (undone) return;
+      api.del(`/articles/${article.id}`).then(() => load()).catch((e: unknown) => {
+        restore();
+        notify(e instanceof Error ? e.message : 'Falha ao apagar.', true);
+      });
+    }, 8000);
+    notify('Matéria apagada.', false, { label: 'Desfazer', onClick: () => { undone = true; restore(); } });
   };
 
   const uncover = async (slot: string): Promise<void> => {
@@ -139,7 +143,7 @@ export function Mesa() {
     <main id="main" className="wrap">
       <div className="page-title">
         <div>
-          <p className="kicker">{me.newsroom.name} · edição de {new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date())}</p>
+          <p className="kicker">{me.newsroom.name} · edição de {new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date())} · {me.publishedToday === 1 ? '1 publicada hoje' : `${me.publishedToday} publicadas hoje`}</p>
           <h1 className="h-1">Mesa de pauta</h1>
         </div>
       </div>
@@ -157,7 +161,7 @@ export function Mesa() {
         ))}
       </div>
       <div className="mesa" id="mesa" data-pane={pane}>
-        <Queue articles={articles} occupied={occupied} loading={loading} error={error} term={term} onTerm={setTerm} onRetry={() => { setLoading(true); void load(); }}
+        <Queue articles={articles.filter((a) => !hidden.includes(a.id))} occupied={occupied} loading={loading} error={error} term={term} onTerm={setTerm} onRetry={() => { setLoading(true); void load(); }}
           actions={{ canPublish, onPlace: (a, s) => void place(a, s), onUnpublish: (a) => void unpublish(a), onDelete: (a) => void remove(a) }} />
         <Mirror slots={slots} candidates={candidates} fresh={fresh} cacheFresh={cacheFresh} sheet={sheet} canPublish={canPublish} portalHref={`/j/${me.newsroom.slug}`}
           onPlace={(a, s) => void place(a, s)} onUncover={(s) => void uncover(s)} onUnpublish={(a) => void unpublish(a)} onDropId={dropId} />

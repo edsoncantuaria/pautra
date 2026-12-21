@@ -39,7 +39,7 @@ class BodyView extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.only(left: 14),
         decoration: const BoxDecoration(
-          border: Border(left: BorderSide(color: KronelColors.ruby, width: 3)),
+          border: Border(left: BorderSide(color: PautraColors.ruby, width: 3)),
         ),
         child: Text.rich(
           inline(
@@ -107,7 +107,7 @@ TextSpan inline(String text, TextStyle? style) {
           text: match[3],
           style: const TextStyle(
             decoration: TextDecoration.underline,
-            color: KronelColors.ruby,
+            color: PautraColors.ruby,
           ),
         ),
       );

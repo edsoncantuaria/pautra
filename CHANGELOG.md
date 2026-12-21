@@ -10,7 +10,8 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões [S
 
 ### Alterado
 - Visual enterprise estrito em painel, portal, landing e app: fundo branco/cinza neutro, Inter 13px, bordas finas, raio máximo de 6px e rubi só como acento fino (filete, link, foco e ponto de status). Capturas regeneradas.
-- Novo nome e identidade: Kronel. Painel, portal e app em neutro denso e quieto (neutros quentes, bordas finas, raio 6–8, sombra mínima, números tabulares), com salmão e rubi só como acento; a landing mantém o campo profundo de tijolo com o conteúdo em folha. Trio de estados no ar (selo rubi), agendada (sépia) e retirada (preto-café riscado), sempre com ícone e rótulo. Identificadores internos de banco e de pacote móvel mantidos para não quebrar instalações existentes.
+- Renomeado para Pautra (antes Kronel; banco `pautra-db`, bucket `pautra-media`, pacote móvel `br.dev.pautra`). Identidade âmbar sobre noite quente, Literata + Sofia Sans empacotadas, ícones lucide, sidebar recolhível, landing com bancada interativa (publicar ou agendar monta a capa e o feed RSS). Histórico abaixo menciona o nome anterior.
+- Identidade anterior (nome Kronel): Painel, portal e app em neutro denso e quieto (neutros quentes, bordas finas, raio 6–8, sombra mínima, números tabulares), com salmão e rubi só como acento; a landing mantém o campo profundo de tijolo com o conteúdo em folha. Trio de estados no ar (selo rubi), agendada (sépia) e retirada (preto-café riscado), sempre com ícone e rótulo. Identificadores internos de banco e de pacote móvel mantidos para não quebrar instalações existentes.
 
 ## [1.0.0] - 2026-12-11
 

@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Button } from '../../ui/Button';
+import { Select } from '../../ui/Select';
 import { QueueItem, type QueueActions } from './QueueItem';
 import type { Article, ArticleStatus } from '../types';
 
 type Tab = 'all' | ArticleStatus;
 
-const TABS: [Tab, string][] = [['all', 'Todas'], ['review', 'Revisão'], ['draft', 'Rascunho'], ['scheduled', 'Agendada'], ['published', 'No ar']];
+const TABS: [Tab, string][] = [['all', 'Todas as situações'], ['review', 'Em revisão'], ['draft', 'Rascunho'], ['scheduled', 'Agendada'], ['published', 'No ar']];
 const ORDER: Record<ArticleStatus, number> = { review: 0, draft: 1, scheduled: 2, published: 3 };
 
 interface Props {
@@ -32,23 +33,6 @@ function Skeleton() {
 
 export function Queue({ articles, occupied, loading, error, term, onTerm, onRetry, actions }: Props) {
   const [tab, setTab] = useState<Tab>('all');
-  const [edges, setEdges] = useState({ left: false, right: false });
-  const strip = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = strip.current;
-    if (!el) return;
-    const measure = (): void => setEdges({ left: el.scrollLeft > 2, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
-    measure();
-    el.addEventListener('scroll', measure, { passive: true });
-    addEventListener('resize', measure);
-    return () => {
-      el.removeEventListener('scroll', measure);
-      removeEventListener('resize', measure);
-    };
-  }, [articles]);
-
-  const count = (t: Tab): number => (t === 'all' ? articles.length : articles.filter((a) => a.status === t).length);
   const rows = articles.filter((a) => tab === 'all' || a.status === tab).sort((a, b) => ORDER[a.status] - ORDER[b.status]);
 
   let body;
@@ -79,14 +63,9 @@ export function Queue({ articles, occupied, loading, error, term, onTerm, onRetr
           <label className="sr" htmlFor="q-search">Buscar na fila</label>
           <input className="input" id="q-search" type="search" placeholder="Buscar por título, autor ou editoria" autoComplete="off" value={term} onChange={(e) => onTerm(e.target.value)} />
         </div>
-        <div className={`chips${edges.right ? ' more-r' : ''}${edges.left ? ' more-l' : ''}`} id="chips">
-          <div className="tabs" id="q-tabs" role="group" aria-label="Filtrar por situação" ref={strip}>
-            {TABS.map(([key, label]) => (
-              <button type="button" key={key} aria-pressed={tab === key} onClick={() => setTab(key)}>
-                {label} <span className="n">{count(key)}</span>
-              </button>
-            ))}
-          </div>
+        <div className="field" style={{ margin: 0 }}>
+          <label className="sr" htmlFor="q-status">Filtrar por situação</label>
+          <Select id="q-status" value={tab} onChange={(v) => setTab(v as Tab)} options={TABS.map(([value, label]) => ({ value, label }))} />
         </div>
       </div>
       <div aria-live="polite">{body}</div>

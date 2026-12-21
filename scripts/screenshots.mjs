@@ -56,7 +56,8 @@ const SCREENS = [
   ['ajustes', async () => '/painel/ajustes', true, false],
 ];
 
-mkdirSync('capturas', { recursive: true });
+const OUT = process.env.SHOTS_DIR ?? 'capturas';
+mkdirSync(OUT, { recursive: true });
 await waitReady();
 const browser = await chromium.launch();
 try {
@@ -79,7 +80,7 @@ try {
       });
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(400);
-      await page.screenshot({ path: `capturas/${name}-${width}.png`, fullPage: full || width < 800 });
+      await page.screenshot({ path: `${OUT}/${name}-${width}.png`, fullPage: full || width < 800 });
     }
     await context.close();
   }

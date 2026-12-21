@@ -1,7 +1,7 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/newsreader';
-import '../styles/tiragem.css';
+import '@fontsource-variable/sofia-sans';
+import '@fontsource-variable/literata';
+import '../styles/pautra.css';
 
 interface Props {
   title: string;
@@ -30,7 +30,7 @@ const picture = image ? new URL(image, Astro.url.origin).href : null;
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#16130E" />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:type" content={type} />

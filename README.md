@@ -1,4 +1,4 @@
-# Kronel
+# Pautra
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
@@ -68,8 +68,8 @@ Sem SMTP a recuperação e os convites respondem erro; sem FCM o envio de push r
 
 ## Publicando na Cloudflare
 
-1. `wrangler d1 create tiragem-db` e `wrangler r2 bucket create tiragem-media`; coloque o `database_id` em `wrangler.jsonc`.
-2. `wrangler d1 migrations apply tiragem-db --remote`.
+1. `wrangler d1 create pautra-db` e `wrangler r2 bucket create pautra-media`; coloque o `database_id` em `wrangler.jsonc`.
+2. `wrangler d1 migrations apply pautra-db --remote`.
 3. `wrangler secret put SMTP_PASS` (e as demais da tabela acima); ajuste `APP_URL` e `COOKIE_SECURE=1` em `vars`.
 4. `npm run build && wrangler deploy`. O cron de 1 minuto publica as matérias agendadas.
 
@@ -99,7 +99,7 @@ Sem as quatro variáveis do Firebase o app roda normalmente e a aba Alertas avis
 ```bash
 npm ci
 npm run check         # tsc --noEmit + eslint
-npm test              # 70 testes: unidade (SMTP, FCM, leitura, marcação, capa) + integração (API, D1, R2 em memória)
+npm test              # 83 testes: unidade (SMTP, FCM, leitura, marcação, capa) + integração (API, D1, R2 em memória)
 npm run test:e2e      # 10 testes Playwright com servidor, SMTP e FCM locais (scripts/stack.mjs)
 npm run screenshots   # capturas/<tela>-<largura>.png em 4 larguras
 npm run bench:d1      # linhas lidas antes e depois da otimização

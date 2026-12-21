@@ -26,7 +26,7 @@ describe('cadastro', () => {
     const me = await (await h.call('/api/me', { cookie: cookie.split(';')[0] })).json();
     expect(me.user.role).toBe('owner');
     expect(me.newsroom.slug).toBe('diario-da-serra');
-    expect(me.tiragem).toBe(0);
+    expect(me.publishedToday).toBe(0);
     const cats = await (await h.call('/api/newsroom/categories', { cookie: cookie.split(';')[0] })).json();
     expect(cats.items.map((c: { name: string }) => c.name)).toContain('Cidade');
   });

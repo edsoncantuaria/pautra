@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "br.dev.tiragem.tiragem_app"
+    namespace = "br.dev.pautra.pautra_app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "br.dev.tiragem.tiragem_app"
+        applicationId = "br.dev.pautra.pautra_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

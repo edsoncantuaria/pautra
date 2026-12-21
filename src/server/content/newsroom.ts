@@ -20,6 +20,6 @@ export async function panelContext(db: Db, session: SessionUser, newsrooms: { id
     user: { id: session.userId, name: session.name, email: session.email, role: session.role, photoUrl: photoUrl(own?.photo_key ?? null) },
     newsroom: session.newsroom,
     newsrooms,
-    tiragem: await countSince(db, session.newsroom.id, startOfNewsDay(now)),
+    publishedToday: await countSince(db, session.newsroom.id, startOfNewsDay(now)),
   };
 }

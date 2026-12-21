@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kronel_app/app.dart';
-import 'package:kronel_app/app_scope.dart';
-import 'package:kronel_app/config.dart';
-import 'package:kronel_app/data/local_store.dart';
-import 'package:kronel_app/data/models.dart';
-import 'package:kronel_app/data/portal_api.dart';
-import 'package:kronel_app/push/push_service.dart';
+import 'package:pautra_app/app.dart';
+import 'package:pautra_app/app_scope.dart';
+import 'package:pautra_app/config.dart';
+import 'package:pautra_app/data/local_store.dart';
+import 'package:pautra_app/data/models.dart';
+import 'package:pautra_app/data/portal_api.dart';
+import 'package:pautra_app/push/push_service.dart';
 
 Article sample(
   String slug, {
@@ -170,7 +170,7 @@ Widget appWith({
   );
   return AppScope(
     services: services,
-    child: KronelApp(locale: locale),
+    child: PautraApp(locale: locale),
   );
 }
 

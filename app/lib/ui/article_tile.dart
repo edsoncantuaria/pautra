@@ -22,7 +22,7 @@ class ArticlePhotoView extends StatelessWidget {
         fit: BoxFit.cover,
         alignment: Alignment(photo.focalX / 50 - 1, photo.focalY / 50 - 1),
         semanticLabel: photo.alt.isEmpty ? photo.caption : photo.alt,
-        errorBuilder: (_, _, _) => const ColoredBox(color: KronelColors.rule),
+        errorBuilder: (_, _, _) => const ColoredBox(color: PautraColors.rule),
       ),
     );
   }
@@ -57,7 +57,7 @@ class ArticleTile extends StatelessWidget {
               Text(
                 article.categoryName!.toUpperCase(),
                 style: text.labelMedium?.copyWith(
-                  color: KronelColors.ruby,
+                  color: PautraColors.ruby,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.2,
                 ),
@@ -75,7 +75,7 @@ class ArticleTile extends StatelessWidget {
               Text(
                 article.dek,
                 style: text.bodyMedium?.copyWith(
-                  color: KronelColors.ink2,
+                  color: PautraColors.ink2,
                   fontStyle: FontStyle.italic,
                 ),
                 maxLines: 3,
@@ -85,7 +85,7 @@ class ArticleTile extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               t.readMinutes(article.readMin),
-              style: text.labelMedium?.copyWith(color: KronelColors.ink2),
+              style: text.labelMedium?.copyWith(color: PautraColors.ink2),
             ),
           ],
         ),

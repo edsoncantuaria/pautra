@@ -20,7 +20,7 @@ export interface Me {
   user: { id: string; name: string; email: string; role: 'owner' | 'editor' | 'reporter'; photoUrl: string | null };
   newsroom: { id: string; slug: string; name: string; tagline: string; locale: 'pt-BR' | 'en' | 'es'; cacheTtl: number };
   newsrooms: { id: string; slug: string; name: string }[];
-  tiragem: number;
+  publishedToday: number;
 }
 
 export const ROLE_LABEL = { owner: 'dona(o)', editor: 'editor(a)', reporter: 'repórter' } as const;

@@ -109,9 +109,9 @@ describe('publicar', () => {
     expect(first.slot).toBeNull();
   });
 
-  it('conta a tiragem do dia só das publicadas hoje', async () => {
+  it('conta as publicadas do dia só das publicadas hoje', async () => {
     const me = await (await h.call('/api/me', { cookie: editor })).json();
-    expect(me.tiragem).toBeGreaterThanOrEqual(2);
+    expect(me.publishedToday).toBeGreaterThanOrEqual(2);
   });
 
   it('retirar do ar volta para rascunho e libera o espaço', async () => {

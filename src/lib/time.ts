@@ -1,4 +1,4 @@
-/** Brasília, sem horário de verão: o dia do jornal (tiragem do dia, limite de push) começa à meia-noite de UTC-3. */
+/** Brasília, sem horário de verão: o dia do jornal (publicadas do dia, limite de push) começa à meia-noite de UTC-3. */
 export const NEWSROOM_OFFSET_MS = -3 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 

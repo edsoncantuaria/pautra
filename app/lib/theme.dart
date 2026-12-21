@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// App neutro denso e quieto, como o painel: neutros frios e o rubi só como acento. Inter entra pelo pacote de fontes do sistema quando disponível.
-class KronelColors {
+class PautraColors {
   static const paper = Color(0xFFF7F8FA);
   static const sheet = Color(0xFFFFFFFF);
   static const ink = Color(0xFF1A1D21);
@@ -10,50 +10,50 @@ class KronelColors {
   static const rule = Color(0xFFE3E6EA);
 }
 
-ThemeData kronelTheme() {
+ThemeData pautraTheme() {
   const fonts = ['Inter', 'Roboto', 'sans-serif'];
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: KronelColors.ruby,
+        seedColor: PautraColors.ruby,
         brightness: Brightness.light,
       ).copyWith(
-        primary: KronelColors.ruby,
+        primary: PautraColors.ruby,
         onPrimary: Colors.white,
-        surface: KronelColors.paper,
-        onSurface: KronelColors.ink,
-        outline: KronelColors.rule,
+        surface: PautraColors.paper,
+        onSurface: PautraColors.ink,
+        outline: PautraColors.rule,
       );
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: KronelColors.paper,
+    scaffoldBackgroundColor: PautraColors.paper,
     fontFamilyFallback: fonts,
     appBarTheme: const AppBarTheme(
-      backgroundColor: KronelColors.paper,
-      foregroundColor: KronelColors.ink,
+      backgroundColor: PautraColors.paper,
+      foregroundColor: PautraColors.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
     ),
     navigationBarTheme: const NavigationBarThemeData(
-      backgroundColor: KronelColors.sheet,
+      backgroundColor: PautraColors.sheet,
       indicatorColor: Color(0xFFEEF0F3),
     ),
     dividerTheme: const DividerThemeData(
-      color: KronelColors.rule,
+      color: PautraColors.rule,
       space: 1,
       thickness: 1,
     ),
     inputDecorationTheme: const InputDecorationTheme(
       filled: true,
-      fillColor: KronelColors.sheet,
+      fillColor: PautraColors.sheet,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(6)),
-        borderSide: BorderSide(color: KronelColors.ink),
+        borderSide: BorderSide(color: PautraColors.ink),
       ),
     ),
     chipTheme: const ChipThemeData(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(6))),
-      side: BorderSide(color: KronelColors.ink),
+      side: BorderSide(color: PautraColors.ink),
     ),
   );
 }
