@@ -5,136 +5,157 @@
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1%20%2B%20R2-f38020)
 ![Flutter](https://img.shields.io/badge/Flutter-Android%20%2B%20iOS-02569B)
 
-[English](README.en.md) · **Português**
+**[English](README.md)** · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-**Portal de notícias, painel editorial e aplicativo para jornais e portais locais: a capa é montada como o espelho de uma primeira página, e a leitura custa poucas linhas do banco.**
+**A news portal, editorial panel and mobile app for local newspapers: the front page is assembled like a print layout mirror, and reading costs only a handful of database rows.**
 
-Cada jornal tem o seu portal em `/j/<jornal>`, uma "Mesa de pauta" para a redação (fila de matérias à esquerda, espelho da capa à direita) e um aplicativo Flutter que lê a mesma API pública. A interface está em português do Brasil (mercado-alvo); código, documentação e testes são legíveis em inglês também.
+Every newspaper gets its own portal at `/j/<newsroom>`, a "Mesa de pauta" (assignment desk) for the newsroom, with the article queue on the left and the front-page mirror on the right, and a Flutter app that reads the same public API. The panel interface is in Brazilian Portuguese (the target market); the portal and the app speak pt-BR, English and Spanish, and code, docs and tests are readable in English too.
 
-![Mesa de pauta: fila de matérias e espelho da capa](docs/assets/mesa-1440.png)
+![Mesa de pauta: article queue and front-page mirror](docs/assets/mesa-1440.png)
 
-## O que funciona hoje
+## What works today
 
-- **Portal público** (Astro SSR na borda): capa com manchete, destaques e colunas; editoria com "carregar mais" por cursor; matéria com tempo de leitura, foto 3:2 com ponto focal, capitular e compartilhar/salvar; busca com trechos destacados (FTS5); RSS e sitemap por jornal. Idioma do portal: pt-BR, en ou es.
-- **Painel editorial:** Mesa de pauta (fila com busca e filtros, espelho da capa com arrastar e soltar ou "Publicar em…" pelo teclado), editor com título e linha fina no topo, salvamento automático, foto com ponto focal, barra de formatação e prévia lado a lado sincronizada na rolagem, agenda de publicações, push por editoria e ajustes (portal, editorias, equipe, jornais). Toda ação destrutiva fica num menu ⋯ e pede confirmação num modal do produto.
-- **Contas:** cadastro, login, papéis (dona/dono, editor, repórter), convite por e-mail e recuperação de senha por link de uso único enviado por SMTP. Sem SMTP configurado a rota responde um erro visível; o token nunca volta ao navegador.
-- **Cache de borda com invalidação:** a leitura pública fica na borda por 30 s, 60 s ou 5 min (configurável) e é limpa na hora quando algo é publicado, retirado do ar, editado ou quando o espelho muda.
-- **Push por editoria (FCM HTTP v1):** um tópico por editoria (`<jornal>__<editoria>`), limite de 3 envios por editoria por dia, contagem de leitores por editoria.
-- **Aplicativo Flutter** (`app/`): capa por editoria com busca, matéria, favoritas salvas no aparelho, leitura offline das matérias abertas, compartilhar e alertas por editoria. EN (padrão), pt-BR e ES.
+- **Public portal** (Astro SSR at the edge): front page with lead, highlights and columns; section pages with cursor "load more"; article page with reading time, a 3:2 photo with focal point, drop cap and share/save; search with highlighted snippets (FTS5); per-newsroom RSS and sitemap. Portal language: pt-BR, en or es.
+- **Editorial panel:** the queue (search and filters) and the front-page mirror (drag and drop, or keyboard-friendly "Publish to…"), an editor with title and dek at the top, autosave, a photo with focal point, a formatting bar and a scroll-synced side-by-side preview, a publishing agenda, per-section push and settings (portal, sections, team, newspapers). Destructive actions live in a ⋯ menu and ask for confirmation in an in-product modal.
+- **Accounts:** sign-up, login, roles (owner, editor, reporter), e-mail invites and password recovery through a single-use link sent over SMTP. Without SMTP configured the route fails visibly; the token never reaches the browser.
+- **Edge cache with invalidation:** public reads stay at the edge for 30 s, 60 s or 5 min (configurable) and are purged the moment something is published, unpublished, edited or the mirror changes.
+- **Per-section push (FCM HTTP v1):** one topic per section (`<newsroom>__<section>`), at most 3 sends per section per day, reader counts per section.
+- **Flutter app** (`app/`): front page by section with search, article view, favorites stored on the device, offline reading of opened articles, share and per-section alerts. EN (default), pt-BR and ES.
 
 <table>
   <tr>
-    <td><img src="docs/assets/editor-1440.png" alt="Editor com prévia lado a lado"></td>
-    <td><img src="docs/assets/portal-home-1440.png" alt="Capa do portal"></td>
+    <td><img src="docs/assets/editor-1440.png" alt="Editor with side-by-side preview"></td>
+    <td><img src="docs/assets/portal-home-1440.png" alt="Portal front page"></td>
   </tr>
   <tr>
-    <td><img src="docs/assets/agenda-1440.png" alt="Agenda de publicações"></td>
-    <td><img src="docs/assets/push-1440.png" alt="Notificações push"></td>
+    <td><img src="docs/assets/agenda-1440.png" alt="Publishing agenda"></td>
+    <td><img src="docs/assets/push-1440.png" alt="Push notifications"></td>
   </tr>
 </table>
 
-No celular:
+On mobile:
 
-<img src="docs/assets/mesa-390.png" alt="Mesa de pauta no celular" width="220"> <img src="docs/assets/editor-390.png" alt="Editor no celular" width="220"> <img src="docs/assets/portal-home-390.png" alt="Portal no celular" width="220">
+<img src="docs/assets/mesa-390.png" alt="Desk on mobile" width="220"> <img src="docs/assets/editor-390.png" alt="Editor on mobile" width="220"> <img src="docs/assets/portal-home-390.png" alt="Portal on mobile" width="220">
 
-## Rodando localmente
+## What it is not
 
-Requisitos: Node 22+ e npm. Nada é criado na Cloudflare: `wrangler dev --local` usa D1 e R2 locais.
+- The editorial panel interface is in Brazilian Portuguese only; the public portal and the Flutter app are the multilingual parts (pt-BR, en, es).
+- Without SMTP configured, password recovery and invites return a visible error; without FCM, sending push returns 503. Nothing is simulated in production.
+- Searching a very common term stays expensive, because results must be sorted by date. This is a known limit, described in `docs/decisions.md`.
+- The connector to the posts product (scheduled publication of articles as posts) is not implemented yet: the product is connectable through the HTTP API, and no screen depends on the connector. See [Ecosystem](#ecosystem).
+- The edge cache only exists on Workers: with `astro dev` pages are not stored.
+
+## Stack
+
+Astro 5 · React 19 · Hono 4 · TypeScript (strict) · Cloudflare Workers + D1 (SQLite with FTS5) + R2 + Cron Triggers · Zod · Literata and Sofia Sans (variable fonts) · Vitest · Playwright · axe-core · Flutter
+
+## Running it locally
+
+Requirements: Node 22+ and npm (Flutter only for the app). Nothing is created on Cloudflare: `wrangler dev --local` uses a local D1 and R2.
 
 ```bash
 npm ci
-cp .dev.vars.example .dev.vars        # preencha o que for usar (SMTP, FCM)
-npm run db:migrate:local              # aplica migrations/ no D1 local
-npm run seed:demo                     # edição de demonstração (opcional): Gazeta do Vale, fictícia
+cp .dev.vars.example .dev.vars        # fill what you need (SMTP, FCM)
+npm run db:migrate:local              # applies migrations/ to the local D1
+npm run seed:demo                     # demo edition (optional): "Gazeta do Vale", fictional
 npm run build && npx wrangler dev --local
 ```
 
-O `seed:demo` cria a conta da editora de demonstração e **gera uma senha aleatória, impressa uma vez no terminal** (ou use `SEED_EMAIL` e `SEED_PASSWORD`). Todo o conteúdo da demonstração é fictício; as fotos têm créditos e licenças em `scripts/seed/demo-data.ts`. Sem o seed, o primeiro acesso é pelo cadastro em `/registrar`.
+`seed:demo` creates the demo editor account and **generates a random password, printed once in the terminal** (or set `SEED_EMAIL` and `SEED_PASSWORD`). All demo content is fictional; photo credits and licenses are in `scripts/seed/demo-data.ts`. Without the seed, sign up at `/registrar`.
 
-Para desenvolver com recarga: `npm run dev` (o cache de borda só existe no Workers, então no `astro dev` as páginas não são guardadas).
+For hot reload use `npm run dev` (edge cache only exists on Workers, so `astro dev` does not store pages).
 
-## Configuração (variáveis de ambiente)
+## Configuration (environment variables)
 
-Segredos entram por `wrangler secret put`, nunca pelo repositório. Os nomes estão em `.dev.vars.example`.
+Secrets go through `wrangler secret put`, never the repository. Names are listed in `.dev.vars.example`.
 
-| Variável | Para quê |
+| Variable | Purpose |
 |---|---|
-| `APP_URL` | Endereço público; vai nos links dos e-mails. |
-| `COOKIE_SECURE` | `1` em produção (HTTPS). |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` (`tls`, `starttls`, `none`), `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | E-mail de recuperação de senha e convites, por socket TCP do Workers. |
-| `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL`, `FCM_PRIVATE_KEY` | Conta de serviço do Firebase para enviar push. |
+| `APP_URL` | Public address, used in e-mail links. |
+| `COOKIE_SECURE` | `1` in production (HTTPS). |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` (`tls`, `starttls`, `none`), `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Password recovery and invite e-mails, over a Workers TCP socket. |
+| `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL`, `FCM_PRIVATE_KEY` | Firebase service account used to send push. |
 
-Sem SMTP a recuperação e os convites respondem erro; sem FCM o envio de push responde 503. Nada é simulado em produção.
+The seed also accepts `SEED_EMAIL` and `SEED_PASSWORD` to pin the demo editor's credentials.
 
-## Publicando na Cloudflare
+## Deploying to Cloudflare
 
-1. `wrangler d1 create pautra-db` e `wrangler r2 bucket create pautra-media`; coloque o `database_id` em `wrangler.jsonc`.
+1. `wrangler d1 create pautra-db` and `wrangler r2 bucket create pautra-media`; put the `database_id` in `wrangler.jsonc`.
 2. `wrangler d1 migrations apply pautra-db --remote`.
-3. `wrangler secret put SMTP_PASS` (e as demais da tabela acima); ajuste `APP_URL` e `COOKIE_SECURE=1` em `vars`.
-4. `npm run build && wrangler deploy`. O cron de 1 minuto publica as matérias agendadas.
+3. `wrangler secret put SMTP_PASS` (and the others above); set `APP_URL` and `COOKIE_SECURE=1` in `vars`.
+4. `npm run build && wrangler deploy`. The 1-minute cron publishes scheduled articles.
 
-## Aplicativo Flutter
+## Public API
+
+The same API that powers the panel serves the public portal and the Flutter app, under `/api`. Public reads go through the edge cache and are purged on publish:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/:newsroom/home` | Front page (lead, highlights, columns). |
+| `GET /api/:newsroom/articles` | Published articles, with cursor pagination. |
+| `GET /api/:newsroom/articles/:slug` | One article. |
+| `GET /api/:newsroom/search` | Search with highlighted snippets (FTS5). |
+| `PUT /api/:newsroom/devices` | Registers a device and its section subscriptions for push. |
+
+Authenticated routes for the panel (auth, articles, newsroom, media, me) live under the same `/api` base path.
+
+## Flutter app
 
 ```bash
 cd app
 flutter pub get && flutter gen-l10n
 flutter test
-flutter run --dart-define=API_BASE=https://seu-portal --dart-define=NEWSROOM=seu-jornal \
+flutter run --dart-define=API_BASE=https://your-portal --dart-define=NEWSROOM=your-newsroom \
   --dart-define=FIREBASE_API_KEY=... --dart-define=FIREBASE_APP_ID=... \
   --dart-define=FIREBASE_SENDER_ID=... --dart-define=FIREBASE_PROJECT_ID=...
 ```
 
-Sem as quatro variáveis do Firebase o app roda normalmente e a aba Alertas avisa que não está disponível nesta versão. Builds de Android (APK/AAB) e iOS rodam no CI.
+Without the four Firebase values the app runs normally and the Alerts tab says alerts are not available in this build. Android (APK/AAB) and iOS builds run in CI.
 
-## O que isto valida
+## What it validates
 
-- Um fluxo de ponta a ponta real: cadastro → editoria → texto → publicar → a matéria aparece no portal e na busca; "Atualizar" fica desativado em "Sem mudanças a publicar".
-- Recuperação de senha com e-mail de verdade entregue a um servidor SMTP local por `cloudflare:sockets`, link de uso único e sessões antigas encerradas.
-- Um único cálculo de tempo de leitura (palavras ÷ 200, mínimo 1) no editor, no portal e no app.
-- Cache de borda: a leitura seguinte à publicação já vem nova.
-- Acessibilidade (axe, sem violações graves) e ausência de rolagem horizontal em 390, 768, 1366 e 1440 px; `prefers-reduced-motion` respeitado.
+- A real end-to-end flow: sign up → section → write → publish → the article shows up on the portal and in search; "Atualizar" (Update) stays disabled on "Sem mudanças a publicar" (no changes to publish).
+- Password recovery with a real e-mail delivered to a local SMTP server over `cloudflare:sockets`, a single-use link, and older sessions ended.
+- A single reading-time calculation (words ÷ 200, minimum 1) in the editor, the portal and the app.
+- Edge cache: the read right after publishing already returns fresh content.
+- Accessibility (axe, no serious violations) and no horizontal scroll at 390, 768, 1366 and 1440 px; `prefers-reduced-motion` respected.
 
-## Como testar
+## How to test
 
 ```bash
 npm ci
 npm run check         # tsc --noEmit + eslint
-npm test              # 83 testes: unidade (SMTP, FCM, leitura, marcação, capa) + integração (API, D1, R2 em memória)
-npm run test:e2e      # 10 testes Playwright com servidor, SMTP e FCM locais (scripts/stack.mjs)
-npm run screenshots   # capturas/<tela>-<largura>.png em 4 larguras
-npm run bench:d1      # linhas lidas antes e depois da otimização
-cd app && flutter gen-l10n && flutter analyze && flutter test   # 16 testes
+npm test              # 83 tests: unit (SMTP, FCM, reading, markup, front page) + integration (API, in-memory D1/R2)
+npm run test:e2e      # 10 Playwright tests with a local server, SMTP and FCM (scripts/stack.mjs)
+npm run screenshots   # capturas/<screen>-<width>.png at 4 widths
+npm run bench:d1      # rows read before and after the optimization
+cd app && flutter gen-l10n && flutter analyze && flutter test   # 16 tests
 ```
 
-É o que o CI roda (`.github/workflows/ci.yml`).
+This is what CI runs (`.github/workflows/ci.yml`).
 
-## Leitura barata no D1 (medido)
+## Cheap reads on D1 (measured)
 
-`npm run bench:d1`, 2026-12-11, D1 local (Miniflare), 20 000 matérias no ar em 8 editorias. Linhas lidas por consulta (`meta.rows_read`):
+`npm run bench:d1`, 2026-12-11, local D1 (Miniflare), 20,000 published articles across 8 sections. Rows read per query (`meta.rows_read`):
 
-| Consulta | Antes | Depois |
+| Query | Before | After |
 |---|---:|---:|
-| Capa (12 mais recentes) | 60 000 | 26 |
-| Editoria, página 20 | 25 000 | 15 |
-| Matéria por endereço | 20 001 | 2 |
-| Busca "ponte" (1 em 8 combina) | 25 000 | 10 000 |
-| Busca "4242" (1 combina) | 20 004 | 4 |
+| Front page (12 latest) | 60,000 | 26 |
+| Section, page 20 | 25,000 | 15 |
+| Article by slug | 20,001 | 2 |
+| Search "ponte" (1 in 8 match) | 25,000 | 10,000 |
+| Search "4242" (1 match) | 20,004 | 4 |
 
-"Antes" = sem índices, `SELECT *`, `OFFSET` e `LIKE`. "Depois" = índices `(jornal, situação, data DESC, id DESC)`, colunas explícitas, cursor `<data>.<id>` e FTS5. A busca por termo muito comum continua cara porque o resultado precisa ser ordenado por data; é um limite conhecido, descrito em `docs/decisions.md`.
+"Before" = no indexes, `SELECT *`, `OFFSET` and `LIKE`. "After" = `(newsroom, status, date DESC, id DESC)` indexes, explicit columns, a `<date>.<id>` cursor and FTS5. Searching a very common term stays expensive because results must be sorted by date; this known limit is described in `docs/decisions.md`.
 
-## Decisões e referências
+## Decisions and references
 
-Tabela de referências, decisões e métricas de código antes/depois em [docs/decisions.md](docs/decisions.md).
+Reference table, decisions and before/after code metrics: [docs/decisions.md](docs/decisions.md).
 
-## Licença
+## Ecosystem
 
-[MIT](LICENSE). Contribuições: [CONTRIBUTING.md](CONTRIBUTING.md). Segurança: [SECURITY.md](SECURITY.md).
+Works complete on its own. Deliberate non-integration: an editorial assignment desk has no lead/customer flow, so there is no integration with the conversation hub (Ostiva) and no decorative connector. The only real flow between products is distribution: a published article can become a scheduled post in the posts product (Crenvo). Today the product is connectable through the HTTP API; that connector is not implemented yet and no screen depends on it.
 
-## Ecossistema
+## License
 
-Funciona completo sozinho. Não-integração justificada: pauta editorial não
-tem fluxo de lead/cliente, então não há integração com o hub de conversa
-(Ostiva) nem conector decorativo. O único fluxo real entre produtos é
-distribuição: matéria publicada pode virar post agendado no produto de
-posts (Crenvo). Hoje o produto é conectável pela API HTTP; esse conector
-ainda não está implementado e nenhuma tela depende dele.
+[MIT](LICENSE). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Security: [SECURITY.md](SECURITY.md).

@@ -5,7 +5,7 @@
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1%20%2B%20R2-f38020)
 ![Flutter](https://img.shields.io/badge/Flutter-Android%20%2B%20iOS-02569B)
 
-**English** · [Português](README.md)
+**[English](README.md)** · [Português](README.pt-BR.md) · [Español](README.es.md)
 
 **A news portal, editorial panel and mobile app for local newspapers: the front page is assembled like a print layout mirror, and reading costs only a handful of database rows.**
 
