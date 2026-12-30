@@ -6,7 +6,11 @@ import { useConfirm } from '../../ui/Dialogs';
 import type { MenuItem } from '../../ui/Menu';
 import { useToast } from '../../ui/Toasts';
 import { parseLocalInput, toLocalInput } from '../../lib/time';
+import { categoryInput, fieldErrors } from '../../lib/validation';
+import { Button } from '../../ui/Button';
 import { ApiError, api } from '../api';
+import { ErrorBox } from '../common';
+import { createLatest } from '../latest';
 import { useMe } from '../PanelShell';
 import type { Article, Category, Member } from '../types';
 import { BodyField } from './BodyField';
@@ -37,6 +41,9 @@ export function Editor({ id }: { id: string | null }) {
   const [whenValue, setWhenValue] = useState(() => toLocalInput(Date.now() + 24 * 3600_000));
   const [pane, setPane] = useState<'escrever' | 'previa'>('escrever');
   const preview = useRef<HTMLElement>(null);
+  const [latest] = useState(createLatest);
+  const [attempt, setAttempt] = useState(0);
+  const [newCategory, setNewCategory] = useState('');
   const articleId = article?.id ?? null;
   const live = article?.status === 'published';
 
@@ -48,13 +55,16 @@ export function Editor({ id }: { id: string | null }) {
   }, [id]);
 
   useEffect(() => {
+    const signal = latest.next();
     const load = async (): Promise<void> => {
       try {
         const [cats, team, found] = await Promise.all([
-          api.get<{ items: Category[] }>('/newsroom/categories'),
-          isReporter ? Promise.resolve({ members: [] as Member[] }) : api.get<{ members: Member[] }>('/newsroom/team'),
-          id ? api.get<Article>(`/articles/${id}`) : Promise.resolve(null),
+          api.get<{ items: Category[] }>('/newsroom/categories', signal),
+          isReporter ? Promise.resolve({ members: [] as Member[] }) : api.get<{ members: Member[] }>('/newsroom/team', signal),
+          id ? api.get<Article>(`/articles/${id}`, signal) : Promise.resolve(null),
         ]);
+        if (signal.aborted) return;
+        setError(null);
         setCategories(cats.items);
         setMembers(team.members);
         if (found) {
@@ -67,16 +77,19 @@ export function Editor({ id }: { id: string | null }) {
             setWhenValue(toLocalInput(found.scheduledAt));
           }
         }
-        const focus = new URLSearchParams(location.search).get('foco');
-        if (focus) setTimeout(() => document.getElementById(focus === 'editoria' ? 'f-edit' : 'f-dek')?.focus(), 50);
+        const query = new URLSearchParams(location.search);
+        if (query.get('quando') === 'agendar') setWhen('later');
+        const focus = { editoria: 'f-edit', dek: 'f-dek', quando: 'f-when' }[query.get('foco') ?? ''];
+        if (focus) setTimeout(() => document.getElementById(focus)?.focus(), 50);
       } catch (e) {
+        if (signal.aborted) return;
         setError(e instanceof Error ? e.message : 'Falha ao carregar a matéria.');
-      } finally {
-        setLoading(false);
       }
+      setLoading(false);
     };
     void load();
-  }, [id, isReporter]);
+    return latest.cancel;
+  }, [id, isReporter, attempt, latest]);
 
   const save = useAutosave({ draft, articleId, saved, paused: live === true, onSaved: adopt });
   const patch = (p: Partial<Draft>): void => setDraft((d) => ({ ...d, ...p }));
@@ -161,6 +174,21 @@ export function Editor({ id }: { id: string | null }) {
     await run(async () => { await api.del(`/articles/${articleId}`); location.assign('/painel'); }, 'Não foi possível apagar.');
   };
 
+  const createCategory = async (): Promise<void> => {
+    const parsed = categoryInput.safeParse({ name: newCategory });
+    if (!parsed.success) {
+      notify(fieldErrors(parsed.error).name ?? 'Nome inválido.', true);
+      return;
+    }
+    await run(async () => {
+      await api.post('/newsroom/categories', parsed.data);
+      const { items } = await api.get<{ items: Category[] }>('/newsroom/categories');
+      setCategories(items);
+      patch({ categoryId: items.find((c) => c.name === parsed.data.name)?.id ?? '' });
+      setNewCategory('');
+    }, 'Não foi possível criar a editoria.');
+  };
+
   const menu: MenuItem[] = [];
   if (article && article.status !== 'published' && article.status !== 'review') menu.push({ label: 'Enviar para revisão', onSelect: () => setStatus('review', 'Matéria em revisão.') });
   if (article && (article.status === 'review' || article.status === 'scheduled')) menu.push({ label: article.status === 'scheduled' ? 'Cancelar agendamento' : 'Voltar para rascunho', onSelect: () => setStatus('draft', 'Matéria voltou para rascunho.') });
@@ -179,17 +207,24 @@ export function Editor({ id }: { id: string | null }) {
   };
   const err = (key: string) => <p className={`err${errors[key] ? ' on' : ''}`} id={`e-${key}`} role="alert">{errors[key] ?? ''}</p>;
 
-  if (loading) return <main id="main" className="wrap"><p className="state" role="status">Abrindo a matéria…</p></main>;
-  if (error) return <main id="main" className="wrap"><div className="state err-state" role="alert"><p>{error}</p><a className="btn sec" href="/painel"><span className="lbl">Voltar à Mesa</span></a></div></main>;
+  if (loading) return <main id="main" className="wrap"><p className="meta" role="status">Abrindo a matéria…</p></main>;
+  if (error) {
+    return (
+      <main id="main" className="wrap">
+        <ErrorBox title="Não foi possível abrir a matéria" message={error} onRetry={() => { setLoading(true); setAttempt((n) => n + 1); }} />
+        <p className="meta"><a href="/painel">Voltar à Mesa</a></p>
+      </main>
+    );
+  }
 
   return (
-    <main id="main" className="wrap">
+    <main id="main" className="wrap ed-main">
       <EditorBar title={draft.title} status={status} save={save} menu={menu} note={noChanges ? 'Sem mudanças a publicar' : null}
         primary={{ label, disabled: noChanges, busy, onClick: act }} />
       <h1 className="sr">Editor de matéria</h1>
-      <div className="tabs pane-tabs" role="tablist" aria-label="Escrever ou ver a prévia">
+      <div className="tabs pane-tabs" role="tablist" aria-label="Editor ou prévia">
         {(['escrever', 'previa'] as const).map((key) => (
-          <button key={key} type="button" role="tab" aria-selected={pane === key} onClick={() => setPane(key)}>{key === 'escrever' ? 'Escrever' : 'Prévia'}</button>
+          <button key={key} type="button" role="tab" aria-selected={pane === key} onClick={() => setPane(key)}>{key === 'escrever' ? 'Editor' : 'Prévia'}</button>
         ))}
       </div>
       <div className="ed" id="ed" data-pane={pane}>
@@ -210,6 +245,13 @@ export function Editor({ id }: { id: string | null }) {
               <label htmlFor="f-edit">Editoria</label>
               <Select id="f-edit" value={draft.categoryId} describedBy="e-categoryId" invalid={Boolean(errors.categoryId)} options={[{ value: '', label: 'Escolha uma editoria' }, ...categories.map((c) => ({ value: c.id, label: c.name }))]} onChange={(v) => patch({ categoryId: v })} />
               {err('categoryId')}
+              {categories.length === 0 && !isReporter && (
+                <div className="quick-cat">
+                  <label className="sr" htmlFor="f-newcat">Nome da primeira editoria</label>
+                  <input className="input" id="f-newcat" value={newCategory} placeholder="Nome da primeira editoria" autoComplete="off" onChange={(e) => setNewCategory(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void createCategory(); } }} />
+                  <Button variant="secondary" small onClick={() => void createCategory()}>Criar editoria</Button>
+                </div>
+              )}
             </div>
             <div className="field">
               <label htmlFor="f-auth">Autoria</label>
@@ -224,7 +266,7 @@ export function Editor({ id }: { id: string | null }) {
               <label className="check"><input type="radio" name="when" checked={when === 'now'} onChange={() => setWhen('now')} /> Publicar agora e encaixar na capa</label>
               <label className="check"><input type="radio" name="when" checked={when === 'later'} onChange={() => setWhen('later')} /> Agendar para depois</label>
               {when === 'later' && (
-                <div className="field" style={{ margin: '4px 0 0 34px' }}>
+                <div className="field when-field">
                   <label htmlFor="f-when">Data e hora</label>
                   <DateTimeField id="f-when" value={whenValue} onChange={setWhenValue} />
                 </div>

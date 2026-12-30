@@ -51,7 +51,7 @@ export function BodyField({ value, error, onChange, onScroll }: Props) {
 
   return (
     <div className="field">
-      <span className="lab" id="lab-body">Texto</span>
+      <label htmlFor="f-body">Texto</label>
       <div>
         <div className="toolbar" role="toolbar" aria-label="Formatação" aria-controls="f-body">
           {tools.map(([label, text, f]) => (
@@ -70,11 +70,9 @@ export function BodyField({ value, error, onChange, onScroll }: Props) {
         <textarea
           ref={area}
           id="f-body"
-          className="textarea"
-          style={{ minHeight: 320 }}
+          className="textarea body"
           value={value}
           placeholder="Comece a escrever a matéria aqui."
-          aria-labelledby="lab-body"
           aria-describedby="e-body h-body"
           aria-invalid={error ? true : undefined}
           onChange={(e) => onChange(e.target.value)}

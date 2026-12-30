@@ -17,7 +17,7 @@ interface Team {
   invites: { email: string; role: 'editor' | 'reporter'; expiresAt: number }[];
 }
 
-const fetchTeam = (): Promise<Team> => api.get<Team>('/newsroom/team');
+const fetchTeam = (signal: AbortSignal): Promise<Team> => api.get<Team>('/newsroom/team', signal);
 
 export function TeamSection() {
   const { me } = useMe();
@@ -111,13 +111,13 @@ export function TeamSection() {
         </>
       )}
       {owner ? (
-        <form className="field" onSubmit={(e) => void invite(e)} style={{ marginTop: 16, display: 'grid', gridTemplateColumns: '1fr auto auto', gap: 8, alignItems: 'end' }} noValidate>
-          <div style={{ display: 'grid', gap: 6 }}>
+        <form className="add-row invite" onSubmit={(e) => void invite(e)} noValidate>
+          <div>
             <label htmlFor="s-mail">Convidar por e-mail</label>
             <input className="input" id="s-mail" type="email" value={email} autoComplete="off" aria-describedby="e-mail" aria-invalid={error ? true : undefined} onChange={(e) => setEmail(e.target.value)} />
             <p className={`err${error ? ' on' : ''}`} id="e-mail" role="alert">{error}</p>
           </div>
-          <div style={{ display: 'grid', gap: 6 }}>
+          <div>
             <label htmlFor="s-role">Papel</label>
             <Select id="s-role" value={role} options={[{ value: 'reporter', label: 'Repórter' }, { value: 'editor', label: 'Editor(a)' }]} onChange={(v) => setRole(v as typeof role)} />
           </div>

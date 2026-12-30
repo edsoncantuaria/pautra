@@ -1,0 +1,9 @@
+.auth { display: grid; place-items: center; min-height: 100dvh; padding: var(--e6) var(--e4); }
+.auth-card { width: 100%; max-width: 440px; padding: var(--e6); border: 1px solid var(--fio); border-radius: var(--r-painel); background: var(--superficie); box-shadow: var(--sombra-1); }
+.auth-card > .brand { margin-bottom: var(--e4); }
+.auth-card h1 { margin-bottom: var(--e2); font: 650 clamp(1.35rem, 1.8vw, 1.65rem)/1.2 var(--f-display); letter-spacing: -0.015em; }
+.auth-card .sub { margin-bottom: var(--e5); }
+.auth-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--e4); margin-top: var(--e4); }
+.auth-links a, .auth-links span { display: inline-flex; align-items: center; gap: var(--e2); min-height: 44px; }
+.auth-card .btn { min-height: 42px; }
+@media (max-width: 767px) { .auth-card { padding: var(--e5) var(--e4); } }

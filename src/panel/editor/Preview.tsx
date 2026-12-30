@@ -17,13 +17,13 @@ export const Preview = forwardRef<HTMLElement, Props>(function Preview({ draft, 
   const minutes = readMinutes(wordsOf(draft.body));
   const caption = [draft.photoCaption, draft.photoCredit && `Foto: ${draft.photoCredit}`].filter(Boolean).join(' · ');
   return (
-    <aside className="ed-prev" aria-label="Prévia da matéria" ref={ref}>
+    <aside className="ed-prev" aria-label="Prévia da matéria" ref={ref} tabIndex={0}>
       <div className="prev-label"><span className="kicker">Prévia no portal</span><span className="meta">{minutes} min de leitura</span></div>
       <article className="prev-card">
         <p className="kick-cat">{categoryName || 'Sem editoria'}</p>
         <h2 className="h-1">{draft.title || 'Título da matéria'}</h2>
         <p className="lede">{draft.dek || 'A linha fina aparece aqui.'}</p>
-        <p className="meta byline-inline" style={{ margin: '10px 0 14px' }}>{authorName && <Avatar name={authorName} photoUrl={authorPhotoUrl} size={28} />}<span><b>{authorName || 'Sem autoria'}</b> · agora</span></p>
+        <p className="meta byline-inline" style={{ margin: '8px 0 16px' }}>{authorName && <Avatar name={authorName} photoUrl={authorPhotoUrl} size={28} />}<span><b>{authorName || 'Sem autoria'}</b> · agora</span></p>
         {!url && <div className="ph ph-none" aria-hidden="true"><span>Sem foto de capa</span></div>}
         {url && (
           <figure className="prev-fig">

@@ -3,20 +3,14 @@ import { Seal } from '../ui/Seal';
 
 const strengthOf = (v: string): number => [v.length >= 8, /[a-z]/.test(v) && /[A-Z]/.test(v), /\d/.test(v), /[^A-Za-z0-9]/.test(v)].filter(Boolean).length;
 
-/** Lado escuro com a marca e o texto de cada tela, mais o formulário à direita. */
-export function AuthFrame({ kicker, headline, children }: { kicker: string; headline: ReactNode; children: ReactNode }) {
+/** Cartão único das telas de acesso: selo, conteúdo e formulário. */
+export function AuthFrame({ children }: { children: ReactNode }) {
   return (
     <div className="auth">
-      <aside className="auth-art">
+      <main id="main" className="auth-card">
         <a className="brand" href="/" aria-label="Pautra, página inicial"><Seal />Pautra</a>
-        <div><p className="kicker">{kicker}</p><p className="big">{headline}</p></div>
-        <div className="cols-mini">
-          <p>Rascunho, revisão, agenda e ar no mesmo lugar.</p>
-          <p>A capa é montada como um espelho de jornal.</p>
-          <p>Push só para quem escolheu a editoria.</p>
-        </div>
-      </aside>
-      <main id="main" className="auth-form">{children}</main>
+        {children}
+      </main>
     </div>
   );
 }

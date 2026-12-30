@@ -1,6 +1,8 @@
-import { Ellipsis } from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { Icon } from './Icon';
 import { StateChevron } from './StateChevron';
+import { useFloating } from './useFloating';
+import { usePresence } from './usePresence';
 
 export type MenuItem =
   | { head: string }
@@ -10,20 +12,40 @@ export type MenuItem =
 interface Props {
   items: MenuItem[];
   label: string;
-  /** Texto do botão; sem ele o botão é o ⋯ de 44×44. */
-  trigger?: { text: string; className?: string; sub?: string; chevron?: boolean };
+  /** Texto do botão; sem ele o botão é o de três pontos. `lead` é o avatar ou a marca à esquerda. */
+  trigger?: { text: string; className?: string; sub?: string; chevron?: boolean; lead?: ReactNode; prefix?: string };
   className?: string;
 }
 
 const isHead = (i: MenuItem): i is { head: string } => 'head' in i;
 const isSep = (i: MenuItem): i is { sep: true } => 'sep' in i;
 
-/** Menu de ações (⋯): teclado (setas, Esc, Tab), foco devolvido ao botão e fecha ao clicar fora. */
+function Entry({ item, onPick }: { item: MenuItem; onPick: (action?: () => void) => void }) {
+  if (isSep(item)) return <div className="sep" role="separator" />;
+  if (isHead(item)) return <div className="mh" role="presentation">{item.head}</div>;
+  const content = (
+    <>
+      {item.label}
+      {item.hint && <span className="hint">{item.hint}</span>}
+    </>
+  );
+  const common = { role: 'menuitem', tabIndex: -1, className: item.danger ? 'dng' : '' };
+  return item.href ? (
+    <a {...common} href={item.href}>{content}</a>
+  ) : (
+    <button type="button" {...common} onClick={() => onPick(item.onSelect)}>{content}</button>
+  );
+}
+
+/** Menu de ações: teclado (setas, Esc, Tab), foco devolvido ao botão e fecha ao clicar fora. */
 export function Menu({ items, label, trigger, className = '' }: Props) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLSpanElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const id = useId();
+  const { mounted, closing } = usePresence(open, 110);
+  useFloating(open, list);
 
   useEffect(() => {
     if (!open) return;
@@ -50,57 +72,41 @@ export function Menu({ items, label, trigger, className = '' }: Props) {
     }
   };
 
+  const pick = (action?: () => void): void => {
+    setOpen(false);
+    button.current?.focus();
+    action?.();
+  };
+
   return (
-    <span className={`menu ${className}`} ref={root} onKeyDown={onKey}>
+    <span className={`menu ${className}`.trim()} ref={root} onKeyDown={onKey}>
       <button
         ref={button}
         type="button"
-        className={`mbtn ${trigger?.className ?? ''}`}
+        className={`mbtn ${trigger?.className ?? ''}`.trim()}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-controls={id}
+        aria-controls={mounted ? id : undefined}
         aria-label={trigger ? undefined : label}
         onClick={() => setOpen((v) => !v)}
       >
         {trigger ? (
           <>
+            {trigger.lead}
+            {trigger.prefix && <span className="sr">{trigger.prefix} </span>}
             <span className="bt">{trigger.text}</span>
             {trigger.chevron && <StateChevron open={open} className="chev" />}
             {trigger.sub && <span className="sub">{trigger.sub}</span>}
           </>
         ) : (
-          <Ellipsis size={18} aria-hidden="true" />
+          <Icon name="three-dots" />
         )}
       </button>
-      <div className={`mlist${open ? ' on' : ''}`} id={id} role="menu" aria-label={label}>
-        {items.map((item, i) => {
-          if (isSep(item)) return <div key={i} className="sep" role="separator" />;
-          if (isHead(item)) return <div key={i} className="mh" role="presentation">{item.head}</div>;
-          const content = (
-            <>
-              {item.label}
-              {item.hint && <span className="muted" style={{ marginLeft: 'auto', fontSize: 14 }}>{item.hint}</span>}
-            </>
-          );
-          const common = { role: 'menuitem', tabIndex: -1, className: item.danger ? 'dng' : '' };
-          return item.href ? (
-            <a key={i} {...common} href={item.href}>{content}</a>
-          ) : (
-            <button
-              key={i}
-              type="button"
-              {...common}
-              onClick={() => {
-                setOpen(false);
-                button.current?.focus();
-                item.onSelect?.();
-              }}
-            >
-              {content}
-            </button>
-          );
-        })}
-      </div>
+      {mounted && (
+        <div ref={list} className={`mlist${closing ? ' closing' : ''}`} id={id} role="menu" aria-label={label}>
+          {items.map((item, i) => <Entry key={i} item={item} onPick={pick} />)}
+        </div>
+      )}
     </span>
   );
 }

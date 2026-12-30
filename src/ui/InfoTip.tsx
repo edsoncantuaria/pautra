@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from './Icon';
+import { useFloating } from './useFloating';
+import { usePresence } from './usePresence';
 
-/** Explicação curta em popover ⓘ: abre no clique, fecha com Esc ou clicando fora. */
+/** Explicação curta em popover: abre no clique, fecha com Esc ou clicando fora. */
 export function InfoTip({ text, label = 'Explicação' }: { text: string; label?: string }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLSpanElement>(null);
   const pop = useRef<HTMLDivElement>(null);
-  const [shift, setShift] = useState(0);
+  const { mounted, closing } = usePresence(open, 110);
+  useFloating(open, pop);
 
   useEffect(() => {
     if (!open) return;
-    const rect = pop.current?.getBoundingClientRect();
-    if (rect) setShift(rect.left < 12 ? 12 - rect.left : rect.right > innerWidth - 12 ? innerWidth - 12 - rect.right : 0);
     const away = (e: MouseEvent): void => {
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
@@ -28,11 +30,15 @@ export function InfoTip({ text, label = 'Explicação' }: { text: string; label?
   return (
     <span className="info" ref={root}>
       <button type="button" aria-expanded={open} aria-label={label} onClick={() => setOpen((v) => !v)}>
-        <span>i</span>
+        <Icon name="info-circle" />
       </button>
-      <div ref={pop} className={`pop${open ? ' on' : ''}`} role="status" style={{ transform: `translateX(calc(-50% + ${shift}px))` }}>
-        {text}
-      </div>
+      <span role="status">
+        {mounted && (
+          <div ref={pop} className={`pop${closing ? ' closing' : ''}`}>
+            {text}
+          </div>
+        )}
+      </span>
     </span>
   );
 }

@@ -36,23 +36,23 @@ const when = (ms: number | null) => (ms ? formatDate(ms, newsroom.locale, true) 
               <div class="lead-art">
                 <a href={`${base}/materia/${lead.slug}`}>
                   <Photo photo={lead.photo} wide eager />
-                  <p class="kick-cat" style="margin-top:14px">{lead.categoryName}</p>
+                  <p class="kick-cat">{lead.categoryName}</p>
                   <h1 class="h-1">{lead.title}</h1>
                 </a>
                 <p class="lede">{lead.dek}</p>
-                <p class="meta byline-inline" style="margin-top:10px"><AuthorAvatar name={lead.authorName} photoUrl={lead.authorPhotoUrl} size={28} /><span><b>{lead.authorName}</b> · {when(lead.publishedAt)} · {t.readMin(lead.readMin)}</span></p>
+                <p class="meta byline-inline"><AuthorAvatar name={lead.authorName} photoUrl={lead.authorPhotoUrl} size={28} /><span><b>{lead.authorName}</b> · {when(lead.publishedAt)} · {t.readMin(lead.readMin)}</span></p>
               </div>
             </div>
             <div class="col">{front.highlights.map((a) => <ArticleBlocks article={a} base={base} locale={newsroom.locale} kind="col" />)}</div>
             <div class="col">
-              <h2 class="kicker" style="margin-bottom:8px">{t.latest}</h2>
+              <h2 class="kicker">{t.latest}</h2>
               <ol class="ranked">{latestRail.map((a) => <li><a href={`${base}/materia/${a.slug}`}>{a.title}</a></li>)}</ol>
             </div>
           </div>
           {
             front.columns.length > 0 && (
               <>
-                <hr class="rule-h" style="margin:var(--s5) 0 0" />
+                <hr class="rule-h" />
                 <div class="cols" style={`grid-template-columns:repeat(${front.columns.length},minmax(0,1fr))`}>
                   {front.columns.map((a) => <div class="col"><ArticleBlocks article={a} base={base} locale={newsroom.locale} kind="col" withPhoto={false} /></div>)}
                 </div>
@@ -64,9 +64,9 @@ const when = (ms: number | null) => (ms ? formatDate(ms, newsroom.locale, true) 
               <>
                 <div class="sec-head">
                   <h2>{t.latestNews}</h2>
-                  <a href={`${base}/busca`} style="display:inline-flex;align-items:center;min-height:44px">{t.searchPortal}</a>
+                  <a href={`${base}/busca`}>{t.searchPortal}</a>
                 </div>
-                <div style="max-width:880px">{front.rest.map((a) => <ArticleBlocks article={a} base={base} locale={newsroom.locale} kind="row" />)}</div>
+                <div class="measure">{front.rest.map((a) => <ArticleBlocks article={a} base={base} locale={newsroom.locale} kind="row" />)}</div>
               </>
             )
           }

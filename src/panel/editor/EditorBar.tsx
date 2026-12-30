@@ -1,4 +1,5 @@
 import { Button } from '../../ui/Button';
+import { Icon } from '../../ui/Icon';
 import { Menu, type MenuItem } from '../../ui/Menu';
 import { StatusTag } from '../../ui/StatusTag';
 import type { ArticleStatus } from '../types';
@@ -22,12 +23,12 @@ interface Props {
   menu: MenuItem[];
 }
 
-/** Barra fixa do editor: volta à Mesa, estado do salvamento, ⋯ e o botão principal. */
+/** Barra fixa do editor: volta à Mesa, estado do salvamento, ações e o botão principal. */
 export function EditorBar({ title, status, save, primary, note, menu }: Props) {
   return (
     <div className={`ed-bar${save === 'saving' ? ' busy' : ''}`} id="ed-bar">
       <a className="ed-back" href="/painel">
-        <span className="arr" aria-hidden="true">←</span>
+        <Icon name="arrow-left" />
         <span className="eb-t"><span className="eb-l">Mesa de pauta</span><span className="eb-n">{title.trim() || 'Nova matéria'}</span></span>
       </a>
       <StatusTag status={status} />

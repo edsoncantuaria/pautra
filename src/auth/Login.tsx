@@ -37,7 +37,7 @@ export function Login() {
   };
 
   return (
-    <AuthFrame kicker="Acesso à redação" headline={<>A próxima edição <em>está esperando</em> na mesa.</>}>
+    <AuthFrame>
       <h1>{invite ? `Entrar em ${invite.newsroom}` : 'Entrar na redação'}</h1>
       <p className="lede sub">{invite ? 'Entre com a conta que recebeu o convite.' : 'Use o e-mail da sua conta no portal.'}</p>
       <div role="alert">{alert && <div className="banner"><p><b>{alert}</b></p></div>}</div>

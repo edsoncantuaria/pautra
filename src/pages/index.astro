@@ -1,72 +1,95 @@
 ---
 import Base from '../layouts/Base.astro';
 import { Bench } from '../landing/Bench';
+import { initialDesk } from '../landing/desk';
 import Seal from '../components/Seal.astro';
 
 export const prerender = true;
 
 const where = [
   ['Capa', 'A matéria ocupa a manchete ou uma coluna e o cache da home é limpo na hora.'],
-  ['Editoria', 'Entra na página da editoria, com “carregar mais” por cursor.'],
+  ['Editorias', 'Entra na página da editoria, com “carregar mais” por cursor.'],
   ['Busca', 'Fica pesquisável por título e texto, com trechos destacados.'],
-  ['RSS e sitemap', 'Cada jornal tem o seu feed e o seu sitemap, atualizados junto.'],
+  ['RSS', 'Cada jornal tem o seu feed e o seu sitemap, atualizados junto.'],
   ['Aplicativo', 'A mesma API alimenta o app Flutter e o push por editoria.'],
 ] as const;
+const shots = [
+  ['/shots/mesa.png', 'Mesa de pauta: fila de matérias e espelho da capa', 'Mesa de pauta: a fila ao lado do espelho da capa'],
+  ['/shots/editor.png', 'Editor de matéria com a prévia do portal ao lado', 'Editor: o texto e a prévia do portal lado a lado'],
+] as const;
+const today = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(new Date());
 ---
 
 <Base
   title="Pautra · portal, painel e app para jornais locais"
-  description="Pautra é o portal de notícias, o painel de redação e o aplicativo de jornais locais: publicar atualiza a capa, a busca, o feed RSS e o app ao mesmo tempo."
+  description="Pautra monta a primeira página, o portal e o RSS do jornal local: publicar atualiza a capa, a busca, o feed e o app ao mesmo tempo."
   bodyAttrs={{ 'data-page': 'landing' }}
 >
   <a class="skip" href="#main">Ir para o conteúdo</a>
-  <header class="wrap lp-top">
-    <a class="brand" href="/" aria-label="Pautra, início"><Seal />Pautra</a>
-    <nav aria-label="Principal">
-      <a href="#bancada" class="hide-s">Bancada</a><a href="#onde" class="hide-s">Onde aparece</a><a href="#painel" class="hide-s">Painel</a>
-      <a href="/entrar">Entrar</a>
-    </nav>
+  <header class="lp-nav">
+    <div class="lp-wrap">
+      <a class="brand" href="/" aria-label="Pautra, início"><Seal />Pautra</a>
+      <nav aria-label="Principal">
+        <a href="#bancada">Bancada</a><a href="/j/gazeta-do-vale">Portal de exemplo</a><a href="#painel">Painel</a>
+      </nav>
+      <div class="lp-acts">
+        <a href="/entrar">Entrar</a>
+        <a class="btn sec sm" href="/registrar"><span class="lbl">Criar jornal</span></a>
+      </div>
+    </div>
   </header>
   <main id="main">
-    <section class="lp-hero wrap" aria-labelledby="h">
-      <p class="kicker">Para jornais e portais locais</p>
-      <h1 class="lp-h1" id="h">A pauta vira capa no mesmo clique.</h1>
-      <p class="lp-lede">Portal, painel de redação e aplicativo em um só sistema. Publicar ou agendar atualiza a capa, a editoria, a busca, o feed RSS e o app ao mesmo tempo.</p>
-      <div class="cta">
-        <a class="btn" href="/registrar"><span class="lbl">Criar o primeiro jornal</span></a>
-        <a class="lp-link" href="/j/gazeta-do-vale">Ver o portal de exemplo</a>
+    <section class="lp-hero lp-wrap" aria-labelledby="h">
+      <p class="lp-edition"><span data-today>{today}</span><span>EDIÇÃO LOCAL · CAPA &amp; RSS</span></p>
+      <div class="lp-double" aria-hidden="true"></div>
+      <div class="lp-front">
+        <div>
+          <h1 class="h-hero lp-h1" id="h">A pauta vira capa no mesmo clique.</h1>
+          <p class="lp-lede">Pautra monta a primeira página, o portal e o RSS do jornal local. Publicar ou agendar atualiza capa, editoria, busca, feed e app ao mesmo tempo.</p>
+          <div class="lp-cta">
+            <a class="btn" href="/registrar"><span class="lbl">Criar o primeiro jornal</span></a>
+            <a class="btn sec" href="/j/gazeta-do-vale"><span class="lbl">Ver portal de exemplo</span></a>
+          </div>
+        </div>
+        <aside class="lp-summary" aria-labelledby="h-resumo">
+          <h2 id="h-resumo">Na pauta da edição de exemplo</h2>
+          <ul>{initialDesk().stories.map((s) => <li><span>{s.category}</span>{s.title}</li>)}</ul>
+        </aside>
       </div>
     </section>
 
-    <section class="bench-sec wrap" id="bancada" aria-labelledby="h-bancada">
-      <h2 class="sr" id="h-bancada">Bancada de exemplo</h2>
+    <section class="lp-sec lp-wrap" id="bancada" aria-labelledby="h-bancada">
+      <header class="rv"><h2 class="lp-h2" id="h-bancada">Da pauta à capa e ao RSS</h2></header>
       <Bench client:load />
     </section>
 
-    <section class="lp-sec wrap" id="onde" aria-labelledby="h-onde">
-      <div class="sec-head rv"><h2 id="h-onde">Onde a matéria aparece</h2><span class="meta">tudo depois de um único publicar</span></div>
+    <section class="lp-sec lp-wrap" id="onde" aria-labelledby="h-onde">
+      <header class="rv"><h2 class="lp-h2" id="h-onde">Onde publica</h2></header>
       <ul class="where">
-        {where.map(([name, text]) => <li class="rv"><h3>{name}</h3><p>{text}</p></li>)}
+        {where.map(([name, text], i) => <li class="rv" style={`--i:${i}`}><h3>{name}</h3><p>{text}</p></li>)}
       </ul>
     </section>
 
-    <section class="lp-sec wrap" id="painel" aria-labelledby="h-painel">
-      <div class="sec-head rv"><h2 id="h-painel">Dentro do painel</h2><span class="meta">capturas da edição de exemplo</span></div>
-      <div class="shots rv">
-        <figure class="shot"><div class="shot-box"><img src="/shots/mesa.png" width="1440" height="900" alt="Mesa de pauta: fila de matérias e espelho da capa" loading="lazy" /></div><figcaption class="shot-cap"><b>Mesa de pauta:</b> fila e espelho da capa</figcaption></figure>
-        <figure class="shot"><div class="shot-box"><img src="/shots/editor.png" width="1440" height="900" alt="Editor de matéria com a prévia do portal ao lado" loading="lazy" /></div><figcaption class="shot-cap"><b>Editor</b> com prévia lado a lado</figcaption></figure>
+    <section class="lp-sec lp-wrap" id="painel" aria-labelledby="h-painel">
+      <header class="rv"><h2 class="lp-h2" id="h-painel">Dentro do painel</h2></header>
+      <div class="shots">
+        {shots.map(([src, alt, caption], i) => (
+          <figure class="shot rv" style={`--i:${i}`}><div class="shot-box"><img src={src} width="1440" height="900" alt={alt} loading="lazy" /></div><figcaption>{caption}</figcaption></figure>
+        ))}
       </div>
     </section>
   </main>
-  <section class="final" aria-labelledby="h-fim">
-    <div class="wrap">
+  <footer class="lp-final" aria-labelledby="h-fim">
+    <div class="lp-wrap">
       <h2 class="lp-h2" id="h-fim">A próxima edição começa na pauta.</h2>
       <a class="btn" href="/registrar"><span class="lbl">Criar o primeiro jornal</span></a>
-      <nav class="foot-links" aria-label="Rodapé"><a href="/j/gazeta-do-vale">Portal de exemplo</a><a href="/entrar">Entrar</a><a href="/recuperar">Recuperar senha</a></nav>
+      <nav class="lp-foot" aria-label="Rodapé"><a href="/j/gazeta-do-vale">Portal de exemplo</a><a href="/entrar">Entrar</a><a href="/recuperar">Recuperar senha</a></nav>
     </div>
-  </section>
+  </footer>
   <script>
     document.documentElement.classList.add('js');
+    const stamp = document.querySelector('[data-today]');
+    if (stamp) stamp.textContent = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(new Date());
     const items = document.querySelectorAll('.rv');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('in'));

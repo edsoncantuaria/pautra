@@ -3,7 +3,7 @@
   "short_name": "Pautra",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#E6E4DD",
-  "theme_color": "#16130E",
+  "background_color": "#FAF8F4",
+  "theme_color": "#5B2C4E",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

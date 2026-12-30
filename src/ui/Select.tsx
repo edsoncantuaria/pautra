@@ -1,5 +1,8 @@
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
+import { Icon } from './Icon';
 import { StateChevron } from './StateChevron';
+import { useFloating } from './useFloating';
+import { usePresence } from './usePresence';
 
 export interface SelectOption {
   value: string;
@@ -28,6 +31,9 @@ export function Select({ id, value, options, onChange, disabled, describedBy, in
   const listId = useId();
   const selected = Math.max(0, options.findIndex((o) => o.value === value));
   const current = options[selected];
+  const list = useRef<HTMLUListElement>(null);
+  const { mounted, closing } = usePresence(open, 110);
+  useFloating(open, list);
 
   useEffect(() => {
     if (!open) return;
@@ -85,7 +91,7 @@ export function Select({ id, value, options, onChange, disabled, describedBy, in
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-controls={listId}
+        aria-controls={mounted ? listId : undefined}
         aria-describedby={describedBy}
         aria-invalid={invalid || undefined}
         aria-label={current?.flag ? `${current.code ?? ''}, ${current.label}` : undefined}
@@ -99,8 +105,8 @@ export function Select({ id, value, options, onChange, disabled, describedBy, in
         )}
         <StateChevron open={open} className="sel-chev" />
       </button>
-      {open && (
-        <ul className="sel-list" id={listId} role="listbox" aria-labelledby={id}>
+      {mounted && (
+        <ul ref={list} className={`sel-list${closing ? ' closing' : ''}`} id={listId} role="listbox" aria-labelledby={id}>
           {options.map((option, i) => (
             <li
               key={option.value || `opt-${i}`}
@@ -115,7 +121,7 @@ export function Select({ id, value, options, onChange, disabled, describedBy, in
               }}
             >
               <span className="sel-opt-label">{option.flag && <img className="flag" src={option.flag} alt="" width="20" height="15" />}{option.label}</span>
-              {i === selected && <span className="sel-mark" aria-hidden="true">✓</span>}
+              {i === selected && <span className="sel-mark"><Icon name="check2" /></span>}
             </li>
           ))}
         </ul>

@@ -1,9 +1,7 @@
 ---
+import { Seal } from '../ui/Seal';
+
 const { size = 28 } = Astro.props;
 ---
 
-<svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
-  <rect width="32" height="32" rx="5" fill="#16130E"></rect>
-  <path d="M9 8h13a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-9v5H9z M13 12v3h7v-3z" fill="#D99A0A" fill-rule="evenodd"></path>
-  <rect x="20" y="22" width="4" height="4" rx="1" fill="#F4F1E8"></rect>
-</svg>
+<Seal size={size} />

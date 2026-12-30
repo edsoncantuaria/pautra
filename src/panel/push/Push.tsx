@@ -14,9 +14,9 @@ import type { Article, PushOverview } from '../types';
 const number = (n: number): string => n.toLocaleString('pt-BR');
 const cut = (text: string): string => (text.length <= 70 ? text : `${text.slice(0, 69).replace(/\s+\S*$/, '')}…`);
 
-const fetchOverview = (): Promise<PushOverview> => api.get<PushOverview>('/newsroom/push');
-const fetchLive = (): Promise<Article[]> =>
-  api.get<{ items: Article[] }>('/articles').then((r) => r.items.filter((a) => a.status === 'published'));
+const fetchOverview = (signal: AbortSignal): Promise<PushOverview> => api.get<PushOverview>('/newsroom/push', signal);
+const fetchLive = (signal: AbortSignal): Promise<Article[]> =>
+  api.get<{ items: Article[] }>('/articles', signal).then((r) => r.items.filter((a) => a.status === 'published'));
 
 export function Push() {
   const { me } = useMe();
@@ -30,6 +30,7 @@ export function Push() {
   const [touched, setTouched] = useState(false);
   const [sending, setSending] = useState(false);
   const [term, setTerm] = useState('');
+  const [tab, setTab] = useState<'nova' | 'envios'>('nova');
 
   const categories = overview.data?.categories ?? [];
   const category = categories.find((c) => c.id === categoryId) ?? categories[0];
@@ -85,6 +86,7 @@ export function Push() {
         <div className="field">
           <label htmlFor="p-art">Matéria que abre ao tocar</label>
           <Select id="p-art" value={articleId} options={[{ value: '', label: articles.length ? 'Abrir a capa do portal' : 'Nenhuma matéria no ar nesta editoria' }, ...articles.map((a) => ({ value: a.id, label: a.title }))]} onChange={(v) => pick(category?.id ?? '', v)} />
+          {!live.loading && !articles.length && <p className="hint"><a href="/painel/editor/novo">Escrever matéria</a> para esta editoria.</p>}
         </div>
         <div className="field">
           <label htmlFor="p-title">Texto da notificação</label>
@@ -117,25 +119,31 @@ export function Push() {
   return (
     <main id="main" className="wrap">
       <div className="page-title"><div><p className="kicker">Para quem instalou o aplicativo</p><h1 className="h-1">Notificações push</h1></div></div>
-      <div className="push-grid">
-        <section className="col" aria-labelledby="pc-h">
-          <h2 className="h-3" id="pc-h" style={{ marginBottom: 14 }}>Nova notificação</h2>
-          {compose}
-          <h3 className="h-3" style={{ margin: 'var(--s6) 0 8px' }}>Como vai aparecer</h3>
-          <div className="lock">
-            <div className="clock">9:41</div>
-            <div className="notif" aria-live="polite">
-              <div className="app"><span>{me.newsroom.name}</span><span>agora</span></div>
-              <b>{title || 'Texto da notificação'}</b>
-              <span>{category?.name ?? 'Editoria'} · toque para ler</span>
+      <div className="tabs section-tabs" role="tablist" aria-label="Seções do push">
+        {([['nova', 'Nova notificação'], ['envios', 'Envios recentes']] as const).map(([key, label]) => (
+          <button key={key} type="button" role="tab" id={`tab-${key}`} aria-selected={tab === key} onClick={() => setTab(key)}>{label}</button>
+        ))}
+      </div>
+      <div className="push-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+        {tab === 'nova' ? (
+          <>
+            {compose}
+            <h2 className="h-3 push-sub">Como vai aparecer</h2>
+            <div className="lock">
+              <div className="clock">9:41</div>
+              <div className="notif" aria-live="polite">
+                <div className="app"><span>{me.newsroom.name}</span><span>agora</span></div>
+                <b>{title || 'Texto da notificação'}</b>
+                <span>{category?.name ?? 'Editoria'} · toque para ler</span>
+              </div>
             </div>
-          </div>
-        </section>
-        <section className="col" aria-labelledby="ph-h">
-          <h2 className="h-3" id="ph-h" style={{ marginBottom: 6 }}>Envios recentes</h2>
-          <SearchBox id="h-search" label="Buscar nos envios" value={term} onChange={setTerm} placeholder="Buscar envio por texto ou editoria" />
-          {past}
-        </section>
+          </>
+        ) : (
+          <>
+            <SearchBox id="h-search" label="Buscar nos envios" value={term} onChange={setTerm} placeholder="Buscar envio por texto ou editoria" />
+            {past}
+          </>
+        )}
       </div>
     </main>
   );

@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Icon } from '../../ui/Icon';
 import { useConfirm } from '../../ui/Dialogs';
 import { useToast } from '../../ui/Toasts';
 import { ApiError, api } from '../api';
 import { useDebounced } from '../hooks';
+import { createLatest } from '../latest';
 import { useMe } from '../PanelShell';
 import { type Article, type MirrorSlot, SLOT_LABELS } from '../types';
 import { Mirror } from './Mirror';
 import { Queue } from './Queue';
 import { missingOf } from './QueueItem';
-
-type Pane = 'fila' | 'espelho';
 
 export function Mesa() {
   const { me, refresh } = useMe();
@@ -20,7 +20,7 @@ export function Mesa() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [term, setTerm] = useState('');
-  const [pane, setPane] = useState<Pane>('fila');
+  const [latest] = useState(createLatest);
   const [hidden, setHidden] = useState<string[]>([]);
   const [banner, setBanner] = useState<{ article: Article; missing: string[] } | null>(null);
   const [fresh, setFresh] = useState<string | null>(null);
@@ -30,24 +30,27 @@ export function Mesa() {
   const canPublish = me.user.role !== 'reporter';
 
   const load = useCallback(async () => {
+    const signal = latest.next();
     try {
       const [queue, mirror] = await Promise.all([
-        api.get<{ items: Article[] }>(`/articles?q=${encodeURIComponent(debounced)}`),
-        api.get<{ slots: MirrorSlot[] }>('/newsroom/mirror'),
+        api.get<{ items: Article[] }>(`/articles?q=${encodeURIComponent(debounced)}`, signal),
+        api.get<{ slots: MirrorSlot[] }>('/newsroom/mirror', signal),
       ]);
+      if (signal.aborted) return;
       setArticles(queue.items);
       setSlots(mirror.slots);
       setError(null);
     } catch (e) {
+      if (signal.aborted) return;
       setError(e instanceof Error ? e.message : 'Falha ao carregar.');
-    } finally {
-      setLoading(false);
     }
-  }, [debounced]);
+    setLoading(false);
+  }, [debounced, latest]);
 
   useEffect(() => {
     void load();
-  }, [load]);
+    return latest.cancel;
+  }, [load, latest]);
 
   const occupied = useMemo(() => Object.fromEntries(slots.map((s) => [s.slot, s.article?.id ?? null])), [slots]);
   const candidates = useMemo(() => articles.filter((a) => !a.slot && (a.status === 'published' || (a.status !== 'scheduled' && !missingOf(a).length))), [articles]);
@@ -64,7 +67,6 @@ export function Mesa() {
       return;
     }
     setBanner(null);
-    if (matchMedia('(max-width:820px)').matches) setPane('espelho');
     try {
       const wasLive = article.status === 'published';
       const displaced = slots.find((s) => s.slot === slot)?.article;
@@ -146,6 +148,7 @@ export function Mesa() {
           <p className="kicker">{me.newsroom.name} · edição de {new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' }).format(new Date())} · {me.publishedToday === 1 ? '1 publicada hoje' : `${me.publishedToday} publicadas hoje`}</p>
           <h1 className="h-1">Mesa de pauta</h1>
         </div>
+        <a className="btn hide-m" href="/painel/editor/novo"><Icon name="pencil-square" /><span className="lbl">Nova matéria</span></a>
       </div>
       {banner && (
         <div id="banner" role="alert" aria-live="assertive">
@@ -155,12 +158,7 @@ export function Mesa() {
           </div>
         </div>
       )}
-      <div className="tabs pane-tabs pane-tabs-all" role="tablist" aria-label="Painéis da mesa">
-        {(['fila', 'espelho'] as const).map((key) => (
-          <button key={key} type="button" role="tab" aria-selected={pane === key} onClick={() => setPane(key)}>{key === 'fila' ? 'Fila' : 'Espelho da home'}</button>
-        ))}
-      </div>
-      <div className="mesa" id="mesa" data-pane={pane}>
+      <div className="mesa" id="mesa">
         <Queue articles={articles.filter((a) => !hidden.includes(a.id))} occupied={occupied} loading={loading} error={error} term={term} onTerm={setTerm} onRetry={() => { setLoading(true); void load(); }}
           actions={{ canPublish, onPlace: (a, s) => void place(a, s), onUnpublish: (a) => void unpublish(a), onDelete: (a) => void remove(a) }} />
         <Mirror slots={slots} candidates={candidates} fresh={fresh} cacheFresh={cacheFresh} sheet={sheet} canPublish={canPublish} portalHref={`/j/${me.newsroom.slug}`}

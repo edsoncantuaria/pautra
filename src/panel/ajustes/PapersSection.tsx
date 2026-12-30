@@ -39,8 +39,8 @@ export function PapersSection() {
       {me.newsrooms.map((n) => (
         <div className="kv" key={n.id}><span className="k">{n.name}<br /><span className="meta" style={{ fontWeight: 400 }}>/j/{n.slug}</span></span><span className="v">{n.id === me.newsroom.id ? 'aberto agora' : ''}</span></div>
       ))}
-      <form className="field" onSubmit={(e) => void create(e)} style={{ marginTop: 16, display: 'grid', gridTemplateColumns: '1fr auto', gap: 8, alignItems: 'end' }} noValidate>
-        <div style={{ display: 'grid', gap: 6 }}>
+      <form className="add-row" onSubmit={(e) => void create(e)} noValidate>
+        <div>
           <label htmlFor="s-paper">Novo jornal</label>
           <input className="input" id="s-paper" value={name} autoComplete="off" aria-describedby="e-paper" aria-invalid={error ? true : undefined} onChange={(e) => setName(e.target.value)} />
           <p className={`err${error ? ' on' : ''}`} id="e-paper" role="alert">{error}</p>

@@ -2,6 +2,7 @@
 import { portalText } from '../lib/i18n';
 import { formatLongDay } from '../lib/time';
 import Base from '../layouts/Base.astro';
+import { Icon } from '../ui/Icon';
 import type { PublicCategory, PublicNewsroom } from '../server/content/public';
 
 interface Props {
@@ -31,12 +32,12 @@ const base = `/j/${newsroom.slug}`;
         <a href={base}>{newsroom.name}</a>
         {newsroom.tagline && <small>{newsroom.tagline}</small>}
       </div>
-      <button class="btn sec sm mnav-btn" type="button" aria-expanded="false" aria-controls="mnav" style="margin:0 0 12px;width:100%">{t.menu}</button>
+      <button class="btn sec sm mnav-btn" type="button" aria-expanded="false" aria-controls="mnav" >{t.menu}</button>
       <nav class="mast-nav" id="mnav" aria-label={t.category}>
         <a href={base} aria-current={current === 'home' ? 'page' : undefined}>{t.home}</a>
         {categories.map((c) => <a href={`${base}/editoria/${c.slug}`} aria-current={current === c.slug ? 'page' : undefined}>{c.name}</a>)}
         <span class="spacer"></span>
-        <a href={`${base}/busca`} aria-current={current === 'search' ? 'page' : undefined}>{t.search}</a>
+        <a href={`${base}/busca`} aria-current={current === 'search' ? 'page' : undefined}><Icon name="search" />&nbsp;{t.search}</a>
       </nav>
     </div>
   </header>

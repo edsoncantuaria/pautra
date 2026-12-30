@@ -1,6 +1,10 @@
-import { ChevronDown } from 'lucide-react';
+import { Icon } from './Icon';
 
-/** Chevron de estado: o glifo é fixo e a rotação (transform, em CSS) mostra aberto/fechado; parada com reduced-motion. */
-export function StateChevron({ open, className }: { open: boolean; className?: string }) {
-  return <ChevronDown className={`${className ?? ''} chev-state`} data-open={open} size={14} strokeWidth={2.2} aria-hidden="true" />;
+/** Chevron de estado: aberto e fechado trocam na hora, sem transição. */
+export function StateChevron({ open, className = '' }: { open: boolean; className?: string }) {
+  return (
+    <span className={`${className} chev-state`.trim()} data-open={open}>
+      <Icon name="chevron-down" />
+    </span>
+  );
 }

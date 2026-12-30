@@ -37,6 +37,8 @@ En móvil:
 
 <img src="docs/assets/mesa-390.png" alt="Mesa de pauta en móvil" width="220"> <img src="docs/assets/editor-390.png" alt="Editor en móvil" width="220"> <img src="docs/assets/portal-home-390.png" alt="Portal en móvil" width="220">
 
+- **Interfaz:** fondo de papel cálido, filetes tipográficos dobles y acento ciruela; Literata + Sofia Sans servidas localmente; [Bootstrap Icons](public/licenses/bootstrap-icons-MIT.txt). Barra lateral plegable en el panel y barra inferior en el móvil; la portada del producto tiene una mesa ilustrativa que lleva la noticia de la pauta a la portada y al feed RSS.
+
 ## Qué no es
 
 - La interfaz del panel editorial está solo en portugués de Brasil; el portal público y la aplicación Flutter son las partes multilingües (pt-BR, en, es).
@@ -125,8 +127,8 @@ Sin los cuatro valores de Firebase la aplicación funciona con normalidad y la p
 ```bash
 npm ci
 npm run check         # tsc --noEmit + eslint
-npm test              # 83 pruebas: unitarias (SMTP, FCM, lectura, marcado, portada) + integración (API, D1/R2 en memoria)
-npm run test:e2e      # 10 pruebas Playwright con servidor, SMTP y FCM locales (scripts/stack.mjs)
+npm test              # 90 pruebas: unitarias (SMTP, FCM, lectura, marcado, portada) + integración (API, D1/R2 en memoria)
+npm run test:e2e      # 15 pruebas Playwright con servidor, SMTP y FCM locales (scripts/stack.mjs)
 npm run screenshots   # capturas/<pantalla>-<ancho>.png en 4 anchos
 npm run bench:d1      # filas leídas antes y después de la optimización
 cd app && flutter gen-l10n && flutter analyze && flutter test   # 16 pruebas

@@ -1,3 +1,4 @@
+import { Icon } from '../../ui/Icon';
 import { Menu, type MenuItem } from '../../ui/Menu';
 import { StatusTag } from '../../ui/StatusTag';
 import { Avatar } from '../../ui/Avatar';
@@ -52,7 +53,7 @@ export function QueueItem({ article, occupied, actions }: { article: Article; oc
         e.currentTarget.closest('.mesa')?.classList.remove('dragging');
       }}
     >
-      {draggable && <span className="grip" aria-hidden="true" />}
+      {draggable && <Icon name="grip-vertical" className="grip" />}
       <h3 className="q-title"><a href={editorHref}>{article.title}</a></h3>
       <Menu items={menu} label={`Ações de “${article.title}”`} />
       <div className="q-meta">

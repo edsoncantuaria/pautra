@@ -23,9 +23,9 @@ export function Ajustes() {
         </div>
       ) : (
         <div className="set-grid">
-          <nav className="set-nav" aria-label="Seções dos ajustes" role="tablist">
+          <div className="tabs set-nav" aria-label="Seções dos ajustes" role="tablist">
             {SECTIONS.map(([id, label]) => <button key={id} type="button" role="tab" id={`tab-${id}`} aria-selected={current === id} onClick={() => setCurrent(id)}>{label}</button>)}
-          </nav>
+          </div>
           <div role="tabpanel" aria-labelledby={`tab-${current}`}>
             {current === 'foto' && <ProfileSection />}
             {current === 'portal' && <PortalSection />}

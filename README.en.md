@@ -20,6 +20,7 @@ Every newspaper gets its own portal at `/j/<newsroom>`, a "Mesa de pauta" (assig
 - **Accounts:** sign-up, login, roles (owner, editor, reporter), e-mail invites and password recovery through a single-use link sent over SMTP. Without SMTP configured the route fails visibly; the token never reaches the browser.
 - **Edge cache with invalidation:** public reads stay at the edge for 30 s, 60 s or 5 min (configurable) and are purged the moment something is published, unpublished, edited or the mirror changes.
 - **Per-section push (FCM HTTP v1):** one topic per section (`<newsroom>__<section>`), at most 3 sends per section per day, reader counts per section.
+- **Interface:** warm paper background, double typographic rules and a plum accent; Literata + Sofia Sans served locally; [Bootstrap Icons](public/licenses/bootstrap-icons-MIT.txt). Collapsible side navigation in the panel and a bottom bar on phones; the landing has an illustrative bench that moves a story from the queue to the front page and the RSS feed.
 - **Flutter app** (`app/`): front page by section with search, article view, favorites stored on the device, offline reading of opened articles, share and per-section alerts. EN (default), pt-BR and ES.
 
 <table>
@@ -99,8 +100,8 @@ Without the four Firebase values the app runs normally and the Alerts tab says a
 ```bash
 npm ci
 npm run check         # tsc --noEmit + eslint
-npm test              # 83 tests: unit (SMTP, FCM, reading, markup, front page) + integration (API, in-memory D1/R2)
-npm run test:e2e      # 10 Playwright tests with a local server, SMTP and FCM (scripts/stack.mjs)
+npm test              # 90 tests: unit (SMTP, FCM, reading, markup, front page) + integration (API, in-memory D1/R2)
+npm run test:e2e      # 15 Playwright tests with a local server, SMTP and FCM (scripts/stack.mjs)
 npm run screenshots   # capturas/<screen>-<width>.png at 4 widths
 npm run bench:d1      # rows read before and after the optimization
 cd app && flutter gen-l10n && flutter analyze && flutter test   # 16 tests

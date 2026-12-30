@@ -1,5 +1,6 @@
 import { type FormEvent, useEffect, useState } from 'react';
 import { Button } from '../ui/Button';
+import { Icon } from '../ui/Icon';
 import { forgotInput, resetInput, fieldErrors } from '../lib/validation';
 import { ApiError, api } from '../panel/api';
 import { AuthFrame, Field, PasswordField } from './parts';
@@ -52,7 +53,7 @@ function AskStep() {
         <p className="lede sub">Se {maskEmail(sentTo)} tiver uma conta, o link chega em instantes.</p>
         <p className="muted" style={{ marginBottom: 16 }}>Não chegou? Olhe a caixa de spam. O link anterior deixa de valer quando você pede outro.</p>
         <Button variant="secondary" disabled={wait > 0} loading={busy} onClick={() => void send()}>{wait > 0 ? `Reenviar em ${wait} s` : 'Reenviar e-mail'}</Button>
-        <div className="auth-links"><a href="/entrar">← Voltar para entrar</a></div>
+        <div className="auth-links"><a href="/entrar"><Icon name="arrow-left" /> Voltar para entrar</a></div>
       </>
     );
   }
@@ -67,7 +68,7 @@ function AskStep() {
         </Field>
         <Button type="submit" block loading={busy}>Enviar link</Button>
       </form>
-      <div className="auth-links"><a href="/entrar">← Voltar para entrar</a></div>
+      <div className="auth-links"><a href="/entrar"><Icon name="arrow-left" /> Voltar para entrar</a></div>
     </>
   );
 }
@@ -123,7 +124,7 @@ function ResetStep({ token }: { token: string }) {
 export function Recover() {
   const token = new URLSearchParams(location.search).get('token');
   return (
-    <AuthFrame kicker="Senha esquecida" headline={<>Sem pressa: <em>a mesa espera</em> por você.</>}>
+    <AuthFrame>
       {token ? <ResetStep token={token} /> : <AskStep />}
     </AuthFrame>
   );

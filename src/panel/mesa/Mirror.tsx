@@ -1,4 +1,5 @@
 import type { DragEvent } from 'react';
+import { Icon } from '../../ui/Icon';
 import { Menu, type MenuItem } from '../../ui/Menu';
 import { InfoTip } from '../../ui/InfoTip';
 import { StatusTag } from '../../ui/StatusTag';
@@ -42,7 +43,7 @@ function FilledSlot({ item, p }: { item: MirrorSlot & { article: Article }; p: S
         </div>
       )}
       <h3 className="sl-t">{article.title}</h3>
-      {slot === 'manchete' && <p className="lede" style={{ fontSize: 18 }}>{article.dek}</p>}
+      {slot === 'manchete' && <p className="lede">{article.dek}</p>}
       <div className="sl-meta byline-inline"><Avatar name={article.authorName} photoUrl={article.authorPhotoUrl} size={22} /><span>{article.categoryName} · {article.authorName}</span></div>
     </>
   );
@@ -77,7 +78,7 @@ export function Mirror({ sheet, ...p }: Props) {
           </span>
         </div>
         <div className="mirror-live">
-          <a className="btn sec sm" href={p.portalHref} target="_blank" rel="noopener"><span className="lbl">Abrir portal publicado ↗<span className="sr"> (nova aba)</span></span></a>
+          <a className="btn sec sm" href={p.portalHref} target="_blank" rel="noopener"><span className="lbl">Abrir portal publicado <Icon name="box-arrow-up-right" /><span className="sr"> (nova aba)</span></span></a>
           <p className={`cache${p.cacheFresh ? ' fresh' : ''}`} role="status">
             <i className="dot" aria-hidden="true" />
             <span>{p.cacheFresh ? 'Cache da home limpo agora: a próxima leitura vem do D1' : 'Cache da home em dia'}</span>
@@ -101,7 +102,7 @@ export function Mirror({ sheet, ...p }: Props) {
         </div>
       </div>
       <p className="mirror-note">
-        <span className="dnd">Arraste uma matéria pela alça <span aria-hidden="true">⠿</span> até um espaço, ou use</span>
+        <span className="dnd">Arraste uma matéria pela alça <Icon name="grip-vertical" /> até um espaço, ou use</span>
         <span className="dnd-t">Use</span> <b>Publicar em…</b> / <b>Encaixar…</b>, que funcionam pelo teclado e pelo toque.
       </p>
     </section>

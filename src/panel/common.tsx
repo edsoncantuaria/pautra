@@ -1,11 +1,14 @@
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { Button } from '../ui/Button';
+import { Icon } from '../ui/Icon';
+import { createLatest } from './latest';
 
 /** Campo de busca padrão das listas do painel. */
 export function SearchBox({ id, label, value, onChange, placeholder }: { id: string; label: string; value: string; onChange: (v: string) => void; placeholder: string }) {
   return (
-    <div className="field" style={{ margin: 0, minWidth: 'min(340px,100%)' }}>
+    <div className="search-field">
       <label className="sr" htmlFor={id}>{label}</label>
+      <Icon name="search" />
       <input className="input" id={id} type="search" value={value} placeholder={placeholder} autoComplete="off" onChange={(e) => onChange(e.target.value)} />
     </div>
   );
@@ -26,7 +29,7 @@ export function ErrorBox({ title, message, onRetry }: { title: string; message: 
     <div className="errbox" role="alert">
       <h3>{title}</h3>
       <p>{message}</p>
-      <Button variant="secondary" small onClick={onRetry}>Tentar de novo</Button>
+      <Button variant="secondary" small onClick={onRetry}>Tentar novamente</Button>
     </div>
   );
 }
@@ -47,22 +50,27 @@ export interface Loaded<T> {
 }
 
 /** Carrega um recurso e guarda estado de carregando/erro; `reload` refaz sem piscar o esqueleto. `fetcher` precisa ser estável (função de módulo). */
-export function useLoad<T>(fetcher: () => Promise<T>): Loaded<T> {
+export function useLoad<T>(fetcher: (signal: AbortSignal) => Promise<T>): Loaded<T> {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [latest] = useState(createLatest);
   const reload = useCallback(async () => {
+    const signal = latest.next();
     try {
-      setData(await fetcher());
+      const value = await fetcher(signal);
+      if (signal.aborted) return;
+      setData(value);
       setError(null);
     } catch (e) {
+      if (signal.aborted) return;
       setError(e instanceof Error ? e.message : 'Falha ao carregar.');
-    } finally {
-      setLoading(false);
     }
-  }, [fetcher]);
+    setLoading(false);
+  }, [fetcher, latest]);
   useEffect(() => {
     void reload();
-  }, [reload]);
+    return latest.cancel;
+  }, [reload, latest]);
   return { data, error, loading, reload };
 }

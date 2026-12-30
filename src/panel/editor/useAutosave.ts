@@ -20,6 +20,7 @@ const DELAY_MS = 1200;
 export function useAutosave({ draft, articleId, saved, paused, onSaved }: Options): SaveState {
   const [state, setState] = useState<SaveState>('saved');
   const latest = useRef({ draft, articleId, onSaved });
+  const sent = useRef(0);
   useEffect(() => {
     latest.current = { draft, articleId, onSaved };
   });
@@ -36,12 +37,16 @@ export function useAutosave({ draft, articleId, saved, paused, onSaved }: Option
     setState('pending');
     const timer = setTimeout(async () => {
       setState('saving');
+      const turn = ++sent.current;
       try {
         const { draft: current, articleId: id } = latest.current;
         const article = id ? await api.put<Article>(`/articles/${id}`, toPayload(current)) : await api.post<Article>('/articles', toPayload(current));
+        // Resposta antiga de uma atualização não sobrescreve a mais recente (a criação sempre é adotada, pelo id).
+        if (id && turn !== sent.current) return;
         latest.current.onSaved(article);
         setState('saved');
       } catch (e) {
+        if (turn !== sent.current) return;
         setState(e instanceof ApiError && e.status === 400 ? 'invalid' : 'error');
       }
     }, DELAY_MS);

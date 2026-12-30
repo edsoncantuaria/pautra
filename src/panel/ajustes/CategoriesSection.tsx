@@ -9,7 +9,7 @@ import { ApiError, api } from '../api';
 import { EmptyBox, ErrorBox, LoadingBox, useLoad } from '../common';
 import type { Category } from '../types';
 
-const fetchCategories = (): Promise<Category[]> => api.get<{ items: Category[] }>('/newsroom/categories').then((r) => r.items);
+const fetchCategories = (signal: AbortSignal): Promise<Category[]> => api.get<{ items: Category[] }>('/newsroom/categories', signal).then((r) => r.items);
 
 export function CategoriesSection() {
   const notify = useToast();
@@ -99,8 +99,8 @@ export function CategoriesSection() {
         <input className="input" id="s-esearch" type="search" value={term} placeholder="Buscar editoria" autoComplete="off" onChange={(e) => setTerm(e.target.value)} />
       </div>
       <div>{body}</div>
-      <form className="field" onSubmit={(e) => void add(e)} style={{ marginTop: 16, gridTemplateColumns: '1fr auto', gap: 8, alignItems: 'end', display: 'grid' }} noValidate>
-        <div style={{ display: 'grid', gap: 6 }}>
+      <form className="add-row" onSubmit={(e) => void add(e)} noValidate>
+        <div>
           <label htmlFor="s-new">Nova editoria</label>
           <input className="input" id="s-new" value={name} autoComplete="off" aria-describedby="e-new" aria-invalid={error ? true : undefined} onChange={(e) => setName(e.target.value)} />
           <p className={`err${error ? ' on' : ''}`} id="e-new" role="alert">{error}</p>

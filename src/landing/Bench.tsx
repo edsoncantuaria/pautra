@@ -1,8 +1,10 @@
-import { CalendarClock, CircleSlash, Clock3, Radio, Send } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '../ui/Button';
+import { Icon } from '../ui/Icon';
+import { useLeaving } from '../ui/useLeaving';
 import {
   type Desk,
+  type Slot,
   SLOTS,
   SLOT_LABEL,
   STEP,
@@ -34,16 +36,16 @@ function Row({ story, onChange }: { story: Story; onChange: (next: (desk: Desk) 
         {story.status === 'pauta' && (
           <>
             <Button small onClick={() => onChange((d) => publishNow(d, story.id), `${label} entrou na capa e no feed.`)}>
-              <Send size={14} aria-hidden="true" /> Publicar agora
+              <Icon name="send" /> Publicar agora
             </Button>
             <Button small variant="secondary" onClick={() => onChange((d) => schedule(d, story.id), `${label} agendada para uma hora à frente.`)}>
-              <CalendarClock size={14} aria-hidden="true" /> Agendar +1 h
+              <Icon name="calendar3" /> Agendar +1 h
             </Button>
           </>
         )}
         {story.status === 'agendada' && (
           <Button small variant="secondary" onClick={() => onChange((d) => cancelSchedule(d, story.id), `Agendamento de ${label} cancelado.`)}>
-            <CircleSlash size={14} aria-hidden="true" /> Cancelar agendamento
+            <Icon name="x-circle" /> Cancelar agendamento
           </Button>
         )}
         {story.status === 'no-ar' && (
@@ -56,12 +58,41 @@ function Row({ story, onChange }: { story: Story; onChange: (next: (desk: Desk) 
   );
 }
 
+const AN1_EXIT_MS = 160;
+const enter = (leaving: boolean, moved: boolean): string => (leaving ? ' bn-out' : moved ? ' bn-in' : '');
+
+function FrontSlot({ slot, story }: { slot: Slot; story: Story | null }) {
+  const shown = useLeaving(story ? [story] : [], (s) => `${s.id}-${s.liveAt}`, AN1_EXIT_MS);
+  return (
+    <div className={`bn-slot s-${slot}${story ? '' : ' is-empty'}`}>
+      <span className="bn-slot-l">{SLOT_LABEL[slot]}</span>
+      <div className="bn-stack">
+        {shown.map(({ item, key, leaving }) => (
+          <p key={key} className={`bn-slot-t${enter(leaving, true)}`} aria-hidden={leaving || undefined}>{item.title}</p>
+        ))}
+        {!shown.length && <p className="bn-slot-e">Espaço livre</p>}
+      </div>
+    </div>
+  );
+}
+
+function Feed({ lines }: { lines: string[] }) {
+  const shown = useLeaving(lines, (line) => line, AN1_EXIT_MS);
+  return (
+    <pre className="bn-rss" aria-label="Itens do feed RSS" tabIndex={0}>
+      {shown.map(({ item, key, leaving }) => (
+        <code key={key} className={enter(leaving, true).trim()} aria-hidden={leaving || undefined}>{item}</code>
+      ))}
+      {!shown.length && <code className="bn-slot-e">&lt;channel&gt; sem itens</code>}
+    </pre>
+  );
+}
+
 /** Bancada de exemplo: pauta, capa e feed RSS reagem à mesma regra do produto (`desk.ts`). */
 export function Bench() {
   const [desk, setDesk] = useState<Desk>(initialDesk);
   const [said, setSaid] = useState('Nada publicado ainda. Escolha uma matéria da pauta.');
   const front = frontPage(desk);
-  const items = rssItems(desk);
   const apply = (next: (d: Desk) => Desk, say: string): void => {
     setDesk(next);
     setSaid(say);
@@ -70,10 +101,10 @@ export function Bench() {
   return (
     <div className="bench" role="group" aria-label="Bancada de exemplo: pauta, capa e feed">
       <div className="bn-head">
-        <p className="bn-tag">Gazeta do Vale · dados de exemplo</p>
+        <p className="bn-tag">Exemplo ilustrativo · Gazeta do Vale</p>
         <div className="bn-clock">
-          <Clock3 size={16} aria-hidden="true" />
-          <span className="tab-num" aria-label={`Relógio da redação: ${clockLabel(desk.clock)}`}>{clockLabel(desk.clock)}</span>
+          <Icon name="clock" />
+          <span className="tab-num" role="timer" aria-label={`Relógio da redação: ${clockLabel(desk.clock)}`}>{clockLabel(desk.clock)}</span>
           <Button small variant="secondary" onClick={() => apply((d) => advance(d), 'Relógio avançou uma hora; o que estava agendado foi ao ar.')}>
             Avançar {STEP / 60} h
           </Button>
@@ -82,7 +113,7 @@ export function Bench() {
       <div className="bn-grid">
         <section className="bn-col" aria-labelledby="bn-pauta">
           <h3 id="bn-pauta" className="bn-h">Pauta</h3>
-          <ul className="bn-list">
+          <ul>
             {desk.stories.map((s) => (
               <Row key={s.id} story={s} onChange={apply} />
             ))}
@@ -91,26 +122,14 @@ export function Bench() {
         <section className="bn-col" aria-labelledby="bn-capa">
           <h3 id="bn-capa" className="bn-h">Capa</h3>
           <div className="bn-front">
-            {SLOTS.map((slot) => {
-              const story = front[slot];
-              return (
-                <div key={slot} className={`bn-slot s-${slot}${story ? '' : ' is-empty'}`}>
-                  <span className="bn-slot-l">{SLOT_LABEL[slot]}</span>
-                  {story ? (
-                    <p key={`${story.id}-${story.liveAt}`} className="bn-slot-t pop-in">{story.title}</p>
-                  ) : (
-                    <p className="bn-slot-e">Espaço livre</p>
-                  )}
-                </div>
-              );
-            })}
+            {SLOTS.map((slot) => (
+              <FrontSlot key={slot} slot={slot} story={front[slot]} />
+            ))}
           </div>
         </section>
         <section className="bn-col" aria-labelledby="bn-rss">
-          <h3 id="bn-rss" className="bn-h"><Radio size={14} aria-hidden="true" /> Feed RSS</h3>
-          <pre className="bn-rss" aria-label="Itens do feed RSS">
-            {items.length ? items.map((line) => <code key={line} className="feed-in">{line}</code>) : <code className="bn-slot-e">&lt;channel&gt; sem itens</code>}
-          </pre>
+          <h3 id="bn-rss" className="bn-h"><Icon name="rss" /> Feed RSS</h3>
+          <Feed lines={rssItems(desk)} />
         </section>
       </div>
       <p className="bn-say" role="status">{said}</p>

@@ -45,7 +45,7 @@ const jsonLd = JSON.stringify({
 >
   <article class="art">
     <header class="art-head">
-      <p class="kicker">{category && <a href={`${base}/editoria/${category.slug}`} style="text-decoration:none">{category.name}</a>}</p>
+      <p class="kicker">{category && <a href={`${base}/editoria/${category.slug}`}>{category.name}</a>}</p>
       <h1 class="h-hero">{article.title}</h1>
       <p class="lede">{article.dek}</p>
       <div class="byline">
@@ -65,7 +65,7 @@ const jsonLd = JSON.stringify({
         {
           more.length > 0 && (
             <>
-              <h2 class="kicker" style="margin:8px 0 4px">{t.readAlso}</h2>
+              <h2 class="kicker">{t.readAlso}</h2>
               <ol class="ranked">{more.map((m) => <li><a href={`${base}/materia/${m.slug}`}>{m.title}</a></li>)}</ol>
             </>
           )

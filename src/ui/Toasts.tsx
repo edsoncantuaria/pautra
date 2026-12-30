@@ -1,4 +1,5 @@
 import { type ReactNode, createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { Icon } from './Icon';
 
 interface Toast {
   id: number;
@@ -22,7 +23,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const notify = useCallback<Notify>((text, bad = false, action) => {
     const id = Date.now() + Math.random();
     setItems((list) => [...list, { id, text, bad, action }]);
-    setTimeout(() => setItems((list) => list.filter((t) => t.id !== id)), action ? 8000 : bad ? 6500 : 4200);
+    // Erro fica até a pessoa fechar; os demais somem sozinhos.
+    if (!bad) setTimeout(() => setItems((list) => list.filter((t) => t.id !== id)), action ? 8000 : 4200);
   }, []);
   const dismiss = (id: number): void => setItems((list) => list.filter((t) => t.id !== id));
   const value = useMemo(() => notify, [notify]);
@@ -43,6 +45,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 }}
               >
                 {t.action.label}
+              </button>
+            )}
+            {t.bad && (
+              <button type="button" className="toast-x" aria-label="Fechar aviso" onClick={() => dismiss(t.id)}>
+                <Icon name="x-lg" />
               </button>
             )}
           </div>

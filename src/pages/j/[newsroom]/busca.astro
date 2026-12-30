@@ -19,12 +19,12 @@ const tab = (slug: string) => `${base}/busca?q=${encodeURIComponent(query)}${slu
 ---
 
 <PortalFrame newsroom={newsroom} categories={categories} current="search" title={`${t.searchKicker} · ${newsroom.name}`}>
-  <header style="padding:var(--s5) 0 var(--s4)">
+  <header class="portal-head">
     <p class="kicker">{t.searchKicker}</p>
     <h1 class="h-1">{t.searchTitle}</h1>
   </header>
-  <form role="search" method="get" style="display:flex;gap:12px;flex-wrap:wrap;max-width:760px;align-items:flex-start">
-    <div class="field" style="flex:1;min-width:240px;margin:0">
+  <form role="search" method="get" class="search-form">
+    <div class="field">
       <label class="sr" for="bq">{t.searchLabel}</label>
       <input class="input" id="bq" name="q" type="search" autocomplete="off" placeholder={t.searchHint} value={query} />
     </div>
@@ -33,18 +33,18 @@ const tab = (slug: string) => `${base}/busca?q=${encodeURIComponent(query)}${slu
   {
     query && (
       <>
-        <div class="tabs" style="margin-top:var(--s5);max-width:880px" role="group" aria-label={t.category}>
+        <div class="tabs result-tabs measure" role="group" aria-label={t.category}>
           <a href={tab('')} aria-current={chosen === '' ? 'page' : undefined}>{t.all} <span class="n">{found.length}</span></a>
           {categories.filter((c) => countBy(c.slug) > 0).map((c) => <a href={tab(c.slug)} aria-current={chosen === c.slug ? 'page' : undefined}>{c.name} <span class="n">{countBy(c.slug)}</span></a>)}
         </div>
-        <p class="meta" style="margin:14px 0" role="status">{t.results(results.length, query)}</p>
+        <p class="meta result-count" role="status">{t.results(results.length, query)}</p>
       </>
     )
   }
-  <div style="max-width:880px">
+  <div class="measure">
     {
       !query ? (
-        <p class="meta" style="margin:14px 0">{t.searchEmptyPrompt}</p>
+        <p class="meta result-count">{t.searchEmptyPrompt}</p>
       ) : results.length === 0 ? (
         <div class="empty">
           <h3>{t.emptyTitle}</h3>

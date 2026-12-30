@@ -1,5 +1,8 @@
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { Icon } from './Icon';
 import { StateChevron } from './StateChevron';
+import { useFloating } from './useFloating';
+import { usePresence } from './usePresence';
 
 interface Props {
   id: string;
@@ -31,6 +34,9 @@ export function DateTimeField({ id, value, onChange }: Props) {
   const root = useRef<HTMLSpanElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const grid = useRef<HTMLDivElement>(null);
+  const calendar = useRef<HTMLDivElement>(null);
+  const { mounted, closing } = usePresence(open, 110);
+  useFloating(open, calendar);
 
   useEffect(() => {
     if (!open) return;
@@ -85,12 +91,12 @@ export function DateTimeField({ id, value, onChange }: Props) {
         <span className="sel-val tab-num">{label}</span>
         <StateChevron open={open} className="sel-chev" />
       </button>
-      {open && (
-        <div className="cal" role="dialog" aria-label="Escolher data e hora">
+      {mounted && (
+        <div ref={calendar} className={`cal${closing ? ' closing' : ''}`} role="dialog" aria-label="Escolher data e hora">
           <div className="cal-head">
-            <button type="button" className="cal-nav" aria-label="Mês anterior" onClick={() => moveMonth(-1)}>‹</button>
+            <button type="button" className="cal-nav" aria-label="Mês anterior" onClick={() => moveMonth(-1)}><Icon name="chevron-left" /></button>
             <b>{MONTHS[view.month]} de {view.year}</b>
-            <button type="button" className="cal-nav" aria-label="Próximo mês" onClick={() => moveMonth(1)}>›</button>
+            <button type="button" className="cal-nav" aria-label="Próximo mês" onClick={() => moveMonth(1)}><Icon name="chevron-right" /></button>
           </div>
           <div className="cal-week" aria-hidden="true">{WEEK.map((d) => <span key={d}>{d}</span>)}</div>
           <div className="cal-grid" ref={grid} onKeyDown={onGridKey}>
@@ -114,11 +120,11 @@ export function DateTimeField({ id, value, onChange }: Props) {
           <div className="cal-time">
             <span className="lab" id={`${id}-hora`}>Hora (Brasília)</span>
             <span className="time-ctl" role="group" aria-labelledby={`${id}-hora`}>
-              <button type="button" className="time-step" aria-label="Uma hora a menos" onClick={() => stepTime('hour', -1)}>−</button>
+              <button type="button" className="time-step" aria-label="Uma hora a menos" onClick={() => stepTime('hour', -1)}><Icon name="dash-lg" /></button>
               <input className="time-in tab-num" aria-label="Hora" inputMode="numeric" value={pad(parts.hour)} onChange={(e) => setTime('hour', e.target.value)} />
               <span aria-hidden="true">:</span>
               <input className="time-in tab-num" aria-label="Minutos" inputMode="numeric" value={pad(parts.minute)} onChange={(e) => setTime('minute', e.target.value)} />
-              <button type="button" className="time-step" aria-label="Uma hora a mais" onClick={() => stepTime('hour', 1)}>+</button>
+              <button type="button" className="time-step" aria-label="Uma hora a mais" onClick={() => stepTime('hour', 1)}><Icon name="plus-lg" /></button>
             </span>
             <button type="button" className="btn sm" onClick={() => { setOpen(false); trigger.current?.focus(); }}><span className="lbl">Pronto</span></button>
           </div>

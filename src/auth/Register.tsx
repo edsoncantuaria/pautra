@@ -39,7 +39,7 @@ export function Register() {
   };
 
   return (
-    <AuthFrame kicker={invite ? 'Convite' : 'Novo portal'} headline={invite ? <>Sua vaga na redação <em>está reservada</em>.</> : <>Seu jornal <em>no ar</em> ainda esta semana.</>}>
+    <AuthFrame>
       <h1>{invite ? `Entrar na equipe de ${invite.newsroom}` : 'Criar conta do portal'}</h1>
       <p className="lede sub">{invite ? 'Crie sua senha para começar.' : 'Leva um minuto. As editorias e a equipe você ajusta depois.'}</p>
       <div role="alert">{alert && <div className="banner"><p><b>{alert}</b></p></div>}</div>
@@ -60,7 +60,7 @@ export function Register() {
         <p className={`err${errors.accept ? ' on' : ''}`} id="e-accept" role="alert">{errors.accept}</p>
         <div style={{ marginTop: 8 }}><Button type="submit" block loading={busy}>Criar conta</Button></div>
       </form>
-      <div className="auth-links"><span className="muted" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>Já tem conta?</span><a href={`/entrar${location.search}`}>Entrar</a></div>
+      <div className="auth-links"><span className="muted">Já tem conta?</span><a href={`/entrar${location.search}`}>Entrar</a></div>
     </AuthFrame>
   );
 }

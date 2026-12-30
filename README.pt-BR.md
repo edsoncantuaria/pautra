@@ -37,6 +37,8 @@ No celular:
 
 <img src="docs/assets/mesa-390.png" alt="Mesa de pauta no celular" width="220"> <img src="docs/assets/editor-390.png" alt="Editor no celular" width="220"> <img src="docs/assets/portal-home-390.png" alt="Portal no celular" width="220">
 
+- **Interface:** fundo de papel quente, fios duplos tipográficos e acento ameixa; Literata + Sofia Sans servidas localmente; [Bootstrap Icons](public/licenses/bootstrap-icons-MIT.txt). Barra lateral recolhível no painel e barra inferior no celular; a landing tem uma bancada ilustrativa que leva a matéria da pauta à capa e ao feed RSS.
+
 ## O que não é
 
 - A interface do painel editorial existe só em português do Brasil; o portal público e o aplicativo Flutter são as partes multilíngues (pt-BR, en, es).
@@ -125,8 +127,8 @@ Sem as quatro variáveis do Firebase o app roda normalmente e a aba Alertas avis
 ```bash
 npm ci
 npm run check         # tsc --noEmit + eslint
-npm test              # 83 testes: unidade (SMTP, FCM, leitura, marcação, capa) + integração (API, D1, R2 em memória)
-npm run test:e2e      # 10 testes Playwright com servidor, SMTP e FCM locais (scripts/stack.mjs)
+npm test              # 90 testes: unidade (SMTP, FCM, leitura, marcação, capa) + integração (API, D1, R2 em memória)
+npm run test:e2e      # 15 testes Playwright com servidor, SMTP e FCM locais (scripts/stack.mjs)
 npm run screenshots   # capturas/<tela>-<largura>.png em 4 larguras
 npm run bench:d1      # linhas lidas antes e depois da otimização
 cd app && flutter gen-l10n && flutter analyze && flutter test   # 16 testes

@@ -28,8 +28,8 @@ const when = article.publishedAt ? formatDate(article.publishedAt, locale, true)
         <span class="kick-cat">{article.categoryName}</span>
         <h3 class="h-3">{article.title}</h3>
       </a>
-      <p class="muted" style="font-size:17px">{article.dek}</p>
-      <p class="meta byline-inline" style="margin-top:6px"><AuthorAvatar name={article.authorName} photoUrl={article.authorPhotoUrl} size={24} /><span>{article.authorName} · {when}</span></p>
+      <p class="muted">{article.dek}</p>
+      <p class="meta byline-inline"><AuthorAvatar name={article.authorName} photoUrl={article.authorPhotoUrl} size={24} /><span>{article.authorName} · {when}</span></p>
     </article>
   ) : (
     <article class="row-art">
@@ -38,7 +38,7 @@ const when = article.publishedAt ? formatDate(article.publishedAt, locale, true)
         <span class="kick-cat">{article.categoryName}</span>
         <h3 class="h-3" set:html={highlight(article.title, query)} />
         <p class="muted" set:html={highlight(article.dek, query)} />
-        <p class="meta byline-inline" style="margin-top:6px"><AuthorAvatar name={article.authorName} photoUrl={article.authorPhotoUrl} size={24} /><span>{article.authorName} · {when} · {t.readMin(article.readMin)}</span></p>
+        <p class="meta byline-inline"><AuthorAvatar name={article.authorName} photoUrl={article.authorPhotoUrl} size={24} /><span>{article.authorName} · {when} · {t.readMin(article.readMin)}</span></p>
       </a>
     </article>
   )

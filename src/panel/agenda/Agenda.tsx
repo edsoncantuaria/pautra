@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { fold } from '../../lib/slug';
 import { useConfirm } from '../../ui/Dialogs';
+import { Icon } from '../../ui/Icon';
 import { Menu } from '../../ui/Menu';
 import { useToast } from '../../ui/Toasts';
 import { api } from '../api';
@@ -15,8 +16,8 @@ const dayParts = (ms: number) => ({
 });
 const hour = (ms: number): string => new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }).format(ms);
 
-const fetchScheduled = (): Promise<Article[]> =>
-  api.get<{ items: Article[] }>('/articles').then((r) => r.items.filter((a) => a.status === 'scheduled' && a.scheduledAt));
+const fetchScheduled = (signal: AbortSignal): Promise<Article[]> =>
+  api.get<{ items: Article[] }>('/articles', signal).then((r) => r.items.filter((a) => a.status === 'scheduled' && a.scheduledAt));
 
 export function Agenda() {
   const notify = useToast();
@@ -48,7 +49,7 @@ export function Agenda() {
   let body;
   if (queue.loading) body = <LoadingBox label="Carregando a agenda" />;
   else if (queue.error) body = <ErrorBox title="Não foi possível carregar a agenda" message={queue.error} onRetry={() => void queue.reload()} />;
-  else if (!queue.data?.length) body = <EmptyBox title="Nada agendado" action={<a className="btn sm" href="/painel/editor/novo"><span className="lbl">Escrever matéria</span></a>}>Agende uma matéria no editor, em “Quando vai ao ar”, e ela aparece aqui.</EmptyBox>;
+  else if (!queue.data?.length) body = <EmptyBox title="Nada agendado" action={<a className="btn sec sm" href="/painel/editor/novo?quando=agendar"><span className="lbl">Escrever matéria</span></a>}>Agende uma matéria no editor, em “Quando vai ao ar”, e ela aparece aqui.</EmptyBox>;
   else if (!days.items.length) body = <EmptyBox title={`Nada agendado para “${term}”`} action={<button className="btn sec sm" type="button" onClick={() => setTerm('')}><span className="lbl">Limpar busca</span></button>}>Tente outra palavra ou limpe a busca para ver todos os dias.</EmptyBox>;
   else {
     body = (
@@ -67,6 +68,7 @@ export function Agenda() {
                     <div className="meta">{a.categoryName ?? 'Sem editoria'}</div>
                     <Menu label={`Ações de “${a.title}”`} items={[
                       { label: 'Abrir no editor', href: `/painel/editor/${a.id}` },
+                      { label: 'Remarcar', href: `/painel/editor/${a.id}?foco=quando` },
                       { label: 'Publicar agora', href: `/painel?publicar=${a.id}` },
                       { sep: true },
                       { label: 'Cancelar agendamento…', danger: true, onSelect: () => void cancel(a) },
@@ -86,7 +88,10 @@ export function Agenda() {
     <main id="main" className="wrap">
       <div className="page-title">
         <div><p className="kicker">Matérias com hora marcada</p><h1 className="h-1">Agenda de publicações</h1></div>
-        <SearchBox id="a-search" label="Buscar na agenda" value={term} onChange={setTerm} placeholder="Buscar matéria agendada" />
+        <div className="page-actions">
+          <SearchBox id="a-search" label="Buscar na agenda" value={term} onChange={setTerm} placeholder="Buscar matéria agendada" />
+          <a className="btn" href="/painel/editor/novo?quando=agendar"><Icon name="calendar3" /><span className="lbl">Agendar</span></a>
+        </div>
       </div>
       {body}
     </main>

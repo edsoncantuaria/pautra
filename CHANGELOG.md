@@ -4,6 +4,16 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões [S
 
 ## [Não lançado]
 
+### Alterado
+- Identidade nova: papel quente claro, fios duplos tipográficos e acento ameixa, com um único arquivo de tokens; ícones Bootstrap Icons (MIT) no lugar do pacote anterior; selo, favicon e `theme-color` atualizados.
+- Landing no formato de espelho de primeira página; acesso em cartão único; mesa com fila e espelho lado a lado, filtro por editoria, push e ajustes em abas; barra lateral de 224 px recolhível para 56 px.
+- Animações restritas a transformação e opacidade (bancada, modal, menus e revelação das seções); estado final imediato com movimento reduzido.
+- Modais com cabeçalho e rodapé fixos e rolagem travada; avisos de erro ficam até serem fechados.
+
+### Corrigido
+- O IP usado nos limites de tentativas vem de `cf-connecting-ip` ou da entrada mais à direita de `x-forwarded-for`.
+- Leituras antigas do painel são canceladas; falha de rede mostra "Tentar novamente" sem encerrar a sessão.
+
 ### Adicionado
 - Foto do autor: envio em Ajustes → Sua foto (JPG, PNG ou WebP até 8 MB, formato conferido pelos bytes), com trocar e remover; aparece na assinatura da matéria, na capa do portal, na fila e no espelho da Mesa, na equipe e no cabeçalho. Sem foto, placeholder próprio com as iniciais; matéria sem capa também ganha placeholder próprio.
 - Componentes próprios no lugar de controles nativos visíveis: seletor (listbox com teclado), calendário com hora para o agendamento, caixa de seleção, rádio, controle deslizante do ponto focal e busca sem botão nativo.

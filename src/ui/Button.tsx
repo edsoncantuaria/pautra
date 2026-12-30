@@ -15,7 +15,7 @@ const classes = ({ variant = 'primary', small, block, loading }: Common, extra =
     .filter(Boolean)
     .join(' ');
 
-/** Um só botão: cantoneira dobrada igual em todas as variantes. */
+/** Um só botão para todas as variantes. */
 export function Button({ variant, small, block, loading, children, className, ...rest }: Common & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button type="button" {...rest} className={classes({ variant, small, block, loading, children }, className)} aria-busy={loading || undefined} disabled={rest.disabled || loading}>
