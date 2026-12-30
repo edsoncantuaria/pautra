@@ -5,6 +5,7 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões [S
 ## [Não lançado]
 
 ### Alterado
+- Foto de exemplo da ponte na edição de demonstração trocada por uma foto do Pexels (licença Pexels), com crédito, descrição e legenda atualizados.
 - Identidade nova: papel quente claro, fios duplos tipográficos e acento ameixa, com um único arquivo de tokens; ícones Bootstrap Icons (MIT) no lugar do pacote anterior; selo, favicon e `theme-color` atualizados.
 - Landing no formato de espelho de primeira página; acesso em cartão único; mesa com fila e espelho lado a lado, filtro por editoria, push e ajustes em abas; barra lateral de 224 px recolhível para 56 px.
 - Animações restritas a transformação e opacidade (bancada, modal, menus e revelação das seções); estado final imediato com movimento reduzido.

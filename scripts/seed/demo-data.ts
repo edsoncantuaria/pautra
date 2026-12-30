@@ -9,7 +9,7 @@ export interface DemoPhoto {
 }
 
 export const PHOTOS: Record<string, DemoPhoto> = {
-  f1: { alt: 'Ponte de ferro branca sobre um rio, vista da encosta', caption: 'Ponte de ferro sobre o rio, vista da encosta', credit: 'WelshDave / CC BY-SA 4.0', focalX: 50, focalY: 55 },
+  f1: { alt: 'Ponte metálica treliçada sobre um rio, com margens verdes', caption: 'Ponte metálica sobre o rio, entre margens verdes', credit: 'Guohua Song / Pexels', focalX: 50, focalY: 45 },
   f2: { alt: 'Plenário com vereadores e público acompanhando a sessão', caption: 'Sessão no plenário, com público nas cadeiras', credit: 'Tony Webster / CC BY 2.0', focalX: 50, focalY: 55 },
   f3: { alt: 'Feira de produtores ao ar livre, com barracas e visitantes', caption: 'Barracas da feira de produtores no sábado', credit: 'DrThneed / CC BY 4.0', focalX: 50, focalY: 60 },
   f4: { alt: 'Vaca preta e branca em pasto com flores amarelas', caption: 'Gado leiteiro em pasto da região', credit: 'Keith Weller, USDA / domínio público', focalX: 50, focalY: 50 },
